@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本編｜住宅販売企業を例にした Power Platform 開発事例と構築手順</title>
+<style>
+:root{
+  --bg:#f6f7f9;
+  --panel:#ffffff;
+  --ink:#1b1f24;
+  --ink-sub:#5a6470;
+  --line:#dfe3e8;
+  --accent:#12486b;
+  --accent-2:#1f6f9c;
+  --accent-bg:#eaf2f7;
+  --ok:#186a3b;
+  --ok-bg:#e8f5ec;
+  --warn:#8a5a00;
+  --warn-bg:#fdf3e0;
+  --ng:#96271f;
+  --ng-bg:#fceceb;
+  --code-bg:#f1f3f5;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Segoe UI","Yu Gothic UI","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;
+  font-size:15.5px;
+  line-height:1.9;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 120px;}
+header.doc{
+  background:linear-gradient(135deg,#0d3b57,#1f6f9c);
+  color:#fff;
+  padding:34px 20px 30px;
+  margin-bottom:26px;
+}
+header.doc .inner{max-width:1180px;margin:0 auto;}
+header.doc .eyebrow{font-size:12.5px;letter-spacing:.14em;opacity:.85;margin:0 0 6px;}
+header.doc h1{font-size:25px;margin:0 0 10px;line-height:1.5;font-weight:700;}
+header.doc p.lead{margin:0;font-size:14px;opacity:.95;line-height:1.8;}
+header.doc .meta{margin-top:14px;font-size:12.5px;opacity:.85;}
+
+nav.toc{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:18px 22px;
+  margin:0 0 30px;
+}
+nav.toc h2{font-size:15px;margin:0 0 10px;color:var(--accent);border:none;padding:0;}
+nav.toc ol{margin:0;padding-left:1.4em;columns:2;column-gap:34px;}
+nav.toc ol li{margin:2px 0;break-inside:avoid;}
+nav.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--line);}
+nav.toc a:hover{color:var(--accent-2);}
+@media(max-width:820px){nav.toc ol{columns:1;}}
+
+section.chapter{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:26px 30px 32px;
+  margin:0 0 26px;
+}
+h2{
+  font-size:20px;
+  margin:0 0 18px;
+  padding:0 0 10px;
+  border-bottom:3px solid var(--accent);
+  color:var(--accent);
+  line-height:1.5;
+}
+h3{
+  font-size:16.5px;
+  margin:30px 0 12px;
+  padding-left:11px;
+  border-left:5px solid var(--accent-2);
+  line-height:1.6;
+}
+h4{font-size:14.5px;margin:20px 0 8px;color:var(--accent);}
+p{margin:0 0 12px;}
+ul,ol{margin:0 0 14px;padding-left:1.5em;}
+li{margin:4px 0;}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:12px 0 18px;
+  font-size:13.5px;
+  background:#fff;
+}
+th,td{
+  border:1px solid var(--line);
+  padding:7px 10px;
+  text-align:left;
+  vertical-align:top;
+  line-height:1.7;
+}
+th{background:var(--accent-bg);color:var(--accent);font-weight:600;white-space:nowrap;}
+td.num{text-align:right;white-space:nowrap;}
+tbody tr:nth-child(even){background:#fafbfc;}
+.scroll{overflow-x:auto;}
+
+.box{border-radius:6px;padding:14px 18px;margin:14px 0 18px;border:1px solid;font-size:14px;}
+.box p:last-child{margin-bottom:0;}
+.box .t{font-weight:700;display:block;margin-bottom:6px;}
+.box.note{background:var(--accent-bg);border-color:#bcd6e5;}
+.box.ok{background:var(--ok-bg);border-color:#bfe0cb;}
+.box.warn{background:var(--warn-bg);border-color:#e8d1a0;}
+.box.ng{background:var(--ng-bg);border-color:#e9bfbb;}
+
+.tag{
+  display:inline-block;font-size:11.5px;font-weight:700;border-radius:3px;
+  padding:1px 7px;margin-right:6px;vertical-align:2px;white-space:nowrap;
+}
+.tag.fact{background:var(--ok-bg);color:var(--ok);border:1px solid #bfe0cb;}
+.tag.guess{background:var(--warn-bg);color:var(--warn);border:1px solid #e8d1a0;}
+.tag.unk{background:var(--ng-bg);color:var(--ng);border:1px solid #e9bfbb;}
+
+code,.mono{
+  background:var(--code-bg);
+  border:1px solid var(--line);
+  border-radius:3px;
+  padding:1px 5px;
+  font-family:"Cascadia Mono","Consolas","Yu Gothic UI",monospace;
+  font-size:12.8px;
+}
+pre{
+  background:#1e2a33;color:#e6edf3;border-radius:6px;padding:14px 16px;overflow-x:auto;
+  font-family:"Cascadia Mono","Consolas",monospace;font-size:12.8px;line-height:1.75;margin:10px 0 18px;
+}
+pre code{background:none;border:none;color:inherit;padding:0;font-size:inherit;}
+
+ol.steps{counter-reset:st;list-style:none;padding-left:0;}
+ol.steps>li{
+  counter-increment:st;position:relative;padding:0 0 0 42px;margin:0 0 16px;
+}
+ol.steps>li::before{
+  content:counter(st);position:absolute;left:0;top:1px;
+  width:28px;height:28px;border-radius:50%;background:var(--accent-2);color:#fff;
+  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+ol.steps>li>.h{font-weight:700;display:block;margin-bottom:2px;}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:14px 0 20px;}
+.card{border:1px solid var(--line);border-radius:6px;padding:16px 18px;background:#fcfdfe;}
+.card h4{margin-top:0;}
+
+a{color:var(--accent-2);}
+a:hover{color:var(--accent);}
+.src{font-size:13px;}
+.src li{margin:6px 0;word-break:break-all;}
+
+footer.doc{
+  border-top:1px solid var(--line);margin-top:40px;padding-top:18px;
+  font-size:12.5px;color:var(--ink-sub);
+}
+.backlink{display:inline-block;margin:0 0 18px;font-size:13.5px;}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin:10px 0 0;}
+</style>
+</head>
+<body>
+
+<header class="doc">
+  <div class="inner">
+    <p class="eyebrow">POWER PLATFORM 調査報告書 ／ 本編</p>
+    <h1>住宅販売企業（大規模・全国展開を想定）を例にした<br>Microsoft Power Platform 開発事例と具体的な構築手順</h1>
+    <p class="lead">Power Apps（SharePoint リスト方式）／ Power Automate（クラウド版・デスクトップ版）／ Power Pages（セキュリティリスク対処を含む）／ Dynamics 365 を対象に、想定業務ごとの開発事例と構築手順、および必要となるライセンスを整理した調査報告書です。</p>
+    <p class="meta">作成日：2026年9月17日　／　調査基準日：2026年9月17日（価格・仕様はこの時点の公開情報）　／　金額表記：すべて税別・年間契約の月額換算</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<p class="backlink"><a href="index.html">&laquo; 目次ページへ戻る</a>　|　<a href="integration.html">別紙：Power Platform 以外の製品との連携編 &raquo;</a></p>
+
+<nav class="toc">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#ch0">本書について（前提・確度の表記ルール）</a></li>
+    <li><a href="#ch1">想定企業像と業務マップ</a></li>
+    <li><a href="#ch2">Power Platform 全体像とライセンス体系</a></li>
+    <li><a href="#ch3">環境戦略・ガバナンス（前提整備）</a></li>
+    <li><a href="#ch4">Power Apps × SharePoint リスト方式</a></li>
+    <li><a href="#ch5">Power Automate クラウドフロー</a></li>
+    <li><a href="#ch6">Power Automate for desktop（RPA）</a></li>
+    <li><a href="#ch7">Power Pages（顧客ポータル）とセキュリティ</a></li>
+    <li><a href="#ch8">Dynamics 365</a></li>
+    <li><a href="#ch9">ライセンス総括表と概算費用モデル</a></li>
+    <li><a href="#ch10">段階導入ロードマップ</a></li>
+    <li><a href="#ch11">未確認事項・注意事項</a></li>
+    <li><a href="#ch12">出典一覧</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================ -->
+<section class="chapter" id="ch0">
+<h2>0. 本書について（前提・確度の表記ルール）</h2>
+
+<h3>0-1. 本書の位置づけ</h3>
+<p>本書は、住宅販売を主業とする企業（全国に支店・展示場を持ち、注文住宅・分譲住宅・リフォーム・アフターメンテナンスを手掛ける規模を想定）を題材として、Microsoft Power Platform でどのような業務アプリケーションが構築できるか、その具体的な構築手順は何か、そして各構成にどのライセンスが必要になるかを整理した<strong>調査報告書</strong>です。特定企業への提案書ではありません。</p>
+<p>題材企業は実在企業ではなく、業務要件を具体化するために設定した想定モデルです。実在企業の公開事例を参照した箇所は、その旨と出典を明記します。</p>
+
+<h3>0-2. 依頼事項と本書での扱い</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>依頼事項</th><th>本書での扱い</th></tr></thead>
+<tbody>
+<tr><td>Power Apps は SharePoint リスト方式とする</td><td>第4章で全面的に扱う。Dataverse 方式との境界（SharePoint リスト方式が破綻する条件）も明示する。</td></tr>
+<tr><td>Power Automate はクラウド版・デスクトップ版の両方を対象</td><td>第5章（クラウドフロー）、第6章（デスクトップフロー＝RPA）に分けて記載。</td></tr>
+<tr><td>Power Pages も対象（セキュリティリスク対処を含む）</td><td>第7章。特に 7-5〜7-8 をセキュリティに充てる。実際に発生した設定ミス起因の情報漏えい事例と CVE も扱う。</td></tr>
+<tr><td>Power Platform 以外の製品との連携</td><td><strong>別紙（integration.html）</strong>に分離。kintone / Microsoft 365 Copilot / Microsoft 365 Agents Toolkit / Oracle Database を対象。</td></tr>
+<tr><td>Dynamics 365 も対象</td><td>第8章。Sales / Customer Service / Field Service / Customer Insights を住宅販売業務に当てはめて記載。</td></tr>
+<tr><td>必要となるライセンスを明記</td><td>各章末に「この構成に必要なライセンス」を置き、第9章で総括表と概算費用モデルを提示。</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>0-3. 確度の表記ルール</h3>
+<p>本書では、記述の確からしさを次の3区分で明示します。読み手が「そのまま採用してよい情報」と「自社で検証が必要な情報」を区別できるようにするためです。</p>
+<div class="legend">
+  <span><span class="tag fact">確定</span>Microsoft 公式ドキュメント／公式価格ページ等の一次情報で確認済み。</span>
+  <span><span class="tag guess">推測</span>一次情報からの合理的な帰結。推測であることを明記。</span>
+  <span><span class="tag unk">未確認</span>公開情報で裏取りできなかった事項。「分からない」と明示。</span>
+</div>
+
+<div class="box warn">
+<span class="t">価格情報の取り扱いについて</span>
+<p>本書に記載する日本円価格は、2026年9月17日時点の Microsoft 日本語版価格ページの表示値（税別・年間契約の月額換算）です。Power Platform / Dynamics 365 の価格体系はライセンス改定の頻度が高く、また為替や契約形態（EA / CSP / MCA 等）で実際の購入価格は変動します。<strong>見積時点で必ず再確認してください。</strong>本書の価格は「規模感を掴むための参照値」として扱う前提です。</p>
+</div>
+</section>
+
+<!-- ============================================ -->
+<section class="chapter" id="ch1">
+<h2>1. 想定企業像と業務マップ</h2>
+
+<h3>1-1. 想定企業プロファイル</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>項目</th><th>想定</th></tr></thead>
+<tbody>
+<tr><td>事業</td><td>注文住宅（自社設計・施工）、分譲住宅、リフォーム・増改築、アフターメンテナンス、不動産仲介</td></tr>
+<tr><td>従業員規模</td><td>約 3,000 名（うち営業約 900 名、設計・工務約 700 名、アフター・CS 約 300 名、管理・本社約 400 名、その他）</td></tr>
+<tr><td>拠点</td><td>全国 60 支店 ／ 住宅展示場 120 か所 ／ 工事現場は常時数千件が並行</td></tr>
+<tr><td>外部関係者</td><td>施主（引渡し済み OB 顧客を含め数十万世帯）、協力業者（工務店・職人）数千社、金融機関、確認検査機関</td></tr>
+<tr><td>既存 IT 基盤</td><td>Microsoft 365 E3 を全社導入済み。基幹（顧客・契約・原価・請求）はオンプレミス。設計系 CAD は業務専用システム。</td></tr>
+<tr><td>課題</td><td>紙・Excel・メールに残る現場業務、基幹に入るまでのリードタイム、支店ごとの帳票の乱立、OB 顧客との接点の薄さ</td></tr>
+</tbody>
+</table>
+</div>
+<p><span class="tag guess">推測</span> 上記は題材を具体化するための設定値です。実在企業の実態を示すものではありません。</p>
+
+<h3>1-2. 業務マップと本書で扱う開発事例</h3>
+<p>住宅販売業は「引合 → 商談 → 契約 → 設計 → 着工 → 施工 → 引渡し → アフター → リフォーム再受注」という長いライフサイクルを1顧客に対して10年〜数十年単位で回す点に特徴があります。この長さが、Power Platform の適用領域を決めます。</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>フェーズ</th><th>代表業務</th><th>本書で扱う開発事例</th><th>主に使う製品</th></tr></thead>
+<tbody>
+<tr><td>集客・引合</td><td>展示場来場受付、資料請求、イベント動員</td><td>事例A：展示場来場受付・追客アプリ</td><td>Power Apps + SharePoint</td></tr>
+<tr><td>商談</td><td>商談進捗管理、見積、資金計画、社内承認</td><td>事例D：稟議・特価承認フロー</td><td>Power Automate（クラウド）／Dynamics 365 Sales</td></tr>
+<tr><td>契約・設計</td><td>契約書類チェック、確認申請、仕様確定</td><td>事例F：基幹システムへの転記 RPA</td><td>Power Automate for desktop</td></tr>
+<tr><td>施工</td><td>工程管理、施工品質チェック、是正、安全パトロール</td><td>事例B：現場工程・施工品質チェックアプリ</td><td>Power Apps + SharePoint</td></tr>
+<tr><td>引渡し</td><td>竣工検査、引渡し書類、取扱説明</td><td>事例G：施主マイページ（引渡し書類の電子交付）</td><td>Power Pages</td></tr>
+<tr><td>アフター</td><td>定期点検、不具合受付、部材手配、有償修繕</td><td>事例C：アフター点検・不具合受付アプリ<br>事例H：OB 顧客の点検予約ポータル</td><td>Power Apps + SharePoint／Power Pages／Dynamics 365 Field Service</td></tr>
+<tr><td>再受注</td><td>リフォーム提案、OB 顧客セグメント配信</td><td>事例I：OB 顧客セグメント配信</td><td>Dynamics 365 Customer Insights</td></tr>
+<tr><td>協力業者連携</td><td>発注、出来高、請求、安全書類</td><td>事例J：協力業者ポータル</td><td>Power Pages</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box note">
+<span class="t">本書で「なぜこの割り当てなのか」の判断軸</span>
+<ul>
+<li><strong>社内ユーザーのみ／件数が中規模まで／Microsoft 365 内で完結</strong> → Power Apps + SharePoint リスト（第4章）</li>
+<li><strong>API が存在する連携・承認・通知・定期処理</strong> → Power Automate クラウドフロー（第5章）</li>
+<li><strong>API が存在しない既存システムへの入力</strong> → Power Automate for desktop（第6章）</li>
+<li><strong>社外（施主・協力業者）が直接触る画面</strong> → Power Pages（第7章）</li>
+<li><strong>顧客・案件を全社の正データとして長期に持つ／高度な権限制御・監査が要る</strong> → Dataverse または Dynamics 365（第8章）</li>
+</ul>
+</div>
+</section>
+
+<!-- ============================================ -->
+<section class="chapter" id="ch2">
+<h2>2. Power Platform 全体像とライセンス体系（2026年9月時点）</h2>
+
+<h3>2-1. 構成要素</h3>
+<div class="cards">
+  <div class="card"><h4>Power Apps</h4><p>業務アプリ。キャンバスアプリ（自由レイアウト）とモデル駆動型アプリ（Dataverse 前提の定型 UI）がある。本書の主対象はキャンバスアプリ + SharePoint リスト。</p></div>
+  <div class="card"><h4>Power Automate（クラウドフロー）</h4><p>API ベースの自動化。コネクタ経由で SharePoint / Teams / Outlook / SQL / 外部 SaaS を繋ぐ。</p></div>
+  <div class="card"><h4>Power Automate for desktop</h4><p>デスクトップフロー＝RPA。画面操作を模倣して API のない既存システムを自動化する。アテンド型／無人型がある。</p></div>
+  <div class="card"><h4>Power Pages</h4><p>外部公開 Web サイト。Dataverse をデータ基盤とし、Web ロール／テーブルのアクセス許可でレコード単位の可視範囲を制御する。</p></div>
+  <div class="card"><h4>Microsoft Dataverse</h4><p>Power Platform / Dynamics 365 の共通データ基盤。行レベルセキュリティ、監査、リレーション、ビジネスルールを持つ。</p></div>
+  <div class="card"><h4>Dynamics 365</h4><p>Dataverse 上に構築された業務アプリ群（Sales / Customer Service / Field Service 等）。Power Platform と同じ基盤を共有する。</p></div>
+  <div class="card"><h4>Microsoft Copilot Studio</h4><p>エージェント（会話 AI）作成基盤。2025年9月1日より課金単位が「メッセージ」から「Copilot クレジット」に変更。</p></div>
+  <div class="card"><h4>AI Builder</h4><p>フォーム処理・OCR・分類などの AI 機能。<strong>各ユーザーライセンスに付帯していた 5,000 AI Builder クレジットは 2026年11月1日に削除</strong>される。</p></div>
+</div>
+
+<h3>2-2. 「標準コネクタ」と「プレミアムコネクタ」の境界＝費用の分岐点</h3>
+<p><span class="tag fact">確定</span> Microsoft 365（E3 等）に付帯する Power Apps / Power Automate の使用権は<strong>標準コネクタのみ</strong>です。プレミアムコネクタ・カスタムコネクタ・オンプレミスデータゲートウェイを使う場合は、スタンドアロンの Power Apps / Power Automate ライセンスが必要になります。</p>
+<p>プレミアムに分類される主なコネクタ（Microsoft 公式 FAQ の列挙より抜粋）：SQL Server、Azure SQL、Azure Blob Storage、Azure Table Storage、Azure Queue、Azure Data Factory、Azure DevOps、Dynamics 365、Dynamics 365 Business Central、財務と運用、Service Bus、Event Hubs ほか。</p>
+
+<div class="box warn">
+<span class="t">SharePoint リスト方式を選ぶ最大の理由がここにある</span>
+<p>SharePoint コネクタ・Outlook・Teams・OneDrive・Excel Online・Forms・Planner・Approvals などは<strong>標準コネクタ</strong>です。したがって「Microsoft 365 E3 のみで追加費用ゼロ」で作れる範囲が存在します。一方、Dataverse は Power Apps Premium 等のスタンドアロンライセンスが全ユーザーに必要になります。第4章の SharePoint リスト方式は、この費用構造を前提にした選択です。</p>
+<p>ただし、旧「標準扱いだったコネクタ」の移行期間は 2024年10月1日に終了し、<strong>製品内でのライセンス強制は 2025年4月1日から開始</strong>されています。過去に作られたアプリ・フローが移行期間の恩恵で動いていた場合、現在は適切なライセンスがなければ動作しません。</p>
+</div>
+
+<h3>2-3. 主要ライセンスの価格一覧（2026年9月17日時点・税別・年間契約の月額換算）</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>製品／プラン</th><th>日本円価格</th><th>課金単位</th><th>主な内包権利</th></tr></thead>
+<tbody>
+<tr><td>Power Apps Premium</td><td class="num">¥2,998</td><td>ユーザー/月</td><td>無制限のカスタムアプリ、プレミアム／カスタム／オンプレミスコネクタ、Dataverse DB 250MB・ファイル 2GB、<strong>無制限の Power Pages サイトへのアクセス権</strong>、マネージド環境</td></tr>
+<tr><td>Power Apps Premium（2,000席以上）</td><td class="num">¥1,799</td><td>ユーザー/月</td><td>同上（要直販契約）</td></tr>
+<tr><td>Power Apps per app</td><td class="num">US$5</td><td>ユーザー/アプリ/月</td><td>1アプリ＋1 Power Pages サイト。<strong>2026年1月2日より新規顧客は購入不可</strong>（下記注記参照）</td></tr>
+<tr><td>Power Apps 開発者プラン</td><td class="num">¥0</td><td>—</td><td>開発環境3つ、Dataverse 2GB。<strong>本番利用不可</strong></td></tr>
+<tr><td>Power Automate Premium</td><td class="num">¥2,248</td><td>ユーザー/月</td><td>無制限クラウドフロー、プレミアムコネクタ、<strong>アテンド型ボット1体</strong>、プロセスマイニング、Dataverse DB 250MB・ファイル 2GB</td></tr>
+<tr><td>Power Automate Process</td><td class="num">¥22,488</td><td>ボット（または1クラウドフロー）/月</td><td><strong>無人型ボット1体</strong>、または1クラウドフローに 250,000 アクション/日</td></tr>
+<tr><td>Power Automate Hosted Process</td><td class="num">¥32,233</td><td>ボット/月</td><td>Microsoft がホストする VM 上の無人ボット1体（Process のスーパーセット）</td></tr>
+<tr><td>Power Automate プロセスマイニング アドオン</td><td class="num">¥749,625</td><td>テナント/月</td><td>データ保存 100GB。前提として Power Automate Premium が必要</td></tr>
+<tr><td>Power Pages 認証済みユーザー</td><td class="num">¥29,985</td><td>Web サイト/月</td><td>100 ユーザー/サイト/月相当。Dataverse DB 2GB＋ファイル 16GB/パック</td></tr>
+<tr><td>Power Pages 匿名ユーザー</td><td class="num">¥11,244</td><td>Web サイト/月</td><td>500 ユーザー/サイト/月相当。Dataverse DB 500MB＋ファイル 4GB/パック</td></tr>
+<tr><td>Dataverse データベース容量アドオン</td><td class="num">¥5,997</td><td>1GB/月</td><td>—</td></tr>
+<tr><td>Dataverse ファイル容量アドオン</td><td class="num">US$2</td><td>1GB/月</td><td>—</td></tr>
+<tr><td>Dataverse ログ容量アドオン</td><td class="num">US$10</td><td>1GB/月</td><td>—</td></tr>
+<tr><td>Power Platform Requests アドオン</td><td class="num">US$50</td><td>月</td><td>1日あたり 50,000 リクエスト増（公式 FAQ では「月額50ドルで10,000回」との記載もあり。下記注記参照）</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box note">
+<span class="t">Power Apps per app プランの販売終了について <span class="tag fact">確定</span></span>
+<p>Microsoft のライセンス告知によれば、<strong>2026年1月2日より Power Apps per app SKU は新規顧客が購入できなくなりました</strong>。既存顧客の扱いは契約形態で異なります。</p>
+<ul>
+<li><strong>EA（Enterprise Agreement）顧客</strong>：影響なし。継続利用・更新が可能で、年次 true-up でのユーザー数調整も可能。</li>
+<li><strong>MPSA 顧客</strong>：契約終了後は提供されない。移行のため 60 日間の猶予期間が設けられる。</li>
+<li><strong>CSP 顧客</strong>：影響なし。購入・更新を継続でき、提供は 2026年4月上旬に再開。</li>
+</ul>
+<p>したがって、これから新規に「1アプリだけ使うユーザー」を安く収容する手段としては、per app は原則使えません。選択肢は <strong>Power Apps Premium</strong> か <strong>Power Apps 従量課金制（pay-as-you-go）</strong>に収束します。本書の試算は Premium 前提で行います。</p>
+</div>
+
+<div class="box warn">
+<span class="t">Power Platform Requests アドオンの単価について <span class="tag unk">未確認</span></span>
+<p>Microsoft 公式 FAQ の「アドオン」節には「月額50ドルで10,000回の API 要求」と記載される一方、同じ公式ドキュメントの「Power Platform 要求キャパシティ アドオン」節には「キャパシティ アドオン1つあたり、24時間ごとに要求の制限が 50,000 増加します」と記載されており、<strong>公開情報内で数値が一致していません</strong>。実購入時は見積で確認が必要です。</p>
+</div>
+
+<h3>2-4. Power Platform リクエスト（PPR）上限 ― 設計時に効く制約</h3>
+<p><span class="tag fact">確定</span> ライセンスごとに1日（24時間スライディングウィンドウ）あたりのリクエスト上限が定められています。大量データを扱うフローを設計するときはこの数字が効いてきます。</p>
+<div class="scroll">
+<table>
+<thead><tr><th>ライセンス</th><th>24時間あたりの上限</th></tr></thead>
+<tbody>
+<tr><td>Power Apps Premium / Power Automate Premium / Dynamics 365 エンタープライズ・プロフェッショナル</td><td class="num">40,000（ユーザーあたり）</td></tr>
+<tr><td>Power Apps per app / Power Apps 従量課金 / Microsoft 365 ライセンス（シード）/ Dynamics 365 Team Members</td><td class="num">6,000（ユーザーあたり）</td></tr>
+<tr><td>Power Automate Process / フローごとプラン（レガシ）/ Copilot Studio 基本サービス</td><td class="num">250,000（ライセンスあたり）</td></tr>
+<tr><td>Power Apps ポータル ログイン（有料）</td><td class="num">200</td></tr>
+<tr><td>非ライセンスユーザー（アプリケーションユーザー等）：Power Apps / Power Automate</td><td class="num">25,000（テナント基本値・プール）</td></tr>
+<tr><td>非ライセンスユーザー：Dynamics 365 エンタープライズ／プロフェッショナル</td><td class="num">500,000 ＋ USL ごとに 5,000（最大 10,000,000）</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>ユーザーが複数の有料ライセンスを持つ場合、上限は<strong>合算</strong>されます（例：Customer Service Enterprise ＋ Power Apps Premium ＝ 80,000/日）。ただし Dynamics 365 の「ベース＋アタッチ」モデルでは、アタッチライセンス側に上限は含まれません。</li>
+<li><span class="tag fact">確定</span> <strong>デスクトップフローの実行は Power Platform リクエストを消費しません。</strong>RPA を大量に回しても PPR 上限には当たらない、という重要な性質です。</li>
+<li>5分間隔の上限は 100,000 リクエストで、ライセンス種別に依存しません。</li>
+<li>現在は全組織が「移行期間」にあり、公式上限より緩い制限（例：Premium ならクラウドフローあたり 200,000/日）が適用されています。<strong>移行期間終了後は公式上限が適用される</strong>ため、設計は公式上限（Premium = ユーザーあたり 40,000/日）を基準に行うべきです。</li>
+</ul>
+</section>
+
+<!-- ============================================ -->
+<section class="chapter" id="ch3">
+<h2>3. 環境戦略・ガバナンス（前提整備）</h2>
+
+<p>個別アプリの作り方に入る前に、全社展開を前提とした「土台」を先に決める必要があります。ここを飛ばすと、後から環境の付け替え・DLP の後付け・ライセンス不足による停止といった手戻りが発生します。</p>
+
+<h3>3-1. 環境（Environment）の設計</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>環境</th><th>用途</th><th>Dataverse</th><th>マネージド環境</th><th>作成権限</th></tr></thead>
+<tbody>
+<tr><td>既定環境（Default）</td><td>個人の試作のみ。全社アプリは置かない</td><td>有（既定で作成済み）</td><td>推奨：有効化</td><td>全ユーザー（制限不可）</td></tr>
+<tr><td>市民開発サンドボックス</td><td>部門の試作・学習</td><td>不要（SharePoint 方式なら不要）</td><td>有効</td><td>申請制</td></tr>
+<tr><td>開発（DEV）</td><td>全社アプリの開発</td><td>用途により</td><td>有効</td><td>情報システム部門＋指定メーカー</td></tr>
+<tr><td>検証（UAT）</td><td>受入テスト</td><td>DEV と同構成</td><td>有効</td><td>情報システム部門のみ</td></tr>
+<tr><td>本番（PROD）</td><td>全社アプリの稼働</td><td>用途により</td><td>有効</td><td>情報システム部門のみ</td></tr>
+<tr><td>Power Pages 用（外部公開）</td><td>顧客ポータル。社内系と分離</td><td>必須</td><td>有効</td><td>情報システム部門のみ</td></tr>
+</tbody>
+</table>
+</div>
+<p><span class="tag fact">確定</span> マネージド環境は Power Apps Premium / Power Apps per app / Power Automate Premium / Power Automate Process / Power Automate Hosted Process / Copilot Studio / Power Pages 認証済みユーザー / Power Pages 匿名ユーザー / Dynamics 365 Premium・Enterprise・Team Members のいずれかのライセンス保有者に対する権利として含まれます。追加購入は不要ですが、<strong>その環境のユーザー全員が対象ライセンスを持っている必要があります</strong>。</p>
+
+<div class="box note">
+<span class="t">Power Pages 用環境を分離する理由</span>
+<p>Power Pages のテーブルのアクセス許可は「その環境の Dataverse」に対して効きます。社内業務用 Dataverse と同じ環境に外部公開サイトを置くと、設定ミス1件の影響範囲が社内データ全体に及びます。第7章で扱う情報漏えい事例の多くは、この「影響範囲の広さ」が被害を拡大させています。</p>
+</div>
+
+<h3>3-2. DLP（データ損失防止）ポリシー</h3>
+<p>Power Platform の DLP は、コネクタを「ビジネス」「非ビジネス」「ブロック」の3グループに分類し、<strong>異なるグループのコネクタを同一のアプリ／フロー内で併用できなくする</strong>仕組みです。住宅販売業では「顧客個人情報を扱うコネクタ」と「外部 SaaS・個人向けストレージ」の混在を止めることが主眼になります。</p>
+<div class="scroll">
+<table>
+<thead><tr><th>分類</th><th>コネクタ例</th><th>意図</th></tr></thead>
+<tbody>
+<tr><td>ビジネス</td><td>SharePoint、Outlook、Teams、OneDrive for Business、Dataverse、Approvals、SQL Server、Oracle Database、Planner、Forms</td><td>業務データを扱ってよい経路</td></tr>
+<tr><td>非ビジネス</td><td>RSS、天気、翻訳など個人情報を含まない公開系</td><td>業務データと混ぜない</td></tr>
+<tr><td>ブロック</td><td>個人向け OneDrive、Gmail、Dropbox、X（Twitter）、Facebook など</td><td>顧客情報の社外流出経路を遮断</td></tr>
+</tbody>
+</table>
+</div>
+<p><span class="tag guess">推測</span> 住宅販売業は個人顧客情報（氏名・住所・年収・家族構成・借入情報）を大量に扱うため、個人向けクラウドストレージ系コネクタは原則ブロックが妥当と考えます。ただし実際の分類は各社の情報管理規程に依存するため、規程との突合が前提です。</p>
+
+<h3>3-3. 高度なセキュリティ機能とライセンス前提</h3>
+<p><span class="tag fact">確定</span> 以下の機能は<strong>マネージド環境であることに加え、環境内ユーザーに特定の Microsoft 365 ライセンスが必要</strong>です。E3 のみでは利用できません。</p>
+<div class="scroll">
+<table>
+<thead><tr><th>機能</th><th>必要ライセンス（いずれか）</th></tr></thead>
+<tbody>
+<tr><td>カスタマーマネージドキー（CMK）</td><td>Microsoft 365 / Office 365 A5・E5・G5、M365 A5/E5/F5/G5 コンプライアンス、M365 F5 セキュリティとコンプライアンス、M365 E5/F5/G5 情報保護とガバナンス</td></tr>
+<tr><td>カスタマーロックボックス</td><td>上記に加え M365 E5/F5/G5 Insider Risk Management</td></tr>
+<tr><td>Azure Virtual Network（vNet）サポート</td><td>上記相当のライセンス＋ vNet/サブネット/エンタープライズポリシーを作成できる Azure サブスクリプション</td></tr>
+</tbody>
+</table>
+</div>
+<p>オンプレミス基幹（Oracle / SQL Server）へ Power Platform から接続する構成を「インターネット経由のゲートウェイではなく閉域で」実現したい場合、vNet サポートが選択肢になりますが、上記の通り <strong>E5 相当が必要</strong>です。E3 のみの環境では<strong>オンプレミスデータゲートウェイ方式が現実的な唯一の選択</strong>になります（別紙 第5章参照）。</p>
+
+<h3>3-4. ALM（アプリのライフサイクル管理）</h3>
+<ol class="steps">
+<li><span class="h">ソリューションに入れる</span>アプリ・フロー・接続参照・環境変数をすべて「ソリューション」に格納する。SharePoint リスト方式でも、フローに Process ライセンスを割り当てるには<strong>ソリューション内にフローが存在する必要がある</strong>ため、ソリューション運用は必須と考えてよい。</li>
+<li><span class="h">接続参照と環境変数を使う</span>SharePoint サイト URL・リスト ID・通知先メールアドレスを環境変数にし、DEV/UAT/PROD でハードコードを排除する。</li>
+<li><span class="h">マネージドソリューションで搬送</span>DEV からはアンマネージドでエクスポート、UAT/PROD へはマネージドでインポート。本番環境の直接編集を禁止する。</li>
+<li><span class="h">パイプライン化</span>Power Platform Pipelines（Power Platform 標準機能）または Azure DevOps / GitHub Actions で搬送を自動化する。</li>
+</ol>
+
+<div class="box note">
+<span class="t">この章に必要なライセンス</span>
+<ul>
+<li>マネージド環境：<strong>追加購入不要</strong>（ただし対象環境のユーザー全員が Premium 系ライセンスを保有していること）</li>
+<li>DLP・環境作成・テナント設定：<strong>追加購入不要</strong>（Power Platform 管理者ロール／Microsoft 365 全体管理者）</li>
+<li>CMK / ロックボックス / vNet：<strong>Microsoft 365 E5 相当が別途必要</strong></li>
+</ul>
+</div>
+</section>
+
+<!-- ============================================ -->
+<section class="chapter" id="ch4">
+<h2>4. Power Apps × SharePoint リスト方式</h2>
+
+<h3>4-1. この方式の位置づけ ― 何ができて、どこで破綻するか</h3>
+<p>SharePoint リストをデータストアとする方式は「Microsoft 365 の標準コネクタ内で完結するため追加ライセンスが不要」という強い利点があります。一方で、SharePoint はリレーショナルデータベースではないため、適用限界が明確に存在します。<strong>限界を知らずに全社基幹データを載せることが、この方式の最大のリスク</strong>です。</p>
+
+<h4>SharePoint 側の上限値 <span class="tag fact">確定</span></h4>
+<div class="scroll">
+<table>
+<thead><tr><th>項目</th><th>上限</th><th>実務上の意味</th></tr></thead>
+<tbody>
+<tr><td>1リストあたりのアイテム数</td><td class="num">3,000万</td><td>理論上限。実際は下記のしきい値が先に効く</td></tr>
+<tr><td>リストビューのしきい値</td><td class="num">5,000</td><td><strong>単一クエリで走査できるアイテム数の上限。</strong>インデックス列によるフィルターで結果を 5,000 件未満に絞る必要がある</td></tr>
+<tr><td>リスト／ライブラリ数</td><td class="num">2,000／サイトコレクション</td><td>1サイトに際限なくリストを作らない</td></tr>
+<tr><td>一意のアクセス許可（アイテム単位権限）</td><td class="num">サポート上限 50,000／推奨 5,000</td><td>アイテム単位の権限設定は性能劣化の主因。原則使わない設計にする</td></tr>
+<tr><td>リストアイテムの添付ファイル</td><td class="num">250MB</td><td>現場写真程度なら十分。図面 PDF も通常は収まる</td></tr>
+<tr><td>ファイルアップロード上限</td><td class="num">250GB</td><td>ドキュメントライブラリ側</td></tr>
+<tr><td>バージョン</td><td class="num">メジャー 50,000／マイナー 511</td><td>—</td></tr>
+<tr><td>10万件超のリスト</td><td>—</td><td><strong>権限の継承解除ができなくなる</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<h4>Power Apps 側の「委任（Delegation）」制約 <span class="tag fact">確定</span></h4>
+<p>Power Apps の数式がデータソース側で処理できない（＝委任できない）場合、Power Apps は<strong>先頭 500 件（設定で最大 2,000 件まで変更可）だけを取得して手元で処理します</strong>。この場合、501件目以降に該当レコードがあっても見つかりません。警告は出ますが、エラーにはなりません。「テストデータでは動いたが本番で件数が増えたら間違った結果を返す」という最も危険な壊れ方をします。</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>操作／関数</th><th>数値</th><th>テキスト</th><th>ブール値</th><th>日時</th><th>複合型（選択肢・参照・ユーザー）</th></tr></thead>
+<tbody>
+<tr><td><code>&lt;, &lt;=, &lt;&gt;, &gt;, &gt;=</code></td><td>はい※</td><td>いいえ</td><td>いいえ</td><td>はい</td><td>はい</td></tr>
+<tr><td><code>=</code></td><td>はい</td><td>はい</td><td>はい</td><td>はい</td><td>はい</td></tr>
+<tr><td><code>Filter</code> / <code>LookUp</code></td><td>はい</td><td>はい</td><td>はい</td><td>はい</td><td>はい</td></tr>
+<tr><td><code>IsBlank</code></td><td>—</td><td><strong>いいえ</strong></td><td>—</td><td>—</td><td><strong>いいえ</strong></td></tr>
+<tr><td><code>Sort</code> / <code>SortByColumns</code></td><td>はい</td><td>はい</td><td>はい</td><td>はい</td><td><strong>いいえ</strong></td></tr>
+<tr><td><code>StartsWith</code></td><td>—</td><td>はい</td><td>—</td><td>—</td><td>はい※</td></tr>
+<tr><td><code>UpdateIf</code> / <code>RemoveIf</code></td><td>はい</td><td>いいえ</td><td>—</td><td>—</td><td>いいえ</td></tr>
+</tbody>
+</table>
+</div>
+<p class="src">※ SharePoint の ID 列は Power Apps 上では数値に見えるが実体はテキストであり、<strong>委任されるのは <code>=</code> のみ</strong>。<code>&gt;</code> や <code>&lt;=</code> は ID 列に対して機能しない。※ 選択肢・参照の複合型のサブフィールドに対する <code>StartsWith</code> は委任されない。</p>
+
+<p>さらに、以下は<strong>どのデータソースに対しても委任されません</strong>：<code>If</code>、<code>*</code>、<code>/</code>、<code>Mod</code>、<code>Text</code>、<code>Value</code>、<code>Concatenate</code>（<code>&amp;</code>）、<code>ExactIn</code>、<code>Lower</code>/<code>Upper</code>/<code>Left</code>/<code>Mid</code>/<code>Len</code>、<code>CountRows</code>、<code>Count</code>、<code>FirstN</code>/<code>Last</code>/<code>LastN</code>、<code>Choices</code>、<code>Concat</code>、<code>Collect</code>/<code>ClearCollect</code>、<code>GroupBy</code>/<code>Ungroup</code>。</p>
+<p>また、SharePoint の以下のシステム列は通常<strong>委任されません</strong>：識別子、IsFolder、サムネイル、リンク、名前、FilenameWithExtension、経路、FullPath、ModerationStatus、ModerationComment、コンテンツタイプ、IsCheckedOut、VersionNumber ほか。</p>
+
+<div class="box ng">
+<span class="t">SharePoint リスト方式を選んではいけない条件</span>
+<ul>
+<li>1テーブル相当のレコードが<strong>数十万件規模</strong>になり、かつ全件横断の集計・検索が必要（→ Dataverse / SQL）</li>
+<li><strong>行レベルで「担当者本人と上長だけが見える」</strong>といった権限制御が必須（→ Dataverse。SharePoint のアイテム単位権限は性能上限に当たる）</li>
+<li>複数テーブルの<strong>結合と参照整合性</strong>が業務要件（→ Dataverse / SQL）</li>
+<li><strong>監査ログをレコード単位で長期保全</strong>する必要がある（→ Dataverse の監査機能）</li>
+<li>外部ユーザー（施主・協力業者）が直接データを触る（→ Power Pages + Dataverse。第7章）</li>
+</ul>
+<p><span class="tag guess">推測</span> 想定企業では「顧客マスタ」「契約」「原価」は SharePoint に載せず基幹／Dataverse に置き、SharePoint リスト方式は<strong>基幹に入る前の一次情報の収集と、部門内で完結する管理業務</strong>に限定するのが妥当と考えます。</p>
+</div>
+
+<h3>4-2. 大きなリストを扱うための実務ルール</h3>
+<ol class="steps">
+<li><span class="h">年度・支店でリストを分割する</span>1リストを 5,000 件未満に保つのが最も確実。例：<code>来場記録_2026_関東</code> のように分割し、アプリ側で対象リストを切り替える。</li>
+<li><span class="h">インデックス列を先に作る</span>リスト設定 &gt; 「インデックス付きの列」で、フィルター条件に使う列（支店コード、ステータス、担当者、年月）へインデックスを作成する。<strong>アイテム数が 5,000 を超えてからではインデックス作成自体が失敗する</strong>ため、リスト作成直後に作る。</li>
+<li><span class="h">既定ビューを必ず絞る</span>既定ビューに「支店 = 自分の支店」「ステータス &lt;&gt; 完了」等のフィルターを設定し、5,000 件を超えないようにする。</li>
+<li><span class="h">アプリ側は委任可能な数式だけで書く</span>検索は <code>StartsWith</code>（テキスト）と <code>=</code> の組み合わせに寄せる。<code>Search()</code> は SharePoint では委任されないケースがあるため、要件を「前方一致検索」に寄せる交渉を行う。</li>
+<li><span class="h">データ行の制限を「1」にしてテストする</span>アプリ設定 &gt; 全般 &gt; 「データ行の制限」を一時的に <code>1</code> にすると、委任されない数式がすべて1件しか返さなくなり、<strong>委任漏れを開発時に確実に検出できる</strong>。Microsoft 公式ドキュメントが推奨する手法。</li>
+<li><span class="h">集計は Power Automate 側に寄せる</span><code>CountRows</code> や <code>GroupBy</code> は委任されないため、夜間バッチのクラウドフローで集計用リストを別途更新し、アプリは集計済みの少量データを読むだけにする。</li>
+</ol>
+
+<h3>4-3. 事例A：住宅展示場 来場受付・追客アプリ</h3>
+
+<h4>業務課題と解決像</h4>
+<p>展示場での来場者アンケートが紙で、支店に持ち帰って Excel 転記 → 基幹投入まで数日かかる。初回接触から初回フォローまでの時間が長く、競合に流れる。これをタブレットでの直接入力に変え、入力と同時に担当営業へ通知し、当日中にフォローする運用に変更する。</p>
+
+<h4>データ設計（SharePoint リスト）</h4>
+<div class="scroll">
+<table>
+<thead><tr><th>リスト名</th><th>主な列</th><th>想定件数</th><th>備考</th></tr></thead>
+<tbody>
+<tr><td>M_展示場</td><td>展示場コード（単一行）、展示場名、支店コード、所在地、有効フラグ</td><td class="num">〜200</td><td>マスタ。全社共通サイト</td></tr>
+<tr><td>M_営業担当</td><td>社員番号、氏名（ユーザー型）、支店コード、在籍フラグ</td><td class="num">〜1,000</td><td>Entra ID との突合は別途フローで</td></tr>
+<tr><td>T_来場記録_&lt;年度&gt;</td><td>受付番号（採番）、来場日時、展示場コード（インデックス）、顧客氏名、フリガナ、郵便番号、住所、電話、メール、家族構成、検討時期（選択肢）、想定予算（数値）、土地有無（選択肢）、来場きっかけ（選択肢）、担当営業（ユーザー型）、フォロー状況（選択肢／インデックス）、同意取得（はい/いいえ）、基幹連携済（はい/いいえ／インデックス）</td><td class="num">年 5万〜10万</td><td><strong>年度＋エリアで分割必須</strong></td></tr>
+<tr><td>T_追客履歴</td><td>受付番号（インデックス）、活動日、活動種別、内容、次回予定日、登録者</td><td class="num">年 20万〜</td><td>受付番号でのみ絞り込む前提。分割必須</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box warn">
+<span class="t">個人情報の同意取得列を設計に組み込む</span>
+<p>来場アンケートは個人情報の直接取得です。利用目的の明示と同意取得の記録（同意日時・同意文面バージョン）を<strong>列として持たせる</strong>ことを設計段階で決めておくべきです。後付けは過去データの扱いが困難になります。<span class="tag guess">推測</span> 具体の同意文面・保存年限は各社の個人情報保護方針に依存するため、法務・コンプライアンス部門との合意が前提です。</p>
+</div>
+
+<h4>構築手順</h4>
+<ol class="steps">
+<li><span class="h">SharePoint サイトを作成する</span>チームサイトを新規作成（例：<code>/sites/sales-showroom</code>）。全社公開ではなく、営業部門の Microsoft 365 グループに紐づける。閲覧権限は「グループメンバーのみ」とし、匿名リンク共有をサイト単位で無効化する。</li>
+<li><span class="h">リストを作成し、列とインデックスを設定する</span>上表の通りリストを作成。<code>展示場コード</code>・<code>フォロー状況</code>・<code>基幹連携済</code> にインデックスを作成する（リスト設定 &gt; インデックス付きの列 &gt; 新しいインデックスの作成）。既定ビューに <code>フォロー状況 &lt;&gt; 完了</code> のフィルターを設定する。</li>
+<li><span class="h">Power Apps キャンバスアプリを作成する</span>make.powerapps.com &gt; 「空のアプリ」&gt; タブレット向けレイアウト。データ &gt; SharePoint コネクタ &gt; サイト URL を指定 &gt; 対象リストを選択。<br>
+  <em>※ 接続作成時は「直接接続（クラウド サービス）」を選択する。オンプレミス SharePoint Server の場合のみゲートウェイ方式（＝プレミアム扱い）になる。</em></li>
+<li><span class="h">画面を作る</span>
+  <ul>
+    <li><strong>受付画面</strong>：展示場を <code>M_展示場</code> から選択（ドロップダウン）。以降の入力は大きめのタッチ操作前提で配置する。</li>
+    <li><strong>入力フォーム</strong>：<code>フォーム</code>コントロール（SharePointForm）を配置し、DataSource を <code>T_来場記録_2026</code>、DefaultMode を <code>FormMode.New</code> に設定。</li>
+    <li><strong>完了画面</strong>：受付番号を表示し、3秒後に受付画面へ戻す（<code>Timer</code>）。</li>
+    <li><strong>一覧・検索画面</strong>：ギャラリーの Items に委任可能な式のみを使う。<br>
+      <code>Filter('T_来場記録_2026', 展示場コード = ddShowroom.Selected.Value, StartsWith(フリガナ, txtSearch.Text))</code></li>
+  </ul>
+</li>
+<li><span class="h">オフライン対応を入れる</span>展示場は通信が不安定な場合がある。<code>SaveData()</code> / <code>LoadData()</code> でローカル保存し、<code>Connection.Connected</code> が真になったタイミングで <code>ForAll</code> + <code>Patch</code> により送信する。<br>
+  <em>※ <code>Collect</code> は委任されないため、オフラインキューは「未送信分のみ」の小さなコレクションに限定する。</em></li>
+<li><span class="h">担当営業への即時通知フローを作る</span>第5章 事例D と同じ手順で「アイテムが作成されたとき」トリガーの自動化フローを作成し、Teams のチャットとモバイルプッシュで担当営業へ通知する。</li>
+<li><span class="h">基幹連携フローを作る</span>基幹に API がある場合はクラウドフロー（第5章）、ない場合は Power Automate for desktop（第6章 事例F）で夜間に一括投入し、<code>基幹連携済</code> を更新する。</li>
+<li><span class="h">配布する</span>アプリを「共有」し、営業部門の Entra ID セキュリティグループに付与。Power Apps モバイルアプリからの利用、または Teams アプリとして固定表示する。</li>
+</ol>
+
+<div class="box note">
+<span class="t">事例A に必要なライセンス</span>
+<ul>
+<li><strong>使用ユーザー（受付担当・営業）</strong>：Microsoft 365 E3 等に付帯する Power Apps 使用権のみで可（SharePoint / Outlook / Teams は標準コネクタ）。<strong>追加費用なし。</strong></li>
+<li>ただし PPR 上限は<strong>ユーザーあたり 6,000/日</strong>（Microsoft 365 シードライセンス）。展示場受付程度の操作量であれば問題にならないが、大量ループ処理をアプリ側で行うと当たり得る。</li>
+<li><strong>作成者（メーカー）</strong>：同上。ただしソリューション運用・環境変数・マネージド環境の恩恵を受けるなら Power Apps Premium（¥2,998/人/月）を情報システム部門の担当者分だけ購入するのが現実的。</li>
+<li>基幹連携で SQL Server / Oracle コネクタ、またはカスタムコネクタを使う場合は、<strong>そのフローの接続所有者に Power Automate Premium（¥2,248/人/月）以上が必要</strong>。</li>
+</ul>
+</div>
+
+<h3>4-4. 事例B：現場工程・施工品質チェックアプリ</h3>
+
+<h4>業務課題と解決像</h4>
+<p>工務担当者が現場で撮った写真を、事務所に戻ってから PC でフォルダに整理し、チェックシート（Excel）に貼り付けて提出している。現場1件あたり30分〜1時間の後処理が発生し、是正指示が翌日以降になる。これをスマートフォンでの撮影・チェック・即時共有に変える。</p>
+
+<h4>データ設計</h4>
+<div class="scroll">
+<table>
+<thead><tr><th>リスト／ライブラリ</th><th>主な列</th><th>備考</th></tr></thead>
+<tbody>
+<tr><td>M_工程マスタ</td><td>工程コード、工程名、表示順、必須チェック項目数</td><td>基礎／土台／建方／屋根／防水／断熱／内装／外構 等</td></tr>
+<tr><td>M_チェック項目</td><td>項目コード、工程コード（インデックス）、項目名、判定種別（合否／数値／写真必須）、法令根拠</td><td>工程ごとに 10〜40 項目</td></tr>
+<tr><td>T_現場</td><td>現場コード、邸名、支店コード（インデックス）、工務担当（ユーザー型）、着工日、完工予定日、ステータス（インデックス）</td><td>基幹からの日次同期</td></tr>
+<tr><td>T_検査記録</td><td>検査ID、現場コード（インデックス）、工程コード、検査日、検査者、総合判定、備考</td><td>年度分割</td></tr>
+<tr><td>T_検査明細</td><td>検査ID（インデックス）、項目コード、判定、実測値、コメント</td><td>件数が最も多い。分割必須</td></tr>
+<tr><td>T_是正指示</td><td>是正ID、検査ID、指摘内容、写真、期限、対応者（ユーザー型）、状態（インデックス）、完了写真</td><td>—</td></tr>
+<tr><td>Lib_現場写真（ドキュメントライブラリ）</td><td>ファイル、現場コード、工程コード、撮影日時、撮影者、位置情報</td><td>リスト添付ではなくライブラリにする（後述）</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box warn">
+<span class="t">写真はリストの「添付ファイル」ではなくドキュメントライブラリへ</span>
+<p>リストアイテムの添付ファイルは1ファイル 250MB まで格納できますが、<strong>添付ファイルはメタデータでの検索・一覧化ができず、あとから「この現場のこの工程の写真だけ集める」ができません</strong>。ドキュメントライブラリに保存し、現場コード・工程コードを列として持たせることで、検索・一括ダウンロード・保存年限ポリシーの適用が可能になります。<span class="tag guess">推測</span> 住宅は長期保証（構造 10年〜最長 60年等）が前提のため、施工写真の長期保全は業務上ほぼ必須と考えられます。</p>
+</div>
+
+<h4>構築手順</h4>
+<ol class="steps">
+<li><span class="h">ライブラリとリストを作成し、保存年限ポリシーを設定する</span>Lib_現場写真 に Microsoft Purview の保持ラベル（例：引渡し後 10年保持）を適用する方針を情報管理部門と合意する。<br><span class="tag unk">未確認</span> 保持年限の具体値は各社の品質保証規程・住宅瑕疵担保履行法の運用に依存するため、本書では決められません。</li>
+<li><span class="h">Power Apps（電話レイアウト）を作成する</span>「空のアプリ」&gt; 電話向けレイアウト。データソースに上記リスト／ライブラリを追加する。</li>
+<li><span class="h">現場選択画面</span>ギャラリーの Items：<br>
+  <code>Filter('T_現場', 工務担当.Email = User().Email, ステータス = "施工中")</code><br>
+  <em>※ ユーザー型列は Email と DisplayName のみが委任可能。<code>工務担当.Email = User().Email</code> は委任される。</em></li>
+<li><span class="h">チェックリスト画面</span>選択した工程の <code>M_チェック項目</code> をギャラリーで表示し、各行にトグル（合否）／テキスト入力（実測値）／カメラボタンを配置する。判定結果は画面内のコレクション <code>colResult</code> に一時保持する。</li>
+<li><span class="h">カメラ撮影と保存</span><code>Camera</code> コントロール、または <code>AddMediaButton</code>（デバイスの標準カメラを起動）を使用。撮影した画像は <code>colPhotos</code> に蓄積し、保存時に一括送信する。<br>
+  ファイル名は <code>現場コード_工程コード_yyyyMMdd_HHmmss_連番.jpg</code> のように規則化し、後段の検索性を確保する。<br>
+  <em>※ 画像をそのまま Base64 で SharePoint に送ると、1枚あたりのサイズが大きく通信・処理時間が伸びる。撮影解像度をアプリ側で抑える（<code>Camera.StreamRate</code> ではなく撮影サイズの設計）か、Power Automate 側で圧縮する運用にする。</em></li>
+<li><span class="h">保存処理</span>
+<pre><code>// 1) 検査ヘッダを作成
+Set(varInspect,
+    Patch('T_検査記録', Defaults('T_検査記録'),
+        { 現場コード: varGenba.現場コード,
+          工程コード: ddProcess.Selected.工程コード,
+          検査日: Now(),
+          検査者: { '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",
+                     Claims: "i:0#.f|membership|" &amp; Lower(User().Email),
+                     DisplayName: User().FullName, Email: User().Email },
+          総合判定: If(CountIf(colResult, 判定 = "否") &gt; 0, "要是正", "合格") }));
+
+// 2) 明細を一括作成
+ForAll(colResult,
+    Patch('T_検査明細', Defaults('T_検査明細'),
+        { 検査ID: varInspect.ID, 項目コード: 項目コード,
+          判定: 判定, 実測値: 実測値, コメント: コメント }));
+
+// 3) 写真をライブラリへ（Power Automate 呼び出し）
+ForAll(colPhotos,
+    'アップロード現場写真'.Run(varGenba.現場コード,
+        ddProcess.Selected.工程コード, JSON(画像, JSONFormat.IncludeBinaryData)));</code></pre>
+  <em>※ <code>ForAll</code> + <code>Patch</code> は1件ずつ API を呼ぶため、件数が多いと PPR を消費し遅くなる。40 項目程度なら実用範囲だが、数百件になる場合はフロー側に JSON を一括で渡して処理させる。</em></li>
+<li><span class="h">是正指示の通知フローを作る</span><code>総合判定 = "要是正"</code> のとき、是正レコードを作成し、対応者と現場監督へ Teams 通知する（第5章）。</li>
+<li><span class="h">オフライン対応</span>現場は通信状況が悪い場合がある。チェック結果と写真をローカル保存し、通信回復時に送信するキューを実装する（事例A と同様）。</li>
+<li><span class="h">帳票出力</span>検査記録を PDF 化して基幹または顧客へ提出する必要がある場合は、第5章 事例E（帳票生成）を参照。</li>
+</ol>
+
+<div class="box note">
+<span class="t">事例B に必要なライセンス</span>
+<ul>
+<li><strong>使用ユーザー（工務担当・協力業者の自社社員）</strong>：Microsoft 365 E3 等の付帯権利で可。<strong>追加費用なし。</strong></li>
+<li><strong>協力業者（社外）に使わせる場合</strong>：Microsoft 365 のライセンスを持たない外部者はこの方式では使えない。ゲストユーザーにアプリを共有する場合、<strong>ゲスト側にも Power Apps ライセンスの割り当てが必要</strong>（アプリをホストするテナント側、またはゲストのホームテナント側のいずれかで）。現実的には第7章の Power Pages を使う。</li>
+<li>写真を大量に扱うため、<strong>SharePoint ストレージ容量</strong>に注意。テナント合計は「1TB ＋ ライセンスあたり 10GB」。3,000 ライセンスなら 1TB + 30TB = 31TB。追加ストレージは 1GB 単位で購入可能。</li>
+</ul>
+</div>
+
+<h3>4-5. 事例C：アフター点検・不具合受付アプリ（社内側）</h3>
+<p>引渡し済み住宅の定期点検（3か月・1年・2年・5年・10年…）の予定管理と、コールセンターに入った不具合連絡の一次受付を社内側で扱うアプリです。施主側の画面は第7章の Power Pages（事例H）で作り、<strong>同じ業務を社内アプリと外部ポータルの2面で構成する</strong>のが実務上の典型形です。</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>リスト</th><th>主な列</th><th>備考</th></tr></thead>
+<tbody>
+<tr><td>T_物件</td><td>物件コード、施主氏名、住所、引渡日（インデックス）、構造、保証区分、担当支店（インデックス）</td><td>基幹から日次同期。数十万件規模になるため<strong>支店別に分割</strong></td></tr>
+<tr><td>T_点検予定</td><td>予定ID、物件コード（インデックス）、点検種別、予定年月（インデックス）、状態（インデックス）、実施日、担当者</td><td>年度分割</td></tr>
+<tr><td>T_不具合受付</td><td>受付番号、物件コード（インデックス）、受付日時、受付経路、症状分類、内容、緊急度（インデックス）、状態（インデックス）、担当者、写真</td><td>年度分割</td></tr>
+<tr><td>T_対応履歴</td><td>受付番号（インデックス）、対応日時、対応者、対応内容、部材手配、費用区分</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box ng">
+<span class="t">この事例は SharePoint リスト方式の限界に最も近い</span>
+<p>引渡し済み物件が数十万件規模になると、「物件マスタ」を SharePoint リストで持つのは 5,000 件しきい値との戦いになります。支店分割・インデックス・ビューのフィルターを徹底すれば動作しますが、<strong>全社横断の検索（例：全国で同一症状の不具合を抽出）は委任されない集計になるため成立しません</strong>。</p>
+<p><span class="tag guess">推測</span> 本書の想定規模では、アフター領域は <strong>Dataverse または Dynamics 365 Field Service（第8章）を本命とし、SharePoint リスト方式は支店単位の運用補助に留める</strong>のが妥当と考えます。ただしこれは「SharePoint リスト方式で作れない」という意味ではなく、「全社横断の要件が入った時点で作り直しになる」という意味です。要件確定前に方式を固定しないことを推奨します。</p>
+</div>
+
+<h3>4-6. Power Apps 側の共通実装ルール（住宅販売業向け）</h3>
+<ul>
+<li><strong>個人情報のマスキング</strong>：一覧画面では電話番号・住所を伏字にし、詳細画面で権限のあるユーザーのみ表示する。<code>If(varIsManager, 電話, "***-****-" &amp; Right(電話,4))</code> のような単純な分岐でも、画面共有時の意図せぬ露出を防げる。</li>
+<li><strong>ユーザー型列の書き込み</strong>：SharePoint のユーザー型列への Patch は上記コードの通り <code>Claims</code> を含むレコード形式が必要。ここは毎回つまずくポイント。</li>
+<li><strong>選択肢列</strong>：<code>Choices()</code> は委任されない。選択肢が多い場合はマスタリストを作り、ドロップダウンの Items をそのリストにする。</li>
+<li><strong>採番</strong>：SharePoint に採番機能はない。連番が必要なら「採番用リストを1件だけ持って更新する」方式はレースコンディションが起きる。<strong>Power Automate 側で採番する</strong>か、<code>yyyyMMdd-GUID 下6桁</code> のような衝突しにくい ID にする。</li>
+<li><strong>削除</strong>：物理削除はせず「無効フラグ」で論理削除する。SharePoint のごみ箱は 93 日で消える。</li>
+<li><strong>アプリの分割</strong>：1つの巨大アプリにせず、業務単位でアプリを分ける。Power Apps は画面数・コントロール数が増えると起動が目に見えて遅くなる。</li>
+</ul>
+</section>
+
+<!-- ============================================ -->
+<section class="chapter" id="ch5">
+<h2>5. Power Automate クラウドフロー</h2>
+
+<h3>5-1. フローの種類と使い分け</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>種類</th><th>トリガー</th><th>住宅販売業での用途例</th></tr></thead>
+<tbody>
+<tr><td>自動化フロー</td><td>アイテム作成／更新、メール受信、Forms 送信、Dataverse 行変更</td><td>来場記録の登録通知、是正指示の発行、問い合わせメールの自動起票</td></tr>
+<tr><td>インスタントフロー</td><td>ボタン、Power Apps からの呼び出し、Teams メッセージ</td><td>アプリからの帳票生成、承認依頼の手動起票</td></tr>
+<tr><td>スケジュール済みフロー</td><td>時刻指定</td><td>夜間の基幹同期、点検予定の月次生成、未対応案件の督促</td></tr>
+<tr><td>デスクトップフロー（RPA）</td><td>クラウドフローから呼び出し／スケジュール</td><td>第6章</td></tr>
+<tr><td>ビジネスプロセスフロー</td><td>—</td><td>Dataverse 上の段階管理（第8章）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>5-2. 事例D：稟議・特価承認フロー（値引き決裁）</h3>
+
+<h4>業務課題</h4>
+<p>住宅の商談では、標準価格からの値引き（特価）に社内決裁が必要です。金額帯によって決裁者が支店長 → エリア長 → 本部長と変わり、紙とメールで回っているため、決裁完了まで数日かかり商談機会を逃す。</p>
+
+<h4>構築手順</h4>
+<ol class="steps">
+<li><span class="h">申請の入り口を決める</span>Power Apps（事例A の商談画面から起票）または Microsoft Forms。本書では Power Apps からの起票を前提とする。SharePoint リスト <code>T_特価申請</code> に申請レコードを作成する。</li>
+<li><span class="h">自動化フローを作成する</span>make.powerautomate.com &gt; 「自動化したクラウドフロー」&gt; トリガー「アイテムが作成されたとき（SharePoint）」。サイトアドレスとリスト名を環境変数から取得する構成にする。</li>
+<li><span class="h">決裁ルートを決定する</span>「条件」または「スイッチ」アクションで値引き額を判定し、承認者を変数に格納する。
+<pre><code>値引き額 &lt; 500,000        → 支店長
+500,000 〜 1,999,999    → 支店長 → エリア長
+2,000,000 以上          → 支店長 → エリア長 → 営業本部長</code></pre>
+  承認者は <code>M_決裁権限</code> リストから <code>支店コード</code> と <code>役職</code> で引く（ハードコードしない）。</li>
+<li><span class="h">Approvals（承認）アクションを配置する</span>「開始して承認を待機」アクションを使用。承認種別は「承認/拒否 - 最初に応答」または「すべてのユーザーの承認が必要」。<br>
+  <strong>Approvals コネクタは標準コネクタ</strong>のため、Microsoft 365 ライセンスの範囲で利用できる。</li>
+<li><span class="h">多段承認は「範囲（Scope）」で段ごとに囲む</span>1段目が拒否された場合に2段目へ進まないよう、各段を Scope でまとめ、<code>実行条件の構成</code> で「前のアクションが成功した場合のみ」に設定する。</li>
+<li><span class="h">結果を書き戻し、通知する</span>SharePoint アイテムの <code>決裁状態</code>・<code>決裁日時</code>・<code>決裁者</code>・<code>決裁コメント</code> を更新し、申請者へ Teams で通知する。</li>
+<li><span class="h">エラー処理を入れる</span>各 Scope の後ろに「実行条件の構成 = 失敗した場合／タイムアウトした場合」の Scope を置き、情報システム部門の Teams チャネルへ投稿する。<strong>これを入れないと、失敗したフローに誰も気づかない</strong>。</li>
+<li><span class="h">督促を入れる</span>別途スケジュール済みフローを作り、<code>決裁状態 = 承認待ち</code> かつ <code>申請日時 &lt; 3営業日前</code> のレコードを抽出して決裁者へリマインドする。</li>
+<li><span class="h">ソリューションに格納する</span>フロー・接続参照・環境変数をソリューションに入れ、DEV → UAT → PROD へ搬送する。</li>
+</ol>
+
+<div class="box note">
+<span class="t">事例D に必要なライセンス</span>
+<ul>
+<li>SharePoint・Approvals・Teams・Outlook はすべて標準コネクタ。<strong>Microsoft 365 E3 の付帯権利で追加費用なし。</strong></li>
+<li>ただし PPR 上限はフロー所有者の権利に依存する。自動・スケジュールフローは<strong>常にフロー所有者の上限</strong>を使う（インスタントフローは実行者の上限）。Microsoft 365 シードライセンス所有者が所有すると <strong>6,000/日</strong>。大量のループを回すフローは、Power Automate Premium（¥2,248/人/月）保有者が所有するか、Process ライセンス（¥22,488/月）をフローに割り当てて 250,000/日にする。</li>
+</ul>
+</div>
+
+<h3>5-3. 事例E：帳票生成（見積書・検査報告書・引渡し書類）</h3>
+<p>住宅販売業は帳票が多く、「Power Platform で作った業務データから所定様式の PDF を出す」要件が必ず発生します。方式によってライセンス要否が変わるため、ここが費用の分岐になります。</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>方式</th><th>概要</th><th>必要ライセンス</th><th>評価</th></tr></thead>
+<tbody>
+<tr><td>Word テンプレート＋Word コネクタ</td><td>Word の「コンテンツコントロール」にデータを差し込み、PDF 変換する</td><td><strong>Word Online (Business) コネクタはプレミアム</strong>。Power Automate Premium が必要</td><td>様式の自由度が高い。定番</td></tr>
+<tr><td>Excel テンプレート＋Excel Online コネクタ＋OneDrive の変換</td><td>Excel に値を書き込み、「ファイルの変換」で PDF 化</td><td>Excel Online (Business)・OneDrive for Business は<strong>標準</strong></td><td>追加費用を避けたい場合の選択肢。レイアウト制御は Excel 側の作り込み次第</td></tr>
+<tr><td>Power Apps の <code>PDF()</code> 関数</td><td>アプリ画面をそのまま PDF 化</td><td>Power Apps の標準機能</td><td>画面レイアウト＝帳票になるため、所定様式の再現には不向き</td></tr>
+<tr><td>Power BI のページ分割されたレポート</td><td>定型帳票を Power BI でレンダリング</td><td>Power BI Premium 容量／Fabric 容量が必要</td><td>大量・定型帳票向け。本書の想定では過剰</td></tr>
+<tr><td>サードパーティ製コネクタ（Encodian / Plumsail 等）</td><td>HTML→PDF、PDF 結合・電子署名など</td><td>カスタム／認定コネクタ＝<strong>プレミアム</strong>。加えてベンダー側の利用料</td><td>PDF 加工が高度な場合に検討</td></tr>
+</tbody>
+</table>
+</div>
+
+<h4>構築手順（Word テンプレート方式）</h4>
+<ol class="steps">
+<li><span class="h">Word テンプレートを作る</span>Word の「開発」タブ &gt; コンテンツコントロール（リッチテキスト／繰り返しセクション）を配置し、各コントロールにタイトルを設定する。繰り返し明細には「繰り返しセクションコンテンツコントロール」を使う。</li>
+<li><span class="h">SharePoint（または OneDrive）にテンプレートを配置する</span>専用ライブラリ <code>Lib_帳票テンプレート</code> を作り、版管理する。</li>
+<li><span class="h">フローを作る</span>Power Apps からの呼び出し（インスタントフロー）で、キーを受け取る → SharePoint から明細を取得 → <strong>「Word ドキュメントにデータを入力する」アクション</strong>で差し込み → 「ファイルの作成」で一時保存 → <strong>「ファイルの変換」（OneDrive for Business）</strong>で PDF 化 → 保存先ライブラリへ格納 → URL をアプリへ返す。</li>
+<li><span class="h">ファイル名と保管場所を規則化する</span><code>物件コード_帳票種別_版数_yyyyMMdd.pdf</code>。保管ライブラリには保持ラベルを適用する。</li>
+<li><span class="h">エラー処理</span>テンプレートのコントロール名変更でフローが壊れるため、テンプレート変更手順を運用ルール化し、UAT で必ず検証する。</li>
+</ol>
+
+<h3>5-4. 事例E2：基幹システムとの API 連携（API がある場合）</h3>
+<ol class="steps">
+<li><span class="h">接続方式を決める</span>基幹が REST/SOAP API を公開している場合は<strong>カスタムコネクタ</strong>、SQL Server / Oracle に直接読み書きする場合は<strong>各 DB コネクタ＋オンプレミスデータゲートウェイ</strong>。いずれも<strong>プレミアム</strong>扱い。</li>
+<li><span class="h">オンプレミスデータゲートウェイを構築する</span>常時起動のサーバー（物理／VM）にインストールする。<strong>スリープや電源断のある端末にインストールしない</strong>こと。可用性が要る場合はゲートウェイクラスターを構成する。</li>
+<li><span class="h">サービスアカウントを用意する</span>フローの接続には「人ではないアカウント」を使う。個人アカウントで作ると、その人の退職・異動でフローが止まる。</li>
+<li><span class="h">冪等性を設計する</span>ネットワーク断による再試行で二重登録が起きないよう、連携キーで重複チェックしてから投入する。</li>
+<li><span class="h">スロットリングに備える</span>コネクタごとに呼び出し上限がある（例：Oracle Database コネクタは1接続あたり 1,500 呼び出し/60秒、同時 200 リクエスト）。大量件数はバッチ分割・並列度の制御を行う。</li>
+</ol>
+
+<div class="box note">
+<span class="t">事例E／E2 に必要なライセンス</span>
+<ul>
+<li>Word コネクタ・SQL Server コネクタ・Oracle Database コネクタ・カスタムコネクタ・オンプレミスデータゲートウェイ：いずれも<strong>プレミアム</strong>。<strong>Power Automate Premium（¥2,248/人/月）または Power Apps Premium（¥2,998/人/月）が接続の所有者に必要。</strong></li>
+<li>ユーザーがフローを直接実行せず、バックグラウンドの自動／スケジュールフローだけであれば、<strong>フロー所有者1名分のライセンス</strong>で足りる場合がある。ただし Power Apps からフローを呼び出す構成では、<strong>アプリの利用者側にもプレミアムコネクタの使用権が必要</strong>になる点に注意（アプリとフローが同一データソースを使う場合のみ、アプリのライセンスに含まれるフロー使用権が適用される）。</li>
+<li>大量処理で PPR 上限に当たる場合は <strong>Power Automate Process（¥22,488/月・フロー単位）</strong>をフローに割り当てて 250,000/日にする。1フローに最大10ライセンスまでスタック可能（＋250,000/日ずつ加算）。または<strong>フローグループ</strong>に割り当てて最大 25 フローで 250,000/日を共有する（スタックはフローグループでは不可）。</li>
+</ul>
+</div>
+
+<h3>5-5. クラウドフロー運用上の実務ポイント</h3>
+<ul>
+<li><strong>「アクション」としてカウントされるもの</strong>：成功・失敗の両方、ページネーションの再試行、変数の初期化なども PPR を消費する。ループ内のアクション数 × 反復回数が消費量になるため、<code>Apply to each</code> の中にアクションを詰め込みすぎない。</li>
+<li><strong>同時実行制御</strong>：<code>Apply to each</code> の並列度は既定 20。SharePoint への同時書き込みが多いとスロットリングされるため、書き込み系は並列度を下げる。</li>
+<li><strong>SharePoint「複数の項目の取得」</strong>：既定の取得件数は 100。「しきい値を超えた場合のページ分割」をオンにし、上限を明示する。<strong>5,000 件を超えるクエリはフィルターとインデックスで必ず絞る</strong>（リストビューのしきい値はフロー経由でも効く）。</li>
+<li><strong>フローの所有者</strong>：共同所有者を必ず2名以上（情報システム部門の共有アカウント含む）設定する。</li>
+<li><strong>監視</strong>：Power Platform 管理センターのフロー分析、および失敗時の Teams 通知を標準の運用セットにする。</li>
+</ul>
+</section>
+
+<!-- ============================================ -->
+<section class="chapter" id="ch6">
+<h2>6. Power Automate for desktop（RPA／デスクトップフロー）</h2>
+
+<h3>6-1. 位置づけ ― 住宅販売業で RPA が要る理由</h3>
+<p><span class="tag guess">推測</span> 住宅販売業では、基幹（顧客・契約・原価）、CAD・積算、住宅性能表示、住宅瑕疵保険、金融機関の融資申込、確認検査機関の申請、登記関連など、<strong>API を持たない／外部に API を開放していないシステム</strong>との往復が多数発生します。ここが RPA の主戦場になります。</p>
+
+<h3>6-2. アテンド型と無人型 ― ライセンスが決定的に変わる</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>項目</th><th>アテンド型（Attended）</th><th>無人型（Unattended）</th><th>ホスト型（Hosted）</th></tr></thead>
+<tbody>
+<tr><td>実行形態</td><td>人が使っている PC 上で、人の監督下で実行</td><td>人がいない PC に自動サインインして実行し、終了後サインアウト</td><td>Microsoft が用意する VM 上で無人実行</td></tr>
+<tr><td>必要ライセンス</td><td><strong>Power Automate Premium</strong>（¥2,248/人/月）にアテンド型ボット1体が含まれる</td><td><strong>Power Automate Process</strong>（¥22,488/ボット/月）</td><td><strong>Power Automate Hosted Process</strong>（¥32,233/ボット/月）</td></tr>
+<tr><td>並列実行</td><td>1ユーザー1体</td><td>同時実行したい本数だけ Process ライセンスを購入しマシンに割り当てる</td><td>ホスト型マシングループで自動スケール・負荷分散が可能</td></tr>
+<tr><td>インフラ管理</td><td>利用者の PC</td><td><strong>自社で VM／PC を用意・維持</strong></td><td><strong>不要</strong>（Azure VM Scale Sets 上で Microsoft が管理）</td></tr>
+<tr><td>PPR 上限</td><td>ユーザーあたり 40,000/日（クラウドフロー側）</td><td>ライセンスあたり 250,000/日</td><td>ライセンスあたり 250,000/日</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box warn">
+<span class="t">見落としやすい前提 <span class="tag fact">確定</span></span>
+<ul>
+<li><strong>無人実行のためにマシンを登録する行為自体に、Power Automate Premium ユーザーが必要</strong>です。Process ライセンスだけを買っても、マシン登録・デスクトップフロー作成・デスクトップフロー接続の作成はできません。「Premium ×最低1名 ＋ Process ×必要ボット数」が最小構成になります。</li>
+<li>Power Automate ポータルの<strong>ワークキュー・コンピューター一覧・デスクトップフロー一覧などの監視ページは、Power Automate Premium を持つユーザーにしか表示されません</strong>。運用担当者にも Premium が要ります。</li>
+<li>Power Automate <strong>無料ライセンス</strong>では、標準コネクタのみのクラウドフロー作成（共有なし）と、デスクトップフローのローカルでの作成・アテンド実行のみが可能です。クラウドからのトリガーはできません。</li>
+<li><strong>無人 RPA で Microsoft 365 / Office 365 を自動操作する場合、製品使用条件により追加ライセンス（Microsoft 365 - 無人ライセンス）が必要になる場合があります。</strong>Excel マクロ相当の処理を無人ボットにやらせる設計では、必ず確認してください。</li>
+<li>Power Automate Premium ライセンスに含まれていた <strong>5,000 AI Builder クレジットは 2026年11月1日に削除されます</strong>。帳票 OCR（フォーム処理）を RPA と組み合わせている場合、代替の容量手当てが必要になります。</li>
+</ul>
+</div>
+
+<h3>6-3. マシン管理（コンピューター登録）</h3>
+<ol class="steps">
+<li><span class="h">Power Automate for desktop をインストールする</span>インストーラーで「コンピューター ランタイム アプリをインストールして、Power Automate クラウド ポータルに接続する」にチェックを入れる。<br>
+  <em>※ <strong>Windows 10 Home / Windows 11 Home では直接接続が利用できません。</strong>Pro / Enterprise / Windows Server が必要です。</em></li>
+<li><span class="h">マシンランタイムにサインインし、環境を選ぶ</span>サインインすると、現在選択中の環境に自動登録される。1台のマシンは<strong>同時に1つの環境</strong>でしかクラウドからのデスクトップフローを実行できない。環境を変更すると既存の接続はすべて削除される。</li>
+<li><span class="h">権限を確認する</span>マシンを登録するには <strong>「環境作成者」または「デスクトップ フロー コンピューター所有者」</strong>ロールが必要。環境管理者は、この3つのセキュリティロール（コンピューター所有者／コンピューター ユーザー／コンピューター ユーザー共有可能）で登録可能者を絞れる。</li>
+<li><span class="h">マシングループを作る</span>複数台で負荷分散するなら「コンピューター グループ」を作成し、マシンを追加する。<strong>1グループ最大 50 台。</strong>デスクトップフローがキューに滞留できるのは<strong>最大 12 時間</strong>。</li>
+<li><span class="h">デスクトップフロー接続を作成する</span>クラウドフローの「デスクトップ フローを実行する」アクションで、接続 = 「コンピューターに直接接続」を選び、対象マシンと、サインインに使う Windows のユーザー名／パスワードを登録する。<br>
+  <em>※ <strong>デスクトップフロー用のゲートウェイはサポート終了しています。</strong>旧構成が残っている場合は直接接続へ移行が必要です。</em></li>
+<li><span class="h">無人ボットを割り当てる</span>Process キャパシティ（または無人 RPA アドオン容量）を対象マシンに割り当てる。1マシン上の各無人ボットは<strong>同時に1本のデスクトップフローのみ</strong>実行できる。N 本の同時実行には N 体のボットが必要。<br>
+  <em>※ 無人アドオンは環境ごとに割り当てる。複数環境で無人実行するなら、それぞれに容量割当が要る。</em></li>
+<li><span class="h">メンテナンスモードを使う</span>マシンへの資材適用時は、Power Automate ポータル &gt; 監視 &gt; マシン &gt; 設定 &gt; 「メンテナンス モードを有効にする」で新規実行の割当を止める。実行中のフローはキャンセルされない。</li>
+</ol>
+
+<h3>6-4. 無人実行の技術的制約 ― 設計前に必ず把握すべき事項 <span class="tag fact">確定</span></h3>
+<div class="box ng">
+<ul>
+<li>Power Automate は無人実行のために対象マシンに<strong>リモートデスクトップ（RDP）セッションを作成</strong>します。<strong>コンソールセッションには接続できません。</strong></li>
+<li><strong>Windows 10 / Windows 11 では、アクティブな Windows ユーザーセッションが存在する（ロック中を含む）と無人デスクトップフローを実行できません。</strong>つまり「誰かがログオンしたままの PC」は無人ボットにできません。</li>
+<li>Windows Server では、デスクトップフロー接続と同じユーザーでロック済みセッションが開いているとエラーになります。</li>
+<li>接続で指定するユーザーは、対象マシンの<strong>「リモート デスクトップ ユーザー」グループのメンバー</strong>である必要があります（一部の Citrix 構成では「ダイレクト アクセス ユーザー」グループ）。</li>
+<li><strong>無人デスクトップフローは昇格された特権では起動できません。</strong></li>
+<li>RDP セッションの既定の画面解像度は作成時と異なる場合があり、<strong>UI 要素が見つからない／別の要素を操作するという不具合の主因</strong>になります。無人モード用に画面解像度を明示設定してください。</li>
+<li><strong>オーディオ機器・カメラ・ビデオキャプチャ周辺機器は無人デスクトップフローでサポートされません。</strong></li>
+<li>仮想マシンの場合、ランタイムのインストール<strong>後</strong>にクローンを作成しないでください（登録が重複・破損します）。PC のリセットでもマシン登録は失われます。</li>
+<li>Teams 環境ではデスクトップフローの作成・デバッグはできますが、<strong>マシンの登録はできません</strong>。また Dataverse for Teams ではデスクトップフローはサポートされません。</li>
+</ul>
+</div>
+
+<h4>Windows セッションの再利用</h4>
+<p>既定では無人実行のたびに新しい Windows セッションが作成され、終了時にサインオフされます。「無人型の実行に対してセッションを再利用する」設定（監視 &gt; コンピューター &gt; 設定）を有効にすると、実行後にセッションをロックして保持し、次回の実行で再利用できます。起動時間の短縮に有効ですが、<strong>1ユーザーが複数セッションを持てるマシンでは再利用はサポートされません</strong>。</p>
+
+<h3>6-5. 事例F：基幹システムへの一括転記 RPA</h3>
+
+<h4>業務課題</h4>
+<p>来場記録・契約変更・実行予算の修正などを、担当者が基幹の専用画面に1件ずつ手入力している。1件3〜5分、全社で月数千件。誤入力も発生する。</p>
+
+<h4>構築手順</h4>
+<ol class="steps">
+<li><span class="h">対象業務を選定する</span>RPA 化の適性は「①件数が多い ②手順が定型 ③判断が少ない ④画面が安定している」の4条件。<strong>画面が頻繁に変わるシステムは RPA 化してはいけません</strong>（保守コストが自動化効果を上回る）。</li>
+<li><span class="h">入力データの受け渡し場所を決める</span>SharePoint リスト（<code>基幹連携済 = いいえ</code> の行）を「投入待ちキュー」とする。あるいは Power Automate の<strong>ワークキュー</strong>機能を使う（Premium 機能）。</li>
+<li><span class="h">デスクトップフローを作る</span>Power Automate for desktop を起動 &gt; 新しいフロー。
+  <ul>
+    <li>入力変数：<code>vIn_JSON</code>（クラウドフローから渡される投入対象データの JSON 文字列）</li>
+    <li>出力変数：<code>vOut_Result</code>（成功／失敗と、失敗理由）</li>
+  </ul>
+</li>
+<li><span class="h">画面操作を記録せず、アクションで組み立てる</span>レコーダーによる自動生成は壊れやすい。<strong>UI 要素を明示的に選択し、セレクターを手で整える</strong>（可変部分をワイルドカード化する）。ブラウザ画面なら「Web ページ上の要素」アクション群、Windows アプリなら「UI オートメーション」アクション群を使う。</li>
+<li><span class="h">堅牢化する</span>
+  <ul>
+    <li>各操作の前に「ウィンドウ／要素が存在するまで待機」を入れる。固定の <code>Wait</code> だけに頼らない。</li>
+    <li>「ブロック エラー発生時」で例外を捕捉し、<strong>スクリーンショットを取得してエラー時の画面状態を残す</strong>。</li>
+    <li>処理の最後に、基幹側の登録結果（受付番号など）を画面から読み取り、出力変数に返す。<strong>「入れたつもりで入っていない」を防ぐ検証ステップを必ず入れる。</strong></li>
+  </ul>
+</li>
+<li><span class="h">クラウドフローから呼び出す</span>スケジュール済みフロー（例：毎日 22:00）→ SharePoint「複数の項目の取得」（<code>基幹連携済 eq 0</code>、インデックス列でフィルター）→ <code>Apply to each</code>（並列度1）→「デスクトップ フローを実行する」（実行モード：無人）→ 結果を SharePoint に書き戻す。</li>
+<li><span class="h">結果を通知する</span>失敗件数が1件以上なら、明細付きで情報システム部門と業務所管部門の Teams チャネルへ投稿する。</li>
+<li><span class="h">資格情報を Azure Key Vault に置く</span>基幹のログイン ID／パスワードをフロー内にハードコードしない。デスクトップフローから Key Vault を参照する構成にする（Key Vault の利用には Azure サブスクリプションが必要）。</li>
+</ol>
+
+<div class="box note">
+<span class="t">事例F に必要なライセンス（最小構成の例）</span>
+<ul>
+<li><strong>Power Automate Premium</strong> ¥2,248/人/月 × 2名（RPA 開発者1＋運用者1）＝ 月 ¥4,496<br>　→ マシン登録、デスクトップフロー作成、監視ページ閲覧に必須</li>
+<li><strong>Power Automate Process</strong> ¥22,488/ボット/月 × 同時実行本数<br>　→ 夜間に1本ずつ流すなら1体。3拠点分を並列で流すなら3体</li>
+<li>無人ボット用の Windows マシン（自社 VM）の費用は別途。自社で用意したくない場合は <strong>Hosted Process</strong> ¥32,233/ボット/月に置き換える（差額 ¥9,745/月で VM 管理が不要になる）</li>
+<li>基幹が Microsoft 365 / Office 365 を含む場合は、製品使用条件により<strong>無人ライセンスが別途必要になる可能性</strong>あり（要確認）</li>
+</ul>
+<p>最小構成の月額：<code>4,496 + 22,488 = 約 ¥26,984/月</code>（自社 VM 費用別）。<span class="tag guess">推測</span> 月数千件 × 3分の手入力を置き換える前提なら、人件費換算で十分に見合う水準と考えられますが、実際の効果は対象業務の件数・単価に依存します。</p>
+</div>
+
+<h3>6-6. 事例F2：外部サイトからの情報取得（金融機関・検査機関）</h3>
+<p>金融機関の融資審査状況照会、確認検査機関の進捗照会など、Web 画面でしか確認できない情報を定期取得して社内に集約するパターンです。</p>
+<div class="box ng">
+<span class="t">実施前に必ず確認すべき事項</span>
+<ul>
+<li><strong>対象サイトの利用規約で自動アクセスが禁止されていないか。</strong>禁止されている場合は実施できません。</li>
+<li><strong>多要素認証（MFA）が必須のサイトは RPA での自動サインインが成立しません。</strong>アテンド型（人が認証してからボットが続きを行う）に切り替えるか、API 提供の有無を先方に確認するのが筋です。</li>
+<li>CAPTCHA が導入されているサイトは自動化の対象外と判断してください。</li>
+<li>取得した情報に個人情報が含まれる場合、社内の保管ルールと取得元の許諾範囲を確認してください。</li>
+</ul>
+<p><span class="tag guess">推測</span> 上記のうち MFA と利用規約が実務上最大の障壁になると考えられます。本書では「技術的には可能だが、実施可否は各社・各サイトとの取り決めに依存する」という整理に留めます。</p>
+</div>
+</section>
+
+<!-- ============================================ -->
+<section class="chapter" id="ch7">
+<h2>7. Power Pages（顧客ポータル）とセキュリティ</h2>
+
+<h3>7-1. Power Pages とは ― SharePoint 方式との決定的な違い</h3>
+<p>Power Pages は、<strong>Microsoft 365 のライセンスを持たない社外の人</strong>（施主、OB 顧客、協力業者）が直接ログインして使う Web サイトを作る製品です。データ基盤は <strong>Dataverse 固定</strong>で、SharePoint リストをデータソースにすることはできません。</p>
+<div class="scroll">
+<table>
+<thead><tr><th>観点</th><th>Power Apps + SharePoint</th><th>Power Pages</th></tr></thead>
+<tbody>
+<tr><td>利用者</td><td>Microsoft 365 ライセンス保有者（社内）</td><td><strong>誰でも（社外の個人・法人）</strong></td></tr>
+<tr><td>データ基盤</td><td>SharePoint リスト</td><td><strong>Dataverse（必須）</strong></td></tr>
+<tr><td>認証</td><td>Microsoft Entra ID</td><td>Microsoft Entra 外部 ID、Microsoft アカウント、LinkedIn、ローカル認証、その他 OIDC/SAML プロバイダー</td></tr>
+<tr><td>権限モデル</td><td>SharePoint の権限（サイト／リスト／アイテム）</td><td><strong>Web ロール × テーブルのアクセス許可 × ページのアクセス許可</strong></td></tr>
+<tr><td>課金</td><td>Microsoft 365 に付帯（追加費用なし）</td><td><strong>サイト単位の容量パック</strong>（認証済みユーザー／匿名ユーザー）</td></tr>
+<tr><td>設定ミスの影響</td><td>社内に限定されやすい</td><td><strong>インターネット全体に露出しうる</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>7-2. 事例G／H：施主マイページ（引渡し書類＋点検予約）</h3>
+
+<h4>提供する機能（想定）</h4>
+<ul>
+<li>引渡し書類（設計図書、保証書、住宅設備の取扱説明、竣工写真）の閲覧・ダウンロード</li>
+<li>定期点検の予定確認と日程予約・変更</li>
+<li>不具合の連絡（症状の選択＋写真添付）と対応状況の確認</li>
+<li>リフォーム・メンテナンスのお知らせ（セグメント配信の着地点）</li>
+<li>※ 契約・請求・原価など<strong>社内専用情報は絶対に同一 Dataverse 環境に置かない</strong></li>
+</ul>
+
+<h4>Dataverse データ設計（抜粋）</h4>
+<div class="scroll">
+<table>
+<thead><tr><th>テーブル</th><th>役割</th><th>ポータルからのアクセス</th></tr></thead>
+<tbody>
+<tr><td>取引先担当者（contact）</td><td><strong>ポータルユーザーの実体。</strong>施主1人＝1 contact</td><td>自己アクセス（自分のレコードのみ）</td></tr>
+<tr><td>取引先企業（account）</td><td>世帯／法人（協力業者ポータルで使用）</td><td>アカウントアクセス</td></tr>
+<tr><td>物件（カスタム）</td><td>建物情報。contact への参照を持つ</td><td>取引先担当者アクセス（自分に紐づく物件のみ）</td></tr>
+<tr><td>点検予定（カスタム）</td><td>物件への参照</td><td><strong>物件テーブル権限の「子アクセス許可」</strong>として設定</td></tr>
+<tr><td>不具合連絡（カスタム／またはケース）</td><td>物件への参照</td><td>同上（作成・読み取りのみ許可、削除は不可）</td></tr>
+<tr><td>書類（注釈／ファイル列）</td><td>PDF・画像</td><td>子アクセス許可。<strong>権限設計を誤ると他人の図面が見える</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box warn">
+<span class="t">設計の要点：ポータルの権限は「contact からの関係をたどれるか」で決まる</span>
+<p>Power Pages のレコード単位セキュリティは、<strong>サインインしている contact（取引先担当者）レコードから、リレーションシップをたどって到達できるレコードだけを見せる</strong>という考え方です。したがって、<strong>Dataverse のリレーションシップ設計がそのままセキュリティ設計になります。</strong>「物件 → contact」の参照が張られていないテーブルは、契約者本人だけに見せることが構造上できません。ここを後から直すのは非常に高コストです。</p>
+</div>
+
+<h3>7-3. 構築手順</h3>
+<ol class="steps">
+<li><span class="h">専用環境を作る</span>Power Platform 管理センターで Power Pages 用の環境を新規作成（Dataverse 有効、マネージド環境として設定、リージョンは国内）。<strong>社内業務用 Dataverse とは分離する。</strong></li>
+<li><span class="h">Dataverse テーブルとリレーションシップを作る</span>上表の通り作成。contact への参照列（ルックアップ）を必ず持たせる。必要な列だけを作り、社内専用の列（原価・粗利など）はこの環境に持ち込まない。</li>
+<li><span class="h">サイトを作成する</span>make.powerpages.microsoft.com &gt; 新しいサイト &gt; テンプレート選択。作成直後の<strong>サイトの表示設定は既定で「プライベート」</strong>であり、組織内ユーザーのみ閲覧可能。開発中はこのまま維持する。</li>
+<li><span class="h">認証を構成する</span>セキュリティ &gt; ID プロバイダー。施主向けには <strong>Microsoft Entra 外部 ID</strong>（旧 Azure AD B2C 相当）を推奨。ローカル認証（サイト独自の ID/パスワード）は多要素認証やパスワードポリシーの統制が弱いため、可能な限り避ける。<br>
+  <span class="tag unk">未確認</span> Entra 外部 ID の課金（MAU 課金）は Azure 側の料金体系であり、Power Pages のライセンスとは別枠です。本書では実額を確認できていません。</li>
+<li><span class="h">Web ロールを作る</span>セキュリティ &gt; Web ロール。<code>施主</code> / <code>協力業者担当者</code> / <code>協力業者管理者</code> など。<br>
+  <em>※ <strong>すべての認証済みユーザーには「認証されたユーザー」Web ロールが自動的に付与されます。</strong>このロールに権限を付けると、ログインできる全員に効きます。ここが最大の事故ポイント（7-6 参照）。</em></li>
+<li><span class="h">テーブルのアクセス許可を作る</span>セキュリティ &gt; テーブルのアクセス許可。アクセスの種類は以下から選ぶ。
+  <div class="scroll">
+  <table>
+  <thead><tr><th>アクセスの種類</th><th>対象レコード</th><th>使いどころ</th></tr></thead>
+  <tbody>
+  <tr><td><strong>グローバル アクセス</strong></td><td><strong>そのテーブルの全レコード</strong></td><td>公開情報（お知らせ、FAQ、地域マスタ）のみ。<strong>顧客データに使ってはいけない</strong></td></tr>
+  <tr><td>取引先担当者アクセス</td><td>サインイン中の contact に関連付けられたレコード</td><td>物件、点検予定、不具合連絡</td></tr>
+  <tr><td>アカウント アクセス</td><td>サインイン中のユーザーの account に関連付けられたレコード</td><td>協力業者ポータル（同じ会社の担当者間で共有）</td></tr>
+  <tr><td>自己アクセス</td><td>自分自身の contact レコードのみ</td><td>プロフィール編集</td></tr>
+  <tr><td>カスタム アクセス（プレビュー）</td><td>FetchXML フィルター条件を満たすレコード</td><td>関係ベースで表現できない条件。<strong>「拡張された承認」が有効なサイトのみ</strong></td></tr>
+  <tr><td>親（ポータル管理アプリのみ）</td><td>親レコード経由</td><td>デザインスタジオでは「子のアクセス許可」として設定する</td></tr>
+  </tbody>
+  </table>
+  </div>
+  権限は<strong>読み取り／書き込み／作成／削除／追加／追加先</strong>を個別に付与する。必要最小限にする。
+</li>
+<li><span class="h">子のアクセス許可を設定する</span>「物件（取引先担当者アクセス）」の子として「点検予定」「不具合連絡」「注釈（書類）」を設定する。<br>
+  <em>※ 親のテーブル権限に紐づく Web ロールと、子の Web ロールが不一致だとエラーになる。親を先に整える。</em><br>
+  <em>※ <strong>親子のテーブル権限でポリモーフィックルックアップはサポートされません。</strong></em></li>
+<li><span class="h">ページとフォーム／リストを作る</span>デザインスタジオでページを作成し、リスト（一覧）とフォーム（詳細・編集）のコンポーネントを配置する。各コンポーネントの「アクセス許可」から、上記テーブル権限を紐づける。</li>
+<li><span class="h">ページのアクセス許可を設定する</span>ページ単位で「特定の Web ロールにのみ公開」を設定する。<strong>ホームページを含め、認証が必要なページはすべてページ権限を設定する。</strong>JavaScript によるリダイレクトで「ログインしていなければ飛ばす」実装は、<strong>ページ自体は匿名で取得可能なままなので保護になりません。</strong></li>
+<li><span class="h">セキュリティスキャンを実行する</span>セキュリティワークスペース &gt; 「ディープ スキャンの実行」。既定では匿名ページのみが対象。<strong>「認証されたページをスキャンに含める」にチェックし、テスト用のユーザー名／パスワードを入力して認証済みページも検査する。</strong>完了後にメールが届き、失敗したチェックと対処方法がレポートされる（レポートは英語のみ）。<br>
+  <em>※ 前提：Power Pages Core バージョン 1.0.2403.84 以降。</em></li>
+<li><span class="h">WAF と CDN を有効化する</span>7-7 参照。</li>
+<li><span class="h">サイトの表示設定を「パブリック」に変更して公開する</span>上記がすべて完了してから最後に実施する。</li>
+</ol>
+
+<h3>7-4. Power Pages のセキュリティモデル（全体像）</h3>
+<p>Power Pages のセキュリティは、次の層が重なって成立します。<strong>どれか1層でも設定を誤ると、その層の下はすべて無意味になります。</strong></p>
+<div class="scroll">
+<table>
+<thead><tr><th>層</th><th>制御対象</th><th>設定場所</th><th>誤設定時のリスク</th></tr></thead>
+<tbody>
+<tr><td>① サイトの表示設定</td><td>サイト全体を組織内限定にするか公開するか</td><td>サイトの詳細</td><td>開発中サイトがインターネットに露出</td></tr>
+<tr><td>② 認証（ID プロバイダー）</td><td>誰がログインできるか</td><td>セキュリティ &gt; ID プロバイダー</td><td>意図しない ID での登録（自己登録の開放など）</td></tr>
+<tr><td>③ Web ロール</td><td>ログイン後の役割</td><td>セキュリティ &gt; Web ロール</td><td>「認証されたユーザー」ロールへの過剰付与</td></tr>
+<tr><td>④ テーブルのアクセス許可</td><td><strong>どのレコードを読み書きできるか</strong></td><td>セキュリティ &gt; テーブルのアクセス許可</td><td><strong>他人の個人情報の閲覧・改ざん</strong></td></tr>
+<tr><td>⑤ ページのアクセス許可</td><td>ページ／コンポーネントの表示可否</td><td>ページ設定</td><td>管理用ページの露出</td></tr>
+<tr><td>⑥ 列レベルセキュリティ</td><td>特定列の非表示</td><td>Dataverse の列セキュリティプロファイル</td><td>機微列（与信情報等）の露出</td></tr>
+<tr><td>⑦ ポータル Web API</td><td>JavaScript から Dataverse を直接操作する経路</td><td>サイト設定</td><td><strong>有効化すると Dataverse への広いアクセス経路が開く</strong></td></tr>
+<tr><td>⑧ HTTP ヘッダー／CORS</td><td>クロスオリジン、CSP</td><td>ポータル管理アプリ &gt; サイト設定</td><td>XSS、クリックジャッキング</td></tr>
+<tr><td>⑨ WAF / CDN</td><td>ネットワーク層の攻撃防御</td><td>サイトの詳細 &gt; セキュリティ</td><td>一般的な Web 攻撃の素通し</td></tr>
+<tr><td>⑩ セキュリティスキャン</td><td>XSS・安全でないライブラリの検出</td><td>セキュリティワークスペース</td><td>既知の脆弱性の見逃し</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>7-5. 実際に発生している事故 ― 設定ミス起因の情報漏えい</h3>
+<div class="box ng">
+<span class="t">公開情報として確認できる事象</span>
+<ul>
+<li><span class="tag fact">確定</span> 2024年11月、セキュリティベンダー AppOmni が「Power Pages のアクセス制御の設定ミスにより、個人情報（PII）を含む数百万件規模のレコードがインターネット上からアクセス可能な状態になっている」事例を公表。報告された例には、英国 NHS の関連事業者において約110万人分の従業員データ（自宅住所、電話番号、メールアドレス等）が意図せず露出したケースが含まれます。</li>
+<li>主因は、<strong>「匿名ユーザー」および「認証されたユーザー」Web ロールに対する過剰な権限付与</strong>と報告されています。特に「認証されたユーザー」ロールは<strong>ログインできた全員に自動付与される</strong>ため、自己登録を許可したサイトでは「誰でも登録すれば全レコードが見える」状態になり得ます。</li>
+<li><span class="tag fact">確定</span> 2025年2月19日、Microsoft は Power Pages の特権昇格の脆弱性 <strong>CVE-2025-24989</strong>（アクセス制御の不備、CVSS v3.1 基本値 8.2）に対する定例外のセキュリティ更新を実施。<strong>悪用が確認されており</strong>、影響を受けた顧客には Microsoft から個別に通知されたと報じられています。</li>
+</ul>
+<p><span class="tag guess">推測</span> これらは「Power Pages という製品が脆弱」という話ではなく、<strong>「レコード単位の権限設計を作り手が正しく行わないと、既定では守られない」という製品特性がリスクの本体</strong>であると読むのが妥当です。住宅販売業のポータルは、氏名・住所・家族構成・図面という、漏えい時の影響が大きい情報の集合体になるため、設計・レビュー・公開判定の体制を作ることが前提になります。</p>
+</div>
+
+<h3>7-6. セキュリティリスクへの対処 ― 実装チェックリスト</h3>
+
+<h4>(1) テーブルのアクセス許可</h4>
+<ul>
+<li>□ <strong>「グローバル アクセス」を顧客データのテーブルに設定していないこと。</strong>設定してよいのは、誰が見ても支障のない公開情報のみ。</li>
+<li>□ 「認証されたユーザー」Web ロールに、顧客データのテーブル権限を紐づけていないこと。顧客データは専用の Web ロール（例：<code>施主</code>）に紐づけ、contact への割り当てを運用で管理する。</li>
+<li>□ 「匿名ユーザー」Web ロールに紐づく権限が、公開ページに必要な最小限だけであること。</li>
+<li>□ 削除（Delete）権限は原則付与しない。顧客に削除させる業務要件がない限り不要。</li>
+<li>□ 「追加」「追加先」権限の意味を理解して付与していること（関連レコードの紐づけ操作を許可する権限）。</li>
+<li>□ 親子のテーブル権限が、意図した関係（物件 → 点検予定 → 注釈）だけを開いていること。</li>
+<li>□ <strong>Web ロールに紐づいていないテーブル権限は無効</strong>である（Power Pages は保存時に警告する）。無効な権限を「設定済み」と誤認していないこと。</li>
+</ul>
+
+<h4>(2) ページと認証</h4>
+<ul>
+<li>□ ホームページを含む全ページにページのアクセス許可が設定されていること。</li>
+<li>□ 認証はサーバー側の仕組み（ページ権限）で担保し、JavaScript のリダイレクトに依存していないこと。</li>
+<li>□ 自己登録（オープンな新規登録）を許可する場合、<strong>登録しただけでは何も見えない</strong>設計になっていること（Web ロールの付与を業務側の承認プロセスに紐づける）。</li>
+<li>□ 招待コード方式を使う場合、コードの配布経路と有効期限が管理されていること。</li>
+<li>□ 多要素認証を ID プロバイダー側で必須化できているか確認すること。</li>
+</ul>
+
+<h4>(3) ポータル Web API</h4>
+<ul>
+<li>□ <strong>必要がなければ有効化しない。</strong>有効化すると JavaScript から Dataverse に対する広いアクセス経路が開く。</li>
+<li>□ 有効化する場合、対象テーブル・対象列・許可する操作をサイト設定で最小限に限定すること（<code>Webapi/&lt;テーブル名&gt;/enabled</code>、<code>Webapi/&lt;テーブル名&gt;/fields</code> 等）。<code>fields</code> に <code>*</code> を指定しないこと。</li>
+<li>□ Web API 経由のアクセスにもテーブルのアクセス許可が効くことを前提にしつつ、<strong>テーブル権限が緩ければ Web API はそれをそのまま露出する</strong>ことを理解しておくこと。</li>
+</ul>
+
+<h4>(4) 列レベル・データ最小化</h4>
+<ul>
+<li>□ ポータル用の Dataverse 環境に、業務上不要な列・テーブルを持ち込んでいないこと（最も確実な対策は「そもそも置かない」）。</li>
+<li>□ 機微な列には Dataverse の列セキュリティプロファイルを適用していること。</li>
+<li>□ フォームに表示していない列でも、Web API やリストの列指定で取得され得ることを前提に検証していること。</li>
+</ul>
+
+<h4>(5) 公開前の検証</h4>
+<ul>
+<li>□ <strong>別の施主アカウントでログインし、他人のレコードにアクセスできないことを実際に確認</strong>したこと（URL のレコード ID を書き換えるテストを含む）。</li>
+<li>□ 未ログイン状態で、各ページの URL を直接叩いてアクセスできないことを確認したこと。</li>
+<li>□ セキュリティスキャンを「認証されたページを含めて」実行し、指摘を解消したこと。</li>
+<li>□ 第三者によるセキュリティ診断（ペネトレーションテスト）の要否を情報セキュリティ部門と合意したこと。<br>
+  <span class="tag unk">未確認</span> Power Pages（Microsoft のマネージドサービス）に対する顧客主導のペネトレーションテストの可否・手続きは、Microsoft のクラウドサービス侵入テスト規約に従う必要があります。本書では現行規約の詳細を確認できていないため、実施前に Microsoft の規約と自社の契約条件を確認してください。</li>
+</ul>
+
+<h3>7-7. WAF と CDN <span class="tag fact">確定</span></h3>
+<ul>
+<li>Power Pages の WAF は <strong>Azure Front Door</strong>（Microsoft のグローバルエッジネットワーク）を利用して実装されています。有効化すると、サイトトラフィックが Azure Front Door 経由でルーティングされ、到達前に検査されます。</li>
+<li>ポリシーは<strong>「防止（Prevention）」モード</strong>で構成され、マネージドルールセットに一致したリクエストはブロックされます。</li>
+<li>マネージドルールセット（Azure マネージドルールセットのサブセット）が保護する脅威カテゴリ：<strong>クロスサイトスクリプティング、ローカルファイルインクルージョン、リモートファイルインクルージョン、セッション固定、プロトコル攻撃、プロトコル強制</strong>。</li>
+<li>カスタムルールで、<strong>ジオロケーション・IP アドレス・リクエスト URI</strong> を条件に許可／ブロック／レート制限を設定できます。</li>
+<li><strong>CDN と WAF の両方に追加ライセンスは不要</strong>です（Power Pages ライセンスに含まれます）。</li>
+<li>カスタムドメイン（例 <code>my.example.co.jp</code>）を使う場合、有効化に<strong>1回限りのドメイン所有権検証（TXT レコード）</strong>が必要。通常は数分〜48時間以内に完了します。</li>
+</ul>
+<div class="box warn">
+<span class="t">IP 制限と WAF は排他 <span class="tag fact">確定</span></span>
+<p>Power Pages のプラットフォームレベルの IP 制限機能（サイトの詳細 &gt; セキュリティ）は、<strong>WAF が有効な場合はサポートされません。</strong>WAF を使いながら IP でフィルターする場合は、<strong>WAF のカスタムルール</strong>を使う必要があります。協力業者ポータルを「自社ネットワークからのみ」に絞りたいといった要件では、この制約を前提に設計してください。</p>
+</div>
+
+<h3>7-8. Power Pages のライセンス <span class="tag fact">確定</span></h3>
+
+<h4>(1) 課金の考え方</h4>
+<p>Power Pages は<strong>容量ベース</strong>で、「Web サイト／月あたりの認証済みユーザー数」と「Web サイト／月あたりの匿名ユーザー数」の2種類で課金されます。サブスクリプション（容量パック）と従量課金メーターのいずれかを選べます。</p>
+<ul>
+<li><strong>認証済みユーザー</strong>：暦月中にそのサイトにログインしたユニークユーザー数。同月内に何回ログインしても1としてカウント。一意性は contact レコードの ID で判定。</li>
+<li><strong>匿名ユーザー</strong>：暦月中に1つ以上の匿名ページにアクセスしたユニークユーザー数。ブラウザー Cookie の匿名 ID で判定するため、<strong>ブラウザーや端末を変える／Cookie を消すと別ユーザーとしてカウントされます</strong>。</li>
+<li>匿名ユーザーとしてカウントされないもの：試用モード／プライベートモードのサイト、サインイン・登録・招待・外部認証コールバックなどログイン関連ページ、<code>/_</code> で始まるシステムページ（<code>/_services</code>、<code>/_resource</code> 等）、HTTP 3xx/4xx/5xx を返したページ、ボット・クローラー、ブラウザー以外の UA を送る監視システム、静的リソース（CSS/JS/画像）のみのアクセス。</li>
+<li><strong>同日（UTC）に匿名閲覧したユーザーが同じ日にログインした場合、認証済みユーザーとしてのみカウントされます。</strong></li>
+<li>未使用のライセンスは<strong>翌月に繰り越されません</strong>。</li>
+</ul>
+
+<h4>(2) 価格</h4>
+<div class="scroll">
+<table>
+<thead><tr><th>SKU</th><th>日本円（税別・年間契約月額）</th><th>含まれる容量</th><th>Dataverse 付帯</th></tr></thead>
+<tbody>
+<tr><td>Power Pages 認証済みユーザー</td><td class="num">¥29,985 ／ Web サイト/月</td><td>100 ユーザー/サイト/月</td><td>テナント既定 5GB ＋ パックあたり DB 2GB・ファイル 16GB</td></tr>
+<tr><td>Power Pages 匿名ユーザー</td><td class="num">¥11,244 ／ Web サイト/月</td><td>500 ユーザー/サイト/月</td><td>テナント既定 5GB ＋ パックあたり DB 500MB・ファイル 4GB</td></tr>
+</tbody>
+</table>
+</div>
+<p>米ドル建ての階層価格（商用チャネル定価）は以下の通りで、大規模になるほど単価が下がります。</p>
+<div class="scroll">
+<table>
+<thead><tr><th>種別</th><th>階層1</th><th>階層2</th><th>階層3</th></tr></thead>
+<tbody>
+<tr><td>認証済みユーザー（100 ユーザー/パック）</td><td>1パック〜／100+ ユーザー／<strong>$200</strong>/パック/月</td><td>100パック〜／10,000+ ユーザー／<strong>$75</strong></td><td>1,000パック〜／100,000+ ユーザー／<strong>$50</strong></td></tr>
+<tr><td>匿名ユーザー（500 ユーザー/パック）</td><td>1パック〜／500+ ユーザー／<strong>$75</strong>/パック/月</td><td>20パック〜／10,000+ ユーザー／<strong>$37.50</strong></td><td>200パック〜／100,000+ ユーザー／<strong>$25</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>環境への割当最小単位：<strong>認証済みユーザーは環境あたり 25、匿名ユーザーは環境あたり 200。</strong></p>
+
+<h4>(3) 社内ユーザーが Power Pages を使う場合 ― 追加購入が不要になる条件</h4>
+<p><span class="tag fact">確定</span> 以下のライセンスを持つ内部認証ユーザーは、<strong>Power Pages 認証済みユーザー容量を消費しません</strong>。</p>
+<ul>
+<li><strong>Power Apps Premium（ユーザーごと）保有者</strong> → <strong>無制限の Power Pages サイト</strong>にアクセス可</li>
+<li><strong>Dynamics 365 エンタープライズライセンス保有者</strong> → 無制限の Power Pages サイト（ただしライセンスされた Dynamics 365 アプリと同じ環境・同じアプリケーションコンテキストにマップされるサイトに限る）</li>
+<li>Power Apps per app 保有者 → 1つの Power Pages サイト（当該ライセンスが割り当てられた環境内）</li>
+</ul>
+<p>この認識が成立する条件は2つあります。<strong>① ユーザーが Entra ID を使い、組み込みの Azure AD プロバイダー経由でサイトにアクセスすること ② ユーザーが Power Pages サイトと同じテナントでライセンスを割り当てられていること。</strong>別テナントのライセンスは認識されません。</p>
+
+<h4>(4) 費用試算（想定企業の例）</h4>
+<div class="box note">
+<p><strong>前提</strong>：施主マイページ（事例G/H）で、引渡し済み OB 顧客 20 万世帯のうち<strong>月間アクティブが 5%（1万人）</strong>、匿名ページ（点検サービス紹介・FAQ）への月間アクセスが 3 万ユニークと仮定。</p>
+<ul>
+<li>認証済みユーザー：10,000 ÷ 100 = <strong>100 パック</strong> → 階層2 の $75/パック が適用され <code>100 × $75 = $7,500/月</code></li>
+<li>匿名ユーザー：30,000 ÷ 500 = <strong>60 パック</strong> → 階層1（20パック未満ではないので階層2 が適用）<code>60 × $37.50 = $2,250/月</code></li>
+<li>合計 <strong>約 $9,750/月</strong></li>
+</ul>
+<p><span class="tag fact">確定</span> 課金は「サイトにアクセスする可能性のある登録者数」ではなく「<strong>その月に実際にアクセスしたユニークユーザー数</strong>」に基づきます。Microsoft 公式 FAQ は「10万人が使える可能性があるが、その月に使ったのが 5,000 人なら、5,000 ユーザー分の容量を購入する」と明記しています。</p>
+<p><span class="tag guess">推測</span> したがって、住宅のように「利用頻度が年数回」の性質を持つポータルでは、認証済みユーザー課金は<strong>点検時期の集中で月ごとに大きく変動します</strong>。年間の月別ピーク（ハイウォーターマーク）で容量を買う必要があるため、点検案内の発送時期を分散させる運用設計が、そのまま費用対策になります。</p>
+</div>
+
+<h3>7-9. 事例J：協力業者ポータル</h3>
+<p>協力業者（工務店・職人）向けに、発注書の受領、出来高報告、請求書提出、安全書類の提出を行うポータルです。</p>
+<ul>
+<li>権限モデルは <strong>アカウントアクセス</strong>（同じ会社の担当者が同じデータを見る）を基本にする。</li>
+<li>Web ロールを <code>協力業者管理者</code>（自社の全案件・請求を閲覧、担当者を管理）と <code>協力業者担当者</code>（自分の担当案件のみ）に分ける。</li>
+<li>金額情報を扱うため、<strong>列レベルセキュリティ</strong>と<strong>監査の有効化</strong>を必須にする。</li>
+<li>WAF カスタムルールでのジオブロック（国外 IP からのアクセス遮断）を検討する。<span class="tag guess">推測</span> 国内の協力業者のみが利用する前提であれば、国外からのアクセスを遮断することは攻撃面の縮小に有効と考えられます。ただし海外出張中の正規利用を阻害する可能性があるため、業務影響の確認が前提です。</li>
+<li>取引先企業数が数千社、担当者が1社あたり数名とすると、認証済みユーザーの月間アクティブは数千人規模。上記(4)と同じ計算式で容量を見積もる。</li>
+</ul>
+</section>
+
+<!-- ============================================ -->
+<section class="chapter" id="ch8">
+<h2>8. Dynamics 365</h2>
+
+<h3>8-1. Power Platform との関係</h3>
+<p>Dynamics 365 の顧客エンゲージメント系アプリ（Sales / Customer Service / Field Service / Project Operations 等）は、<strong>Dataverse 上に構築されたモデル駆動型アプリ</strong>です。つまり Power Apps と同じ基盤であり、「Dynamics 365 を入れる」＝「Dataverse と、その上の業務テーブル・画面・ロジックを既製品として買う」ことを意味します。</p>
+<p>この性質から、以下の判断軸が導かれます。</p>
+<div class="box note">
+<ul>
+<li><strong>業務が一般的で、既製のデータモデルとプロセスをほぼそのまま使える</strong> → Dynamics 365 を買う</li>
+<li><strong>業界固有でデータモデルが大きく異なる</strong> → Dataverse ＋ Power Apps（モデル駆動型）で自作する</li>
+<li><strong>Microsoft 365 の中で完結する軽量業務</strong> → SharePoint リスト方式（第4章）</li>
+</ul>
+<p><span class="tag guess">推測</span> 住宅販売業では、営業・顧客管理（Sales）とアフターの現場作業管理（Field Service）は既製品との適合度が比較的高く、設計・工事の進行管理や原価管理は業界固有性が強いため自作または既存基幹の継続が現実的、と考えられます。</p>
+</div>
+
+<h3>8-2. 住宅販売業への当てはめ</h3>
+
+<h4>(1) Dynamics 365 Sales ― 長期追客の管理</h4>
+<ul>
+<li>住宅の商談は<strong>検討期間が数か月〜数年</strong>と長い。リード（展示場来場・資料請求）→ 商談 → 受注のパイプラインを、標準の「リード／取引先担当者／営業案件」で表現できる。</li>
+<li><strong>ビジネスプロセスフロー</strong>で「初回接触 → 資金計画 → 土地確定 → プラン提案 → 仮契約 → 本契約」の段階を強制でき、支店ごとにバラバラだった商談管理を統一できる。</li>
+<li>Sales Enterprise には <strong>Dynamics 365 の Copilot とエージェント機能</strong>が含まれる。Sales Premium には<strong>ユーザーあたり月 1,000 Copilot クレジット</strong>が含まれる。</li>
+<li><span class="tag guess">推測</span> 事例A（展示場来場受付）で集めたリードをここに流し込む構成が自然ですが、その場合は SharePoint リストではなく Dataverse に直接書き込む設計（Power Apps + Dataverse）に変わります。SharePoint 方式との二重管理は避けるべきです。</li>
+</ul>
+
+<h4>(2) Dynamics 365 Field Service ― 定期点検とアフター</h4>
+<ul>
+<li>「作業指示（Work Order）」「予約可能リソース」「スケジュールボード」「顧客資産（Customer Asset）」という標準概念が、<strong>住宅の定期点検業務とよく一致します</strong>。</li>
+<li>「顧客資産」を<strong>住宅そのもの、あるいは住宅設備（給湯器、エアコン、太陽光パネル等）</strong>にマッピングすると、設備単位の保証期間・交換履歴・点検履歴が管理できます。</li>
+<li>モバイルアプリで作業員が現地で作業報告・写真添付・部材消費を記録できます。</li>
+<li><strong>Resource Scheduling Optimization</strong>（¥4,497/リソース/月）で、地理的配置と技能を考慮した最適な訪問順序を自動生成できます。全国 60 支店・数百名のアフター担当者が動く規模では効果が見込めます。</li>
+<li><strong>Field Service Contractor</strong>（¥7,496/ユーザー/月）は外部の施工業者向けの低価格ライセンスで、割当と管理に必要な機能に限定されます。協力業者に作業指示を渡す構成で使えます。</li>
+</ul>
+
+<h4>(3) Dynamics 365 Customer Service ― 不具合受付のコールセンター</h4>
+<ul>
+<li>「ケース（サポート案件）」管理、ナレッジベース、SLA、エスカレーション、オムニチャネル（電話・チャット・メール）を標準で持ちます。</li>
+<li>Field Service と組み合わせ、「コールセンターでケース起票 → 現地対応が必要なら作業指示を生成 → 完了をケースに戻す」という流れが標準で連携します。<span class="tag guess">推測</span> 住宅のアフター業務はこの形が業務実態に最も近いと考えられます。</li>
+<li><strong>Dynamics 365 Contact Center</strong>（¥16,491/ユーザー/月）は、既存 CRM を残したままコンタクトセンター機能だけを導入する選択肢です。</li>
+</ul>
+
+<h4>(4) Dynamics 365 Customer Insights ― OB 顧客への再アプローチ</h4>
+<ul>
+<li>顧客データの統合（Data）とマーケティング自動化（Journeys）の2機能で構成されます。</li>
+<li><span class="tag guess">推測</span> 「引渡しから 10 年経過」「太陽光パネル設置済み」「子どもの年齢が進学期」といったセグメントでリフォーム提案を配信する用途が考えられます。住宅販売業の LTV（顧客生涯価値）は再受注に強く依存するため、この領域の投資対効果は高いと想定されます。</li>
+<li><span class="tag unk">未確認</span> Customer Insights の日本円価格は、本調査では公式ページから取得できませんでした。見積時に確認が必要です。</li>
+</ul>
+
+<h3>8-3. Power Pages との組み合わせ</h3>
+<p>Dynamics 365 を導入すると、施主マイページ（第7章）の価値が一段上がります。ケース・作業指示・顧客資産が Dataverse にあるため、<strong>ポータルで「自分の家の点検履歴」「修理依頼の進捗」を、社内の業務データと同じ実体で見せられる</strong>ようになります。SharePoint リスト方式ではこの一気通貫は成立しません。</p>
+<p><span class="tag fact">確定</span> また、Dynamics 365 エンタープライズライセンス保有者（社内ユーザー）は、<strong>同じ環境・同じアプリケーションコンテキストの Power Pages サイトに、追加の認証済みユーザー容量なしでアクセスできます</strong>。</p>
+
+<h3>8-4. Dynamics 365 のライセンス <span class="tag fact">確定（日本円は公式価格ページの表示値）</span></h3>
+<div class="scroll">
+<table>
+<thead><tr><th>アプリ／プラン</th><th>日本円（税別・年間契約月額）</th><th>主な内容</th></tr></thead>
+<tbody>
+<tr><td>Sales Professional</td><td class="num">¥9,745 /ユーザー/月</td><td>コア営業支援、Microsoft 365 連携、レポート・ダッシュボード</td></tr>
+<tr><td>Sales Enterprise</td><td class="num">¥15,742 /ユーザー/月</td><td>高度なカスタマイズ、Dynamics 365 の Copilot とエージェント機能を含む</td></tr>
+<tr><td>Sales Premium</td><td class="num">¥22,488 /ユーザー/月</td><td>Sales Enterprise ＋ ユーザーあたり月 1,000 Copilot クレジット、Sales Insights</td></tr>
+<tr><td>Microsoft Relationship Sales</td><td>要問い合わせ</td><td>Sales Enterprise ＋ LinkedIn Sales Navigator（最低 10 シート）</td></tr>
+<tr><td>Field Service</td><td class="num">¥15,742 /ユーザー/月</td><td>作業指示、スケジュール、保守契約、Guides / Remote Assist へのアクセス</td></tr>
+<tr><td>Field Service Contractor</td><td class="num">¥7,496 /ユーザー/月</td><td>外部の現場技術者向け。機能は限定</td></tr>
+<tr><td>Resource Scheduling Optimization</td><td class="num">¥4,497 /リソース/月</td><td>最適スケジュールの自動生成（アドオン）</td></tr>
+<tr><td>Customer Service Professional</td><td class="num">¥7,496 /ユーザー/月</td><td>基本的なケース管理・セルフサービス</td></tr>
+<tr><td>Customer Service Enterprise</td><td class="num">¥15,742 /ユーザー/月</td><td>複雑なシナリオ、AI 支援</td></tr>
+<tr><td>Customer Service Premium</td><td class="num">¥29,235 /ユーザー/月</td><td>コンタクトセンター＋CRM 統合、生成 AI、Copilot クレジットの基本容量を含む</td></tr>
+<tr><td>Dynamics 365 Contact Center</td><td class="num">¥16,491 /ユーザー/月</td><td>デジタル・音声のオムニチャネル。Customer Service Enterprise 等と併購入で割引</td></tr>
+<tr><td>Dynamics 365 Team Members</td><td><span class="tag unk">未確認</span></td><td>参照・簡易入力・承認向けの低価格ライセンス。PPR 上限は 6,000/日。日本円価格は公式ページで確認できず</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box warn">
+<span class="t">「ベース＋アタッチ」ライセンスモデル <span class="tag unk">未確認（価格）</span></span>
+<p>Dynamics 365 は、1人が複数アプリを使う場合、1つ目を「ベースライセンス」、2つ目以降を割引価格の「アタッチライセンス」で購入できるモデルを採っています。例えば Field Service を主に使う担当者が Customer Service も参照する場合に有効です。</p>
+<p>ただし <span class="tag fact">確定</span> <strong>Power Platform リクエスト上限はベースライセンスにのみ含まれ、アタッチライセンスには別枠の上限は含まれません。</strong>「Customer Service Enterprise（ベース）＋ Sales Enterprise（アタッチ）」の場合、合計上限はベース側の 40,000/日のみです。</p>
+<p>アタッチライセンスの日本円価格は、本調査では公式価格ページから取得できませんでした。見積時に確認が必要です。</p>
+</div>
+
+<div class="box note">
+<span class="t">Dynamics 365 に含まれる Power Platform 使用権 <span class="tag fact">確定</span></span>
+<ul>
+<li>Dynamics 365 エンタープライズライセンスには、そのアプリのコンテキスト内での Power Apps / Power Automate の使用権が含まれます（スタンドアロンのアプリ・フローには別途ライセンスが必要）。</li>
+<li>Dynamics 365 エンタープライズライセンス保有者は、<strong>無制限の Power Pages サイト</strong>にアクセスできます（同一環境・同一アプリケーションコンテキストに限る）。</li>
+<li>Copilot チャットとフォーム入力支援を利用するには、Sales Enterprise / Sales Premium / Customer Insights / Field Service / Project Operations のいずれかが必要です。</li>
+<li>マネージド環境は、Dynamics 365 Premium / Enterprise / Team Members ライセンスの権利に含まれます。</li>
+</ul>
+</div>
+</section>
+
+<!-- ============================================ -->
+<section class="chapter" id="ch9">
+<h2>9. ライセンス総括表と概算費用モデル</h2>
+
+<h3>9-1. 「この構成にはどのライセンスが必要か」早見表</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>やりたいこと</th><th>必要ライセンス</th><th>単価（税別・月額）</th><th>課金単位</th></tr></thead>
+<tbody>
+<tr><td>SharePoint リスト＋標準コネクタだけのアプリを社内利用</td><td>Microsoft 365 E3 等の付帯権利</td><td class="num">追加費用なし</td><td>—</td></tr>
+<tr><td>標準コネクタだけのクラウドフローを社内利用</td><td>同上</td><td class="num">追加費用なし</td><td>—</td></tr>
+<tr><td>SQL Server / Oracle / カスタムコネクタ / オンプレミスゲートウェイを使う</td><td>Power Automate Premium または Power Apps Premium</td><td class="num">¥2,248 / ¥2,998</td><td>ユーザー/月</td></tr>
+<tr><td>Dataverse を使うアプリを社内利用</td><td>Power Apps Premium（利用者全員）</td><td class="num">¥2,998</td><td>ユーザー/月</td></tr>
+<tr><td>アテンド型 RPA（人の監督下）</td><td>Power Automate Premium</td><td class="num">¥2,248</td><td>ユーザー/月</td></tr>
+<tr><td>無人 RPA（自社 VM）</td><td>Power Automate Premium（開発・運用者）＋ Power Automate Process（ボット数分）</td><td class="num">¥2,248 ＋ ¥22,488</td><td>ユーザー/月 ＋ ボット/月</td></tr>
+<tr><td>無人 RPA（Microsoft ホスト VM）</td><td>Power Automate Premium ＋ Power Automate Hosted Process</td><td class="num">¥2,248 ＋ ¥32,233</td><td>ユーザー/月 ＋ ボット/月</td></tr>
+<tr><td>1フローの PPR 上限を 250,000/日に引き上げる</td><td>Power Automate Process（フローに割当）</td><td class="num">¥22,488</td><td>フロー/月（最大10スタック）</td></tr>
+<tr><td>社外の個人が使う Web サイト（ログインあり）</td><td>Power Pages 認証済みユーザー</td><td class="num">¥29,985</td><td>Web サイト/月（100 ユーザー分）</td></tr>
+<tr><td>社外向け Web サイト（ログインなしの公開ページ）</td><td>Power Pages 匿名ユーザー</td><td class="num">¥11,244</td><td>Web サイト/月（500 ユーザー分）</td></tr>
+<tr><td>社内ユーザーが Power Pages にアクセス</td><td>Power Apps Premium または Dynamics 365 エンタープライズ（容量を消費しない）</td><td class="num">¥2,998 〜</td><td>ユーザー/月</td></tr>
+<tr><td>営業支援（CRM）</td><td>Dynamics 365 Sales Professional / Enterprise / Premium</td><td class="num">¥9,745 / ¥15,742 / ¥22,488</td><td>ユーザー/月</td></tr>
+<tr><td>現場作業・点検管理</td><td>Dynamics 365 Field Service（外部業者は Contractor）</td><td class="num">¥15,742 / ¥7,496</td><td>ユーザー/月</td></tr>
+<tr><td>コールセンター</td><td>Dynamics 365 Customer Service（Professional / Enterprise / Premium）</td><td class="num">¥7,496 / ¥15,742 / ¥29,235</td><td>ユーザー/月</td></tr>
+<tr><td>訪問スケジュール最適化</td><td>Resource Scheduling Optimization</td><td class="num">¥4,497</td><td>リソース/月</td></tr>
+<tr><td>Dataverse 容量の追加</td><td>データベース／ファイル／ログ容量アドオン</td><td class="num">¥5,997 / US$2 / US$10</td><td>1GB/月</td></tr>
+<tr><td>会話エージェント（Copilot Studio）</td><td>Copilot クレジット（前払いパック／従量課金）</td><td>別紙 第3章参照</td><td>クレジット</td></tr>
+<tr><td>CMK / ロックボックス / vNet</td><td>Microsoft 365 E5 相当＋マネージド環境</td><td>別途</td><td>ユーザー/月</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>9-2. 概算費用モデル（想定企業 3,000 名）</h3>
+<p><span class="tag guess">推測</span> 以下は本書の想定企業プロファイルに基づく試算です。実際の必要数は業務要件と利用実態で変動します。米ドル建て SKU の円換算は <strong>1 USD = 150 円</strong>を仮置きしています（Power Pages の日本円価格 ¥29,985 が階層1 の $200 に対応することから逆算した参考レート）。</p>
+
+<h4>ステージ1：SharePoint リスト方式のみ（追加費用を最小化）</h4>
+<div class="scroll">
+<table>
+<thead><tr><th>項目</th><th>数量</th><th>単価/月</th><th>月額</th><th>年額</th></tr></thead>
+<tbody>
+<tr><td>一般利用者（3,000名）の Power Apps / Power Automate 利用</td><td class="num">3,000</td><td class="num">¥0</td><td class="num">¥0</td><td class="num">¥0</td></tr>
+<tr><td>Power Apps Premium（情報システム部門の開発者）</td><td class="num">5</td><td class="num">¥2,998</td><td class="num">¥14,990</td><td class="num">¥179,880</td></tr>
+<tr><td>Power Automate Premium（基幹連携フローの所有者／運用者）</td><td class="num">2</td><td class="num">¥2,248</td><td class="num">¥4,496</td><td class="num">¥53,952</td></tr>
+<tr><th colspan="3">小計</th><th class="num">¥19,486</th><th class="num">¥233,832</th></tr>
+</tbody>
+</table>
+</div>
+<p>SharePoint ストレージ（テナント 1TB ＋ 3,000 ライセンス × 10GB ＝ 約 31TB）は既存 E3 の範囲内。現場写真の増加を年 5TB と見積もっても数年は追加購入不要と想定されます。</p>
+
+<h4>ステージ2：＋ RPA（無人ボット3体）</h4>
+<div class="scroll">
+<table>
+<thead><tr><th>項目</th><th>数量</th><th>単価/月</th><th>月額</th><th>年額</th></tr></thead>
+<tbody>
+<tr><td>ステージ1 小計</td><td>—</td><td>—</td><td class="num">¥19,486</td><td class="num">¥233,832</td></tr>
+<tr><td>Power Automate Process（自社 VM で無人実行）</td><td class="num">3</td><td class="num">¥22,488</td><td class="num">¥67,464</td><td class="num">¥809,568</td></tr>
+<tr><td>（代替）Power Automate Hosted Process にする場合</td><td class="num">3</td><td class="num">¥32,233</td><td class="num">¥96,699</td><td class="num">¥1,160,388</td></tr>
+<tr><th colspan="3">小計（Process 方式）</th><th class="num">¥86,950</th><th class="num">¥1,043,400</th></tr>
+</tbody>
+</table>
+</div>
+<p>自社 VM 方式では別途 Windows Server の VM 費用（Azure VM または社内仮想基盤）と運用工数が発生します。Hosted Process との差額は1体あたり月 ¥9,745。<span class="tag guess">推測</span> VM の調達・パッチ適用・監視の工数を月1人日（約3万円相当）と見るなら、3体程度までは Hosted Process のほうが総コストで有利になる可能性があります。</p>
+
+<h4>ステージ3：＋ Power Pages 施主マイページ</h4>
+<div class="scroll">
+<table>
+<thead><tr><th>項目</th><th>数量</th><th>単価/月</th><th>月額（円換算）</th><th>年額</th></tr></thead>
+<tbody>
+<tr><td>ステージ2 小計</td><td>—</td><td>—</td><td class="num">¥86,950</td><td class="num">¥1,043,400</td></tr>
+<tr><td>Power Pages 認証済みユーザー（月間アクティブ 1万人＝100パック・階層2 $75）</td><td class="num">100</td><td class="num">約 ¥11,250</td><td class="num">約 ¥1,125,000</td><td class="num">約 ¥13,500,000</td></tr>
+<tr><td>Power Pages 匿名ユーザー（月間 3万ユニーク＝60パック・階層2 $37.50）</td><td class="num">60</td><td class="num">約 ¥5,625</td><td class="num">約 ¥337,500</td><td class="num">約 ¥4,050,000</td></tr>
+<tr><td>Dataverse データベース容量追加（想定 50GB）</td><td class="num">50</td><td class="num">¥5,997</td><td class="num">¥299,850</td><td class="num">¥3,598,200</td></tr>
+<tr><th colspan="3">小計</th><th class="num">約 ¥1,849,300</th><th class="num">約 ¥22,191,600</th></tr>
+</tbody>
+</table>
+</div>
+<div class="box warn">
+<p><strong>Power Pages の費用はアクティブユーザー数に直結します。</strong>「登録者数」ではなく「その月に実際にアクセスした人数」で課金されるため、点検案内の一斉発送などで月間アクティブが跳ねると、その月のピークに合わせた容量購入が必要になります。容量は月次で繰り越されません。<span class="tag guess">推測</span> 案内の発送を月次で分散させる運用設計が、そのまま費用の平準化になります。</p>
+</div>
+
+<h4>ステージ4：＋ Dynamics 365（段階導入）</h4>
+<div class="scroll">
+<table>
+<thead><tr><th>導入範囲</th><th>ライセンス</th><th>数量</th><th>単価/月</th><th>月額</th><th>年額</th></tr></thead>
+<tbody>
+<tr><td>営業（先行導入：重点支店の営業）</td><td>Sales Professional</td><td class="num">200</td><td class="num">¥9,745</td><td class="num">¥1,949,000</td><td class="num">¥23,388,000</td></tr>
+<tr><td>アフター（現場担当）</td><td>Field Service</td><td class="num">300</td><td class="num">¥15,742</td><td class="num">¥4,722,600</td><td class="num">¥56,671,200</td></tr>
+<tr><td>協力業者の施工担当</td><td>Field Service Contractor</td><td class="num">500</td><td class="num">¥7,496</td><td class="num">¥3,748,000</td><td class="num">¥44,976,000</td></tr>
+<tr><td>訪問最適化</td><td>Resource Scheduling Optimization</td><td class="num">300</td><td class="num">¥4,497</td><td class="num">¥1,349,100</td><td class="num">¥16,189,200</td></tr>
+<tr><td>コールセンター</td><td>Customer Service Enterprise</td><td class="num">40</td><td class="num">¥15,742</td><td class="num">¥629,680</td><td class="num">¥7,556,160</td></tr>
+<tr><th colspan="4">小計</th><th class="num">¥12,398,380</th><th class="num">¥148,780,560</th></tr>
+</tbody>
+</table>
+</div>
+<div class="box ng">
+<span class="t">Dynamics 365 は「ライセンス費用の桁が変わる」意思決定</span>
+<p>上記は<strong>先行導入の一部範囲のみ</strong>で年間約 1.5 億円です。営業 900 名全員に Sales Enterprise（¥15,742）を配れば、それだけで年間約 17 億円になります。Power Platform の SharePoint リスト方式（年 23 万円）とは3桁違う世界であり、<strong>「Power Platform の延長線上で気軽に検討するもの」ではありません。</strong></p>
+<p><span class="tag guess">推測</span> 現実的な検討順序は、①まず SharePoint リスト方式と Power Automate で業務をデジタル化し、データの実態と要件を可視化する → ②そこで「既製の CRM / Field Service でなければ解けない」と判明した領域に限って Dynamics 365 を導入する、という順だと考えます。逆順（先に Dynamics 365 を全社導入してから業務を合わせる）は、住宅販売業の業務固有性を考えると適合リスクが高いと想定されます。</p>
+</div>
+
+<h3>9-3. ライセンス設計上の注意点まとめ</h3>
+<ul>
+<li><span class="tag fact">確定</span> <strong>Power Apps per app は 2026年1月2日から新規顧客購入不可。</strong>「1アプリだけ使う人を安く収容する」設計は成立しなくなった。</li>
+<li><span class="tag fact">確定</span> <strong>AI Builder の 5,000 クレジット付帯は 2026年11月1日に削除。</strong>OCR・フォーム処理を使っている構成は代替の容量手当てが必要。</li>
+<li><span class="tag fact">確定</span> <strong>プレミアムコネクタのライセンス強制は 2025年4月1日から本格適用済み。</strong>過去の移行措置で動いていたアプリ・フローは停止し得る。Power Platform 管理センターのインベントリレポートで棚卸しが可能。</li>
+<li><span class="tag fact">確定</span> <strong>自動要求ポリシー（Auto-claim）</strong>を有効にすると、ライセンスが必要になったユーザーへ自動割当できる。意図しないライセンス消費を避けるため、有効化の範囲は管理すること。</li>
+<li><span class="tag fact">確定</span> ライセンスを持たないゲストユーザーにキャンバスアプリを共有する場合、<strong>ゲスト側にも Power Apps ライセンスの割当が必要</strong>（ホストテナントまたはゲストのホームテナントのいずれか）。Dataverse を使う場合は Dataverse があるテナント側でのライセンスが必要。</li>
+<li><span class="tag fact">確定</span> <strong>無人 RPA が Microsoft 365 / Office 365 を自動操作する場合、製品使用条件により別途「無人ライセンス」が必要になる場合がある。</strong></li>
+</ul>
+</section>
+
+<!-- ============================================ -->
+<section class="chapter" id="ch10">
+<h2>10. 段階導入ロードマップ</h2>
+
+<div class="scroll">
+<table>
+<thead><tr><th>段階</th><th>期間目安</th><th>やること</th><th>成果物</th><th>追加ライセンス</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>第0段階</strong><br>土台整備</td><td>2〜3か月</td>
+<td>環境設計（DEV/UAT/PROD/Pages）、DLP ポリシー、マネージド環境の有効化、既定環境の統制、ALM 手順の確立、命名規約、開発者の権限設計</td>
+<td>環境構成定義書、DLP ポリシー定義書、ALM 手順書</td><td>Power Apps Premium × 開発者数</td>
+</tr>
+<tr>
+<td><strong>第1段階</strong><br>現場の一次情報をデジタル化</td><td>3〜6か月</td>
+<td>事例A（展示場来場受付）、事例B（現場検査）を SharePoint リスト方式で構築。承認フロー（事例D）を1本先行で作る</td>
+<td>アプリ2本、フロー数本、運用手順書</td><td>追加費用なし</td>
+</tr>
+<tr>
+<td><strong>第2段階</strong><br>基幹との接続</td><td>3〜4か月</td>
+<td>API がある部分はクラウドフロー（事例E2）、ない部分は RPA（事例F）。オンプレミスデータゲートウェイの構築と冗長化</td>
+<td>連携フロー、デスクトップフロー、ゲートウェイ運用手順</td><td>Power Automate Premium × 2〜3、Process × 必要ボット数</td>
+</tr>
+<tr>
+<td><strong>第3段階</strong><br>社外接点の構築</td><td>6〜9か月</td>
+<td>Power Pages で施主マイページ（事例G/H）。<strong>セキュリティ設計・レビュー・第三者検証に十分な期間を確保する</strong></td>
+<td>ポータル、権限設計書、セキュリティチェックリスト、公開判定記録</td><td>Power Pages 容量パック（アクティブ数に依存）、Dataverse 容量</td>
+</tr>
+<tr>
+<td><strong>第4段階</strong><br>既製品の適用判断</td><td>継続</td>
+<td>第1〜3段階で可視化された要件をもとに、Dynamics 365（Sales / Field Service / Customer Service）の適合性を評価。適合する領域に限って導入</td>
+<td>Fit&amp;Gap 分析、投資判断資料</td><td>Dynamics 365（桁が変わるため要投資判断）</td>
+</tr>
+<tr>
+<td><strong>並行</strong><br>他製品連携</td><td>継続</td>
+<td>kintone / Microsoft 365 Copilot / Agents Toolkit / Oracle Database との連携（<a href="integration.html">別紙</a>参照）</td>
+<td>連携方式定義書</td><td>別紙 各章参照</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="box note">
+<span class="t">段階を飛ばさないことの意味</span>
+<p><span class="tag guess">推測</span> 第0段階（土台整備）を飛ばして第1段階から始めると、既定環境に業務アプリが乱立し、後から本番環境へ移す際にデータ移行・接続の再作成・権限の再設計が発生します。また第3段階（Power Pages）は、権限設計の誤りが直接的に情報漏えいにつながるため、第1〜2段階で Dataverse とデータモデルの扱いに習熟してから着手するのが安全だと考えます。</p>
+</div>
+</section>
+
+<!-- ============================================ -->
+<section class="chapter" id="ch11">
+<h2>11. 未確認事項・注意事項</h2>
+
+<h3>11-1. 本調査で裏取りできなかった事項 <span class="tag unk">未確認</span></h3>
+<div class="scroll">
+<table>
+<thead><tr><th>#</th><th>事項</th><th>状況</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Power Platform Requests アドオンの単価と増加量</td><td>Microsoft 公式ドキュメント内で「月額50ドルで10,000回」と「アドオン1つで 50,000 増加」という<strong>相互に矛盾する記述</strong>が存在する。見積で確認が必要。</td></tr>
+<tr><td>2</td><td>Dynamics 365 Team Members の日本円価格</td><td>公式日本語価格ページに表示がなく取得できなかった。</td></tr>
+<tr><td>3</td><td>Dynamics 365 の「アタッチライセンス」の日本円価格</td><td>同上。ベース＋アタッチのモデル自体は公式に存在が確認できるが、価格は未取得。</td></tr>
+<tr><td>4</td><td>Dynamics 365 Customer Insights の日本円価格</td><td>本調査では公式ページから取得できなかった。</td></tr>
+<tr><td>5</td><td>Microsoft Entra 外部 ID の課金額（Power Pages の認証基盤として使う場合）</td><td>Azure 側の MAU 課金であり、Power Pages ライセンスとは別枠。実額は未確認。</td></tr>
+<tr><td>6</td><td>Power Pages に対する顧客主導のペネトレーションテストの可否・手続き</td><td>Microsoft のクラウドサービス侵入テスト規約に従う必要があるが、現行規約の詳細を本調査では確認していない。</td></tr>
+<tr><td>7</td><td>無人 RPA で Microsoft 365 を自動操作する際の「無人ライセンス」の具体的な SKU と価格</td><td>公式 FAQ に「必要になる場合がある」と記載があるのみで、具体的な SKU・価格は未確認。製品使用条件（Product Terms）の確認が必要。</td></tr>
+<tr><td>8</td><td>住宅業界における施工写真・検査記録の法定保存年限</td><td>住宅瑕疵担保履行法・品確法・各社の保証制度に依存し、一律に決められない。法務・品質保証部門との確認が必要。</td></tr>
+<tr><td>9</td><td>住宅販売企業における Power Platform 導入の公開事例</td><td>建設業・エンジニアリング業の Power Apps 活用事例は複数見つかったが、<strong>住宅販売を主業とする企業の Power Platform 導入事例として一次情報で確認できるものは見つからなかった</strong>。本書の事例はすべて想定モデルである。</td></tr>
+<tr><td>10</td><td>Microsoft 365 Copilot の日本円価格（¥4,497/ユーザー/月）</td><td>複数の日本語二次情報で一致して記載されているが、本調査では Microsoft 公式価格ページからの直接確認に至っていない。</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>11-2. 設計・運用上の注意事項</h3>
+<ul>
+<li><strong>価格・仕様の変動</strong>：Power Platform のライセンス体系はこの1年でも per app の販売終了、AI Builder クレジットの削除予告、Copilot Studio の課金単位変更（メッセージ→Copilot クレジット）と、複数の重要な変更が発生しています。<strong>年度計画の策定時に必ず最新のライセンスガイドを再確認</strong>してください。</li>
+<li><strong>移行期間の PPR 上限に依存した設計をしない</strong>：現在適用されている緩い上限は移行期間中の暫定値です。公式上限（Premium = ユーザーあたり 40,000/日）で設計してください。</li>
+<li><strong>SharePoint リスト方式の限界を要件確定前に説明する</strong>：「安く作れる」という理由で選んだ方式が、件数増加や権限要件の追加で破綻すると、作り直しのコストが初期構築を上回ります。第4章の「選んではいけない条件」を、業務部門との要件合意の場で共有することを推奨します。</li>
+<li><strong>Power Pages は公開判定のプロセスを定める</strong>：技術的な実装完了と、公開してよいという判断は別です。権限設計のレビュー、別アカウントでの越境アクセステスト、セキュリティスキャンの完了を公開の必要条件として文書化してください。</li>
+<li><strong>個人情報の取り扱い</strong>：本書で扱った事例はいずれも個人情報を扱います。取得時の同意、利用目的の明示、保存年限、第三者提供の有無、開示請求への対応手順を、システム設計と同時に整理する必要があります。<span class="tag guess">推測</span> 特に Power Pages で施主本人がログインする構成は、本人からの開示請求への回答をシステムで代替できる可能性がありますが、それを法的に有効な開示とみなせるかは法務判断が必要です。</li>
+</ul>
+</section>
+
+<!-- ============================================ -->
+<section class="chapter" id="ch12">
+<h2>12. 出典一覧</h2>
+<p>本書の <span class="tag fact">確定</span> 記述はすべて以下の一次情報（Microsoft 公式ドキュメント／公式価格ページ）に基づきます。アクセス日：2026年9月17日。</p>
+
+<h3>ライセンス・価格</h3>
+<ul class="src">
+<li><a href="https://www.microsoft.com/ja-jp/power-platform/products/power-apps/pricing" target="_blank" rel="noopener">Power Apps: 料金プラン（Microsoft／日本語）</a></li>
+<li><a href="https://www.microsoft.com/ja-jp/power-platform/products/power-automate/pricing" target="_blank" rel="noopener">Power Automate: 料金プラン（Microsoft／日本語）</a></li>
+<li><a href="https://www.microsoft.com/ja-jp/power-platform/products/power-pages/pricing" target="_blank" rel="noopener">Power Pages: 料金プラン（Microsoft／日本語）</a></li>
+<li><a href="https://www.microsoft.com/en-us/licensing/news/power-app-per-app-end-of-sale" target="_blank" rel="noopener">Important update to Power Apps per app license（Microsoft Licensing Resources）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/powerapps-flow-licensing-faq" target="_blank" rel="noopener">Power Platform のライセンスに関する FAQ（Microsoft Learn）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/power-automate-licensing/types" target="_blank" rel="noopener">Power Automate ライセンスの種類（Microsoft Learn）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/api-request-limits-allocations" target="_blank" rel="noopener">要求の制限と割り当て（Microsoft Learn）</a></li>
+<li><a href="https://go.microsoft.com/fwlink/?linkid=2085130" target="_blank" rel="noopener">Microsoft Power Platform ライセンス ガイド（PDF・Microsoft）</a></li>
+<li><a href="https://www.microsoft.com/ja-jp/dynamics-365/products/sales/pricing" target="_blank" rel="noopener">Dynamics 365 Sales の価格（Microsoft／日本語）</a></li>
+<li><a href="https://www.microsoft.com/ja-jp/dynamics-365/products/field-service/pricing" target="_blank" rel="noopener">Dynamics 365 Field Service の価格（Microsoft／日本語）</a></li>
+<li><a href="https://www.microsoft.com/ja-jp/dynamics-365/products/customer-service/pricing" target="_blank" rel="noopener">Dynamics 365 Customer Service の価格（Microsoft／日本語）</a></li>
+</ul>
+
+<h3>Power Apps / SharePoint</h3>
+<ul class="src">
+<li><a href="https://learn.microsoft.com/ja-jp/power-apps/maker/canvas-apps/delegation-overview" target="_blank" rel="noopener">キャンバス アプリでの委任について（Microsoft Learn）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-apps/maker/canvas-apps/connections/connection-sharepoint-online" target="_blank" rel="noopener">キャンバス アプリから SharePoint に接続する（Microsoft Learn）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits" target="_blank" rel="noopener">SharePoint の制限（Microsoft Learn Service Descriptions）</a></li>
+<li><a href="https://support.microsoft.com/ja-jp/sharepoint/lists/data-and-lists/list-view-threshold-for-large-lists-and-libraries" target="_blank" rel="noopener">大規模なリストとライブラリのリスト ビューのしきい値（Microsoft サポート）</a></li>
+</ul>
+
+<h3>Power Automate for desktop</h3>
+<ul class="src">
+<li><a href="https://learn.microsoft.com/ja-jp/power-automate/desktop-flows/run-unattended-desktop-flows" target="_blank" rel="noopener">非アテンド型のデスクトップ フローを実行する（Microsoft Learn）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-automate/desktop-flows/manage-machines" target="_blank" rel="noopener">コンピューターの管理（Microsoft Learn）</a></li>
+</ul>
+
+<h3>Power Pages</h3>
+<ul class="src">
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/security/power-pages-security" target="_blank" rel="noopener">Power Pages のセキュリティ（Microsoft Learn）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/security/table-permissions" target="_blank" rel="noopener">Power Pages でテーブルのアクセス許可を設定する（Microsoft Learn）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/security/web-application-firewall" target="_blank" rel="noopener">Web Application Firewall の概要（Microsoft Learn）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/security/security-scan" target="_blank" rel="noopener">セキュリティ スキャンを実行する（Microsoft Learn）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/go-live/assign-licensing" target="_blank" rel="noopener">Power Pages ライセンス（Microsoft Learn）</a></li>
+</ul>
+
+<h3>Power Pages のセキュリティ事案（二次情報）</h3>
+<ul class="src">
+<li><a href="https://appomni.com/ao-labs/microsoft-power-pages-data-exposure-reviewed/" target="_blank" rel="noopener">Microsoft Power Pages: Data Exposure Reviewed（AppOmni Labs）</a></li>
+<li><a href="https://www.security-next.com/167553" target="_blank" rel="noopener">「Microsoft Power Pages」に脆弱性、悪用も（Security NEXT）</a></li>
+</ul>
+
+<h3>Copilot Studio</h3>
+<ul class="src">
+<li><a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/billing-licensing" target="_blank" rel="noopener">Copilot Studio のライセンス（Microsoft Learn）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/requirements-messages-management" target="_blank" rel="noopener">請求レートと管理（Microsoft Learn）</a></li>
+</ul>
+
+<footer class="doc">
+<p>本書は 2026年9月17日時点の公開情報に基づく調査報告書です。価格・仕様は変更される可能性があります。実際の導入判断にあたっては、必ず最新の Microsoft 公式情報および見積で確認してください。</p>
+<p>関連文書：<a href="integration.html">別紙 ― Power Platform 以外の製品との連携編</a>（kintone / Microsoft 365 Copilot / Microsoft 365 Agents Toolkit / Oracle Database）</p>
+</footer>
+</section>
+
+</div>
+</body>
+</html>

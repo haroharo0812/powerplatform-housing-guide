@@ -1,0 +1,9316 @@
+{
+ "title": "別紙｜Power Platform 以外の製品との連携手法と構築手順",
+ "blocks": [
+  {
+   "t": "h1",
+   "text": "0. 本書について（用語の整理を含む）"
+  },
+  {
+   "t": "h2",
+   "text": "0-1. 調査対象"
+  },
+  {
+   "t": "p",
+   "runs": [
+    {
+     "text": "本書は、本編（"
+    },
+    {
+     "text": "main.html"
+    },
+    {
+     "text": "）で扱った Power Platform 構成を前提に、"
+    },
+    {
+     "text": "Power Platform 以外の製品との連携",
+     "b": true
+    },
+    {
+     "text": "を扱います。対象製品は依頼に従い次の4つです。"
+    }
+   ],
+   "small": false
+  },
+  {
+   "t": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "#"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "対象製品"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "本書での位置づけ"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "回答の充足度"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "1"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "kintone（サイボウズ）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "他社 SaaS との双方向連携の代表例"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "公式コネクタの仕様・制限まで確認済み",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "2"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft 365 Copilot"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "AI エージェントと Power Platform の接続"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "課金レート・無償範囲まで確認済み",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "3"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft 365 Agents Toolkit（依頼中の「Agentkit」）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "プロコード側のエージェント開発"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "製品概要・位置づけは確認済み。"
+        },
+        {
+         "text": "名称の解釈は 0-2 参照",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "4"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Oracle Database"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "オンプレミス基幹 DB との接続"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "コネクタ仕様・制限一覧まで確認済み",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    }
+   ],
+   "ncol": 4,
+   "caption": "表 0-1　調査対象"
+  },
+  {
+   "t": "h2",
+   "text": "0-2. 「Microsoft365 Agentkit」の解釈について 【未確認】"
+  },
+  {
+   "t": "box",
+   "kind": "warn",
+   "title": null,
+   "children": [
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "依頼に記載された「Microsoft365 Agentkit」という名称の製品を、本調査では Microsoft の公式ドキュメント上で確認できませんでした。近接する公式製品として、次の2つが実在します。"
+      }
+     ],
+     "small": false
+    },
+    {
+     "t": "ul",
+     "items": [
+      {
+       "runs": [
+        {
+         "text": "Microsoft 365 Agents Toolkit"
+        },
+        {
+         "text": "（旧 Teams Toolkit）― Visual Studio Code / Visual Studio / CLI で提供される、エージェント・アプリの開発ツール群"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft 365 Agents SDK"
+        },
+        {
+         "text": " ― 会話型エージェントを構築するための開発フレームワーク（C# / JavaScript / Python）"
+        }
+       ],
+       "sub": []
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "本書では、依頼の意図を"
+      },
+      {
+       "text": "「Microsoft 365 向けのエージェント開発キット＝ Agents Toolkit および Agents SDK」",
+       "b": true
+      },
+      {
+       "text": "と解釈し、第4章で両者を扱います。"
+      },
+      {
+       "text": "【推測】",
+       "b": true,
+       "tagkind": "guess"
+      },
+      {
+       "text": " この解釈が意図と異なる場合（例えば Microsoft が別名で提供する別製品を指していた場合）は、対象を特定のうえ再調査が必要です。"
+      }
+     ],
+     "small": false
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "0-3. 確度の表記ルール（本編と共通）"
+  },
+  {
+   "t": "legend",
+   "items": [
+    [
+     {
+      "text": "【確定】",
+      "b": true,
+      "tagkind": "fact"
+     },
+     {
+      "text": "公式ドキュメント等の一次情報で確認済み。"
+     }
+    ],
+    [
+     {
+      "text": "【推測】",
+      "b": true,
+      "tagkind": "guess"
+     },
+     {
+      "text": "一次情報からの合理的な帰結。推測であることを明記。"
+     }
+    ],
+    [
+     {
+      "text": "【未確認】",
+      "b": true,
+      "tagkind": "unk"
+     },
+     {
+      "text": "公開情報で裏取りできなかった事項。"
+     }
+    ]
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "1. 連携方式の整理（総論）"
+  },
+  {
+   "t": "h2",
+   "text": "1-1. Power Platform が外部と繋がる9つの経路"
+  },
+  {
+   "t": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "#"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "方式"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "概要"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "ライセンスへの影響"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "適する場面"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "1"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "標準コネクタ",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "SharePoint / Outlook / Teams / OneDrive / Excel Online / Forms / Approvals など"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft 365 の付帯権利で利用可（追加費用なし）",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft 365 内で完結する連携"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "2"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "プレミアム（認定）コネクタ",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "SQL Server、Oracle Database、kintone、Salesforce、SAP など"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Power Apps Premium / Power Automate Premium が必要",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "ベンダー提供の既製コネクタがある製品"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "3"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "カスタムコネクタ",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "OpenAPI 定義から自作するコネクタ"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "プレミアム扱い",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "既製コネクタがない、または既製の機能が不足する場合"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "4"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "HTTP アクション",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "任意の REST API を直接呼ぶ"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "プレミアム扱い",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "単発の API 呼び出し。再利用性は低い"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "5"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "オンプレミスデータゲートウェイ",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "クラウドから社内 DB・ファイル共有へ中継"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "プレミアム扱い",
+         "b": true
+        },
+        {
+         "text": "（ゲートウェイの使用権はプレミアムライセンスに含まれる）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "オンプレミス基幹との接続"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "6"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Dataverse 仮想テーブル",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "外部データを Dataverse のテーブルとして見せる（データは移動しない）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Dataverse を使うため Power Apps Premium 等が必要"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "モデル駆動型アプリ・Power Pages から外部データを扱う"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "7"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Webhook（相手から呼ばれる）",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "相手システムのイベントで Power Automate を起動"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "トリガーの種類による（下記注記）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "リアルタイム連携"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "8"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "ファイル連携",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "SFTP / 共有フォルダー / SharePoint 上の CSV 等"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "SFTP コネクタは"
+        },
+        {
+         "text": "プレミアム",
+         "b": true
+        },
+        {
+         "text": "。SharePoint 経由なら標準"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "API を持たないシステム、夜間バッチ"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "9"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "RPA（Power Automate for desktop）",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "画面操作を模倣"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Power Automate Premium（＋無人なら Process）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "API が存在しない場合の最終手段"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    }
+   ],
+   "ncol": 5,
+   "caption": "表 1-1　Power Platform が外部と繋がる9つの経路"
+  },
+  {
+   "t": "box",
+   "kind": "note",
+   "title": "HTTP 系コネクタのライセンス区分 【確定】（一部【推測】）",
+   "children": [
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Microsoft 公式のコネクタリファレンスで、"
+      },
+      {
+       "text": "「HTTP with Microsoft Entra ID（事前認証済み）」コネクタは Power Apps / Power Automate / Copilot Studio のいずれでも Premium",
+       "b": true
+      },
+      {
+       "text": " と明記されています（Logic Apps では Standard）。"
+      },
+      {
+       "text": "【推測】",
+       "b": true,
+       "tagkind": "guess"
+      },
+      {
+       "text": " 同系統の素の「HTTP」コネクタも同様に Premium 区分と考えられます。"
+      },
+      {
+       "text": "【未確認】",
+       "b": true,
+       "tagkind": "unk"
+      },
+      {
+       "text": " 「HTTP 要求の受信時」（Request）トリガーのライセンス区分は、本調査で公式リファレンスから直接確認できませんでした。Webhook 受信を設計に含める場合は、Power Automate のコネクタ一覧で Premium 表示の有無を確認してください。"
+      }
+     ],
+     "small": false
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "なお、「HTTP with Microsoft Entra ID」コネクタには実務上重要な制限があります："
+      },
+      {
+       "text": "リクエスト本文を base64 エンコードするため、生バイナリを期待するバックエンドは呼べない",
+       "b": true
+      },
+      {
+       "text": "／"
+      },
+      {
+       "text": "PDF・画像・Office ドキュメントなどのバイナリコンテンツを含むリクエストは非サポート（ファイルが破損する）",
+       "b": true
+      },
+      {
+       "text": "／"
+      },
+      {
+       "text": "接続あたり 100 呼び出し/60秒",
+       "b": true
+      },
+      {
+       "text": "。"
+      }
+     ],
+     "small": false
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "1-2. 方式選定の順序"
+  },
+  {
+   "t": "steps",
+   "items": [
+    {
+     "h": "標準コネクタで済むか",
+     "runs": [
+      {
+       "text": "済むなら追加ライセンスが不要。まずここを検討する。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "公式／認定のプレミアムコネクタがあるか",
+     "runs": [
+      {
+       "text": "あるなら、保守負担が最も小さい。ただし"
+      },
+      {
+       "text": "機能不足がないかを必ず事前確認"
+      },
+      {
+       "text": "する（kintone コネクタが典型例。第2章参照）。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "相手に API があるか",
+     "runs": [
+      {
+       "text": "あるならカスタムコネクタ化する。HTTP アクションの直書きは再利用性・保守性が低いため、繰り返し使うならカスタムコネクタにする。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "オンプレミスか",
+     "runs": [
+      {
+       "text": "オンプレミスデータゲートウェイ、または閉域が必須なら vNet（Microsoft 365 E5 相当が必要。本編 3-3 参照）。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "API がないか",
+     "runs": [
+      {
+       "text": "ファイル連携（CSV 授受）を相手と合意できないか検討する。それも不可なら RPA。"
+      }
+     ],
+     "sub": []
+    }
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "2. kintone との連携"
+  },
+  {
+   "t": "h2",
+   "text": "2-1. 想定シナリオ"
+  },
+  {
+   "t": "p",
+   "runs": [
+    {
+     "text": "【推測】",
+     "b": true,
+     "tagkind": "guess"
+    },
+    {
+     "text": " 住宅販売企業で kintone が使われる典型パターンとして、次が考えられます。"
+    }
+   ],
+   "small": false
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "runs": [
+      {
+       "text": "部門・子会社が先行して kintone で業務アプリ（協力業者管理、クレーム管理、社内申請など）を構築済みで、全社の Microsoft 365 基盤と繋ぎたい"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "M&A・グループ会社統合により、kintone 利用会社と Microsoft 365 利用会社が併存している"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "協力業者・パートナー側が kintone を使っており、そこからのデータを自社に取り込みたい"
+      }
+     ],
+     "sub": []
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "runs": [
+    {
+     "text": "いずれの場合も、「どちらを正データとするか」を先に決めることが設計の起点になります。双方向同期は実装・運用の難度が跳ね上がるため、"
+    },
+    {
+     "text": "片方向（マスターは一方に固定）にできないかを最初に検討すべき",
+     "b": true
+    },
+    {
+     "text": "です。"
+    }
+   ],
+   "small": false
+  },
+  {
+   "t": "h2",
+   "text": "2-2. 公式 kintone コネクタの仕様 【確定】"
+  },
+  {
+   "t": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "項目"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "内容"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "コネクタ名"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "kintone（プレビュー）",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "発行元（Publisher）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Kintone",
+         "b": true
+        },
+        {
+         "text": "（Microsoft ではなくサイボウズ側が提供）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "ライセンス区分"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Premium",
+         "b": true
+        },
+        {
+         "text": "（Power Apps / Power Automate / Copilot Studio）。Logic Apps では Standard"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "利用可能リージョン"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "米国政府（GCC / GCC High）、中国（21Vianet）、米国国防総省（DoD）を除く全リージョン"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "接続パラメーター"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "kintone ドメインのみ"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "接続の共有"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "共有不可。",
+         "b": true
+        },
+        {
+         "text": "Power Apps を他ユーザーと共有した場合、相手は明示的に新しい接続を作成する必要がある"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "スロットリング"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "接続あたり 100 呼び出し / 60 秒",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    }
+   ],
+   "ncol": 2,
+   "caption": "表 2-1　公式 kintone コネクタの仕様"
+  },
+  {
+   "t": "h3",
+   "text": "提供されるアクション（2種類のみ）"
+  },
+  {
+   "t": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "アクション"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "操作 ID"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "内容"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "アプリにレコードを追加する"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "AddRecord",
+         "code": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "アプリに新しいレコードを追加"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "アプリ内のレコードを更新する"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "UpdateRecord",
+         "code": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "アプリ内のレコードを更新"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    }
+   ],
+   "ncol": 3,
+   "caption": "表 2-2　提供されるアクション（2種類のみ）"
+  },
+  {
+   "t": "h3",
+   "text": "提供されるトリガー（5種類・いずれも Webhook ベース）"
+  },
+  {
+   "t": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "トリガー"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "操作 ID"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "レコードがアプリに追加されたとき"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "webhook-trigger",
+         "code": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "アプリ レコードが更新されたとき"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "AddWebhookForUpdatingRecord",
+         "code": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "アプリ レコードが削除されたとき"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "AddWebhookForDeletingRecord",
+         "code": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "アプリにレコード コメントが投稿されたとき"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "AddWebhookForAddingRecordComment",
+         "code": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "プロセス管理の状態が更新されたとき"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "AddWebhookForUpdatingStatus",
+         "code": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    }
+   ],
+   "ncol": 2,
+   "caption": "表 2-3　提供されるトリガー（5種類・いずれも Webhook ベース）"
+  },
+  {
+   "t": "box",
+   "kind": "ng",
+   "title": "公式コネクタの決定的な制約 ― 「レコードの取得」アクションが存在しない 【確定】",
+   "children": [
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "上記の通り、"
+      },
+      {
+       "text": "公式 kintone コネクタには「レコードを取得する」アクションがありません。",
+       "b": true
+      },
+      {
+       "text": "追加と更新しかできません。つまり、"
+      }
+     ],
+     "small": false
+    },
+    {
+     "t": "ul",
+     "items": [
+      {
+       "runs": [
+        {
+         "text": "kintone を"
+        },
+        {
+         "text": "参照する"
+        },
+        {
+         "text": "用途（Power Apps で kintone のデータを一覧表示する、Power Automate で条件に合うレコードを検索する）は、公式コネクタだけでは実現できません。"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "トリガーは Webhook 方式なので「変更があったときに通知を受ける」ことはできますが、「任意のタイミングで問い合わせる」ことはできません。"
+        }
+       ],
+       "sub": []
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "したがって、"
+      },
+      {
+       "text": "参照系を含む連携では kintone REST API（HTTP アクションまたはカスタムコネクタ）の併用が事実上必須",
+       "b": true
+      },
+      {
+       "text": "になります。"
+      }
+     ],
+     "small": false
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "2-3. kintone コネクタのその他の制限 【確定】（サイボウズ公式 developer network）"
+  },
+  {
+   "t": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "分類"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "制限内容"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "実務上の意味"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "前提条件"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "cybozu.com 共通管理で「外部サービス連携」の有効化が必要（システム管理権限）／Webhook 送信の有効化が必要"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "情報システム部門による事前設定が必須"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "ゲストスペース"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "ゲストスペース内のアプリでは使用できない",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "社外共有用のゲストスペースを連携対象にできない"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "サブテーブル"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "サブテーブルフィールドは取得・設定ができない",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "明細行を持つアプリの連携は公式コネクタでは成立しない"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "設定できないフィールド"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "チェックボックス、複数選択、ユーザー／組織／グループ選択、関連レコードは"
+        },
+        {
+         "text": "取得はできるが設定できない",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "書き戻し要件があると詰まる"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "添付ファイル"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "メタデータのみ返る。ファイル実体は返らない",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "図面・写真の受け渡しには REST API の別途実装が必要"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "IP アドレス制限"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "kintone 側で IP 制限をかけている場合、"
+        },
+        {
+         "text": "アクションの実行がブロックされる",
+         "b": true
+        },
+        {
+         "text": "（トリガーのみの利用は可能）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "セキュリティ設定との両立を事前に検討する必要がある"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "Webhook 通知"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "1ドメインあたり 60 通知/分が上限",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "一括更新時に通知が欠落しうる"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "実行者"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Power Automate の設定者＝リクエストの実行者",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "kintone 側のレコード更新者がすべて設定者になり、監査証跡が実態と乖離する"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "エラー処理"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Webhook 側にリトライ・通知機能がない。Power Automate 側の再試行ポリシーで補うが、標準の通知は設定者にしか届かない"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "監視の仕組みを別途作る必要がある"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    }
+   ],
+   "ncol": 3,
+   "caption": "表 2-4　kintone コネクタのその他の制限（サイボウズ公式 developer network）"
+  },
+  {
+   "t": "h2",
+   "text": "2-4. kintone 側の API 制限 【確定】（サイボウズ公式）"
+  },
+  {
+   "t": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "項目"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "上限"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "超過時の挙動"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "同時接続数（同時リクエスト数）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "1ドメインあたり 100",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "101件目以降のリクエストがエラーになる。"
+        },
+        {
+         "text": "原因アプリだけでなくドメイン全体の REST API がエラーになる",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "1日の API リクエスト数"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "スタンダードコース：1アプリ 10,000 件／ワイドコース：1アプリ 100,000 件",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "cybozu.com のストア管理者に警告メールが送信される。リクエスト自体はエラーにならない"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    }
+   ],
+   "ncol": 3,
+   "caption": "表 2-5　kintone 側の API 制限（サイボウズ公式）"
+  },
+  {
+   "t": "box",
+   "kind": "warn",
+   "title": null,
+   "children": [
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "「同時接続数の超過はドメイン全体に波及する」",
+       "b": true
+      },
+      {
+       "text": "という性質は、設計上きわめて重要です。Power Automate の "
+      },
+      {
+       "text": "Apply to each",
+       "code": true
+      },
+      {
+       "text": " を既定の並列度（20）で kintone に向けて回すと、他の連携や kintone のカスタマイズ JavaScript まで巻き込んでエラーにする可能性があります。"
+      },
+      {
+       "text": "kintone 向けのループは並列度を1〜数に制限してください。",
+       "b": true
+      }
+     ],
+     "small": false
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "【推測】",
+       "b": true,
+       "tagkind": "guess"
+      },
+      {
+       "text": " 1日 10,000 件（スタンダードコース）という上限は、数万件規模のマスタを毎日フル同期する設計では容易に到達します。差分同期（更新日時での絞り込み）を前提に設計すべきと考えます。"
+      }
+     ],
+     "small": false
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "2-5. 構築手順"
+  },
+  {
+   "t": "h3",
+   "text": "方式A：公式 kintone コネクタを使う（書き込み・イベント検知のみ）"
+  },
+  {
+   "t": "steps",
+   "items": [
+    {
+     "h": "kintone 側の前提設定",
+     "runs": [
+      {
+       "text": "cybozu.com 共通管理 > 外部サービス連携 を有効化。対象アプリの設定 > 設定タブ > Webhook で送信を有効化する（システム管理権限が必要）。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "Power Automate でフローを作成",
+     "runs": [
+      {
+       "text": "トリガーに「レコードがアプリに追加されたとき（kintone）」を選択。接続作成時に kintone ドメインを指定し、kintone アカウントで認証する。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "トリガーの出力を確認する",
+     "runs": [
+      {
+       "text": "トリガーが返すのはレコードの内容（アプリにより動的）。"
+      },
+      {
+       "text": "添付ファイルはメタデータのみ"
+      },
+      {
+       "text": "である点に注意する。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "後続処理を組む",
+     "runs": [
+      {
+       "text": "SharePoint リストへの書き込み、Teams 通知など。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "エラー通知を組み込む",
+     "runs": [
+      {
+       "text": "Scope で囲み、失敗時に情報システム部門の Teams チャネルへ投稿する。"
+      }
+     ],
+     "sub": []
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "方式B：kintone REST API を HTTP アクションで呼ぶ（参照系を含む全操作）"
+  },
+  {
+   "t": "steps",
+   "items": [
+    {
+     "h": "kintone 側で API トークンを発行する",
+     "runs": [
+      {
+       "text": "対象アプリの設定 > API トークン > 生成。"
+      },
+      {
+       "text": "必要な権限（レコード閲覧／追加／編集／削除、アプリ管理）だけを付与"
+      },
+      {
+       "text": "する。アプリを更新して反映する。"
+      },
+      {
+       "text": "※ API トークンはアプリ単位。複数アプリを1リクエストで跨ぐ場合はカンマ区切りで複数トークンを指定する方式がある。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "トークンを安全に保管する",
+     "runs": [
+      {
+       "text": "Azure Key Vault に格納し、フローからは Key Vault コネクタ（プレミアム）で取得する。"
+      },
+      {
+       "text": "フロー内に平文で書かない。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "HTTP アクションを構成する",
+     "runs": [],
+     "sub": [
+      {
+       "t": "pre",
+       "text": "[レコード取得]\nメソッド : GET\nURI      : https://<サブドメイン>.cybozu.com/k/v1/records.json\n           ?app=123&query=更新日時 > \"2026-09-01T00:00:00Z\" order by $id asc limit 500 offset 0\nヘッダー : X-Cybozu-API-Token : @{取得したトークン}\n           Content-Type       : application/json\n\n[レコード登録（一括）]\nメソッド : POST\nURI      : https://<サブドメイン>.cybozu.com/k/v1/records.json\n本文     : { \"app\": 123, \"records\": [ { \"顧客名\": {\"value\":\"...\"} , ... } ] }"
+      }
+     ]
+    },
+    {
+     "h": "ページングを実装する",
+     "runs": [
+      {
+       "text": "kintone のレコード取得は1回あたりの上限件数があるため、"
+      },
+      {
+       "text": "limit"
+      },
+      {
+       "text": " / "
+      },
+      {
+       "text": "offset"
+      },
+      {
+       "text": " でループする。"
+      },
+      {
+       "text": "Do until",
+       "code": true
+      },
+      {
+       "text": " で「取得件数が limit 未満になるまで」繰り返す"
+      },
+      {
+       "text": "実装にする。"
+      },
+      {
+       "text": "未確認"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "offset"
+      },
+      {
+       "text": " の上限値（一定値を超えるとエラーになる仕様）は、本調査では公式ドキュメントの該当ページを取得できませんでした。大量データのページングを実装する際は、カーソル API（"
+      },
+      {
+       "text": "/k/v1/records/cursor.json"
+      },
+      {
+       "text": "）の利用を含めて cybozu developer network で確認してください。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "並列度を制限する",
+     "runs": [
+      {
+       "text": "Apply to each"
+      },
+      {
+       "text": " の設定 > 同時実行制御をオンにし、並列度を "
+      },
+      {
+       "text": "1〜4"
+      },
+      {
+       "text": " にする（2-4 の同時接続 100 の制約に対する保険）。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "差分同期にする",
+     "runs": [
+      {
+       "text": "前回実行時刻を SharePoint リストまたは環境変数に保持し、"
+      },
+      {
+       "text": "更新日時 > 前回実行時刻"
+      },
+      {
+       "text": " で絞る。フル同期は初回のみ。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "添付ファイルを扱う",
+     "runs": [
+      {
+       "text": "レコードの添付フィールドから "
+      },
+      {
+       "text": "fileKey"
+      },
+      {
+       "text": " を取得し、"
+      },
+      {
+       "text": "GET /k/v1/file.json?fileKey=..."
+      },
+      {
+       "text": " で実体を取得する。アップロードは "
+      },
+      {
+       "text": "POST /k/v1/file.json"
+      },
+      {
+       "text": "（multipart/form-data）で "
+      },
+      {
+       "text": "fileKey"
+      },
+      {
+       "text": " を得てからレコードに設定する。"
+      }
+     ],
+     "sub": []
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "方式C：カスタムコネクタ化する（推奨）"
+  },
+  {
+   "t": "p",
+   "runs": [
+    {
+     "text": "方式Bを複数のフローで繰り返し使う場合、HTTP アクションの直書きは保守性が悪化します。kintone REST API の OpenAPI 定義からカスタムコネクタを作成し、認証（API トークンまたは OAuth）とホスト URL を1か所に集約してください。"
+    }
+   ],
+   "small": false
+  },
+  {
+   "t": "steps",
+   "items": [
+    {
+     "h": "カスタムコネクタを新規作成",
+     "runs": [
+      {
+       "text": "make.powerautomate.com > その他 > カスタムコネクタ > 新規作成 > 一から作成。ホストに "
+      },
+      {
+       "text": "<サブドメイン>.cybozu.com"
+      },
+      {
+       "text": "、ベース URL に "
+      },
+      {
+       "text": "/k/v1"
+      },
+      {
+       "text": " を設定。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "認証を設定",
+     "runs": [
+      {
+       "text": "API キー方式（パラメーターラベル："
+      },
+      {
+       "text": "X-Cybozu-API-Token"
+      },
+      {
+       "text": "、場所：ヘッダー）。"
+      },
+      {
+       "text": "※ kintone は OAuth 2.0 にも対応しているため、ユーザー単位の権限で動かしたい場合は OAuth を選択する。"
+      },
+      {
+       "text": "【推測】",
+       "b": true,
+       "tagkind": "guess"
+      },
+      {
+       "text": " 監査証跡が実行者本人になるため、2-3 で挙げた「設定者＝実行者」問題を回避できると考えられますが、本調査では OAuth 方式での Power Platform カスタムコネクタ構成の公式手順を確認できていません。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "アクションを定義",
+     "runs": [
+      {
+       "text": "レコード取得（GET /records.json）、レコード登録（POST /records.json）、レコード更新（PUT /records.json）などを定義し、応答スキーマをサンプル応答から生成する。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "DLP ポリシーに分類する",
+     "runs": [
+      {
+       "text": "作成したカスタムコネクタを DLP の「ビジネス」グループに分類する。分類しないと既定グループに入り、意図しない併用が可能になる。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "環境間で搬送する",
+     "runs": [
+      {
+       "text": "カスタムコネクタをソリューションに含め、接続参照を使って DEV/UAT/PROD で切り替える。"
+      }
+     ],
+     "sub": []
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "方式D：kintone Webhook →（HTTP 要求の受信時）→ Power Automate"
+  },
+  {
+   "t": "p",
+   "runs": [
+    {
+     "text": "公式コネクタのトリガーを使わず、kintone の Webhook 設定で Power Automate の「HTTP 要求の受信時」トリガー URL を直接指定する方式です。コネクタのトリガーが対応していないイベントや、より細かい制御が必要な場合に使います。"
+    }
+   ],
+   "small": false
+  },
+  {
+   "t": "box",
+   "kind": "warn",
+   "title": null,
+   "children": [
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "この方式では、"
+      },
+      {
+       "text": "Webhook の受信 URL が知られると誰でもフローを起動できます。",
+       "b": true
+      },
+      {
+       "text": "kintone の Webhook はリクエストヘッダーに任意の認証情報を付与できないため、以下のいずれかの対策が必要です。"
+      }
+     ],
+     "small": false
+    },
+    {
+     "t": "ul",
+     "items": [
+      {
+       "runs": [
+        {
+         "text": "URL に含まれる SAS 相当の署名パラメーターを秘匿し、定期的にローテーションする"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "フローの冒頭で、受信したペイロードの内容（アプリ ID、ドメイン）を検証し、想定外なら即時終了する"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "Azure API Management を前段に置き、IP 制限とサブスクリプションキーで保護する"
+        }
+       ],
+       "sub": []
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "【推測】",
+       "b": true,
+       "tagkind": "guess"
+      },
+      {
+       "text": " 顧客情報を扱う連携では、API Management を挟む構成が妥当と考えます。ただし Azure の追加費用が発生します。"
+      }
+     ],
+     "small": false
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "2-6. 実装例：協力業者情報の kintone → SharePoint 片方向同期"
+  },
+  {
+   "t": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "要素"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "設計"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "正データ"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "kintone（協力業者管理アプリ）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "同期先"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "SharePoint リスト "
+        },
+        {
+         "text": "M_協力業者",
+         "code": true
+        },
+        {
+         "text": "（Power Apps の参照元）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "方式"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "①リアルタイム：kintone コネクタのトリガー（追加／更新／削除）で即時反映"
+        },
+        {
+         "break": true
+        },
+        {
+         "text": "②日次フル突合：スケジュール済みフロー（深夜）で REST API から差分取得し、漏れを補正"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "キー"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "kintone のレコード番号（"
+        },
+        {
+         "text": "$id",
+         "code": true
+        },
+        {
+         "text": "）を SharePoint 側に保持"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "削除"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "物理削除せず "
+        },
+        {
+         "text": "無効フラグ",
+         "code": true
+        },
+        {
+         "text": " を立てる"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "監視"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "①②の実行結果を SharePoint リスト "
+        },
+        {
+         "text": "T_連携ログ",
+         "code": true
+        },
+        {
+         "text": " に記録。失敗時 Teams 通知"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "並列度"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "1（kintone 側の同時接続制約への配慮）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    }
+   ],
+   "ncol": 2,
+   "caption": "表 2-6　実装例：協力業者情報の kintone → SharePoint 片方向同期"
+  },
+  {
+   "t": "p",
+   "runs": [
+    {
+     "text": "【推測】",
+     "b": true,
+     "tagkind": "guess"
+    },
+    {
+     "text": " 「リアルタイムトリガー＋日次フル突合」の二重構成にする理由は、kintone の Webhook が 1ドメイン 60通知/分で上限に達すると通知が欠落しうるためです。一括更新時の取りこぼしを日次バッチで回収する設計にしておくと、データ不整合の検知と自動修復が両立します。"
+    }
+   ],
+   "small": false
+  },
+  {
+   "t": "h2",
+   "text": "2-7. kintone 連携に必要なライセンス"
+  },
+  {
+   "t": "box",
+   "kind": "note",
+   "title": null,
+   "children": [
+    {
+     "t": "ul",
+     "items": [
+      {
+       "runs": [
+        {
+         "text": "Microsoft 側"
+        },
+        {
+         "text": "：kintone コネクタ・HTTP アクション・カスタムコネクタはいずれも"
+        },
+        {
+         "text": "プレミアム"
+        },
+        {
+         "text": "。フローの接続所有者に "
+        },
+        {
+         "text": "Power Automate Premium（¥2,248/ユーザー/月）"
+        },
+        {
+         "text": "または "
+        },
+        {
+         "text": "Power Apps Premium（¥2,998/ユーザー/月）"
+        },
+        {
+         "text": "が必要。"
+        },
+        {
+         "text": "Power Apps から kintone のデータを直接扱う場合は、"
+        },
+        {
+         "text": "そのアプリの利用者全員"
+        },
+        {
+         "text": "にプレミアムライセンスが必要（かつ kintone コネクタは接続を共有できないため、利用者が各自で接続を作成する必要がある）。"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "kintone 側"
+        },
+        {
+         "text": "：外部サービス連携（Webhook・REST API）の利用に追加費用は不要。ただし"
+        },
+        {
+         "text": "1日の API リクエスト上限がコースで異なる"
+        },
+        {
+         "text": "（スタンダード 10,000／ワイド 100,000／アプリ）ため、連携量によってはコース変更が必要になる。"
+        },
+        {
+         "text": "未確認"
+        },
+        {
+         "text": " 各コースの料金は本調査では確認していません。"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "Azure（任意）"
+        },
+        {
+         "text": "：Key Vault、API Management を使う場合は別途 Azure 費用。"
+        }
+       ],
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "2-8. kintone 連携で「分からなかったこと」 【未確認】"
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "runs": [
+      {
+       "text": "kintone REST API の "
+      },
+      {
+       "text": "offset"
+      },
+      {
+       "text": " 上限値、およびカーソル API の具体仕様（本調査では公式の該当ページを取得できず）"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "kintone コネクタが「プレビュー」表記のまま提供されている状態での、SLA・サポート範囲の扱い"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "OAuth 2.0 を用いた Power Platform カスタムコネクタ構成の公式手順（サイボウズ側・Microsoft 側いずれの公式手順も確認できず）"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "kintone の各契約コースの料金"
+      }
+     ],
+     "sub": []
+    }
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "3. Microsoft 365 Copilot との連携"
+  },
+  {
+   "t": "h2",
+   "text": "3-1. 連携の全体像 ― 5つの経路"
+  },
+  {
+   "t": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "#"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "経路"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "内容"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "作る場所"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "1"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "宣言型エージェント",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft 365 Copilot の指示・知識・アクションをカスタマイズした「専用 Copilot」を作る。Copilot と同じオーケストレーター・基盤モデル上で動く"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Agent Builder（M365 Copilot 内）／Copilot Studio／SharePoint／Agents Toolkit"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "2"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Copilot Studio エージェント",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "会話フロー・生成回答・ツール呼び出しを持つエージェントを作り、Teams / Web / Microsoft 365 Copilot などに公開する"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Copilot Studio"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "3"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "エージェントのアクション（ツール）としての Power Platform",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "エージェントから Power Automate のフロー、Power Apps、コネクタ、カスタムコネクタを呼び出す"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Copilot Studio"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "4"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Copilot コネクタ（Graph コネクタ）",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "社外・社内の外部データを Microsoft Graph に取り込み、Copilot の回答根拠（グラウンディング）にする"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft 365 管理センター"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "5"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Power Apps / Power Automate 側の Copilot 機能",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "モデル駆動型アプリの Copilot チャット、フォーム入力支援など"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Power Platform"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    }
+   ],
+   "ncol": 4,
+   "caption": "表 3-1　連携の全体像 ― 5つの経路"
+  },
+  {
+   "t": "h2",
+   "text": "3-2. 宣言型エージェント 【確定】"
+  },
+  {
+   "t": "p",
+   "runs": [
+    {
+     "text": "宣言型エージェント（Declarative Agent）は、Microsoft 365 Copilot を特定の業務目的にカスタマイズしたものです。"
+    },
+    {
+     "text": "Microsoft 365 Copilot と同じオーケストレーター・基盤モデル・信頼された AI サービス上で動作します。",
+     "b": true
+    }
+   ],
+   "small": false
+  },
+  {
+   "t": "h3",
+   "text": "構成要素"
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "runs": [
+      {
+       "text": "エージェント定義（構成）"
+      },
+      {
+       "text": "：目的・スコープ・振る舞い。指示文、会話パターン、制約"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "機能（アクション）"
+      },
+      {
+       "text": "：外部システム・サービスとの連携操作"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "知識ソース"
+      },
+      {
+       "text": "：SharePoint、OneDrive、Copilot コネクタ、アップロードしたファイル"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "アプリメタデータ"
+      },
+      {
+       "text": "：名前、説明、アイコン"
+      }
+     ],
+     "sub": []
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "作成ツールの選択肢"
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "runs": [
+      {
+       "text": "Agent Builder"
+      },
+      {
+       "text": "（Microsoft 365 Copilot 内）― ノーコード。最も手軽"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "Copilot Studio"
+      },
+      {
+       "text": " ― ローコード。高度なトピック・ツール連携"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "Microsoft 365 Agents Toolkit"
+      },
+      {
+       "text": " ― プロコード。TypeSpec / JSON で定義（第4章）"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "SharePoint"
+      },
+      {
+       "text": " ― SharePoint サイトのコンテンツを知識源とするエージェント"
+      }
+     ],
+     "sub": []
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "制約"
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "runs": [
+      {
+       "text": "宣言型エージェントは"
+      },
+      {
+       "text": "責任ある AI（RAI）の検証チェックに合格する必要があります"
+      },
+      {
+       "text": "。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "国内クラウド対応：GCC は完全サポート。"
+      },
+      {
+       "text": "GCC High は Agents Toolkit で作成したプロコードエージェント＋ Agent Builder。DoD は Agents Toolkit のプロコードエージェントのみ"
+      },
+      {
+       "text": "（Agent Builder 利用不可）。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "公開先は Microsoft 365 Copilot と SharePoint。"
+      },
+      {
+       "text": "確定"
+      },
+      {
+       "text": " カスタムエンジンエージェント（第4章）は Microsoft 365 Copilot、Teams、Web、SMS、メールなど 10 以上のチャネルに公開できます。"
+      }
+     ],
+     "sub": []
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "3-3. Copilot Studio エージェント × Power Platform"
+  },
+  {
+   "t": "p",
+   "runs": [
+    {
+     "text": "Copilot Studio のエージェントは、Power Platform の資産を「ツール」として呼び出せます。住宅販売業での想定例を挙げます。"
+    }
+   ],
+   "small": false
+  },
+  {
+   "t": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "想定エージェント"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "用途"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "呼び出すツール"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "知識ソース"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "施工基準ナビ"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "工務担当者が施工基準・納まり・法令要件を自然言語で問い合わせる"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "—（知識回答のみ）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "SharePoint の施工基準書、社内規程"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "アフター一次受付"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "コールセンターの一次回答支援。症状から想定原因と対処を提示"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Power Automate フロー（物件情報の照会）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "不具合対応ナレッジ、設備メーカーの取説"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "見積・商品情報ナビ"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "営業が商品仕様・オプション価格を問い合わせる"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "カスタムコネクタ（基幹の商品マスタ照会）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "商品カタログ、仕様書"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "社内申請ナビ"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "稟議・特価申請の手順案内と、申請フローの起票"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Power Automate フロー（申請レコード作成）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "社内規程"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    }
+   ],
+   "ncol": 4,
+   "caption": "表 3-2　Copilot Studio エージェント × Power Platform"
+  },
+  {
+   "t": "p",
+   "runs": [
+    {
+     "text": "【推測】",
+     "b": true,
+     "tagkind": "guess"
+    },
+    {
+     "text": " 上表のうち「知識回答のみ」のエージェントは、Microsoft 365 Copilot ライセンス保有者が使う限り追加課金が発生しません（3-5 参照）。したがって"
+    },
+    {
+     "text": "まずは参照系エージェントから着手し、アクション（ツール呼び出し）は費用と統制の見通しが立ってから追加する",
+     "b": true
+    },
+    {
+     "text": "のが費用面でも統制面でも合理的と考えます。"
+    }
+   ],
+   "small": false
+  },
+  {
+   "t": "h2",
+   "text": "3-4. 「エージェントフロー」と「Power Automate クラウドフロー」の違い 【確定】"
+  },
+  {
+   "t": "box",
+   "kind": "warn",
+   "title": null,
+   "children": [
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Copilot Studio には "
+      },
+      {
+       "text": "エージェントフロー",
+       "b": true
+      },
+      {
+       "text": "という概念があり、Power Automate の"
+      },
+      {
+       "text": "クラウドフロー",
+       "b": true
+      },
+      {
+       "text": "とは課金の仕組みが異なります。ここを混同すると費用見積を誤ります。"
+      }
+     ],
+     "small": false
+    },
+    {
+     "t": "table",
+     "rows": [
+      {
+       "header": true,
+       "cells": [
+        {
+         "runs": [
+          {
+           "text": "項目"
+          }
+         ],
+         "th": true,
+         "span": 1,
+         "num": false
+        },
+        {
+         "runs": [
+          {
+           "text": "エージェントフロー"
+          }
+         ],
+         "th": true,
+         "span": 1,
+         "num": false
+        },
+        {
+         "runs": [
+          {
+           "text": "Power Automate クラウドフロー"
+          }
+         ],
+         "th": true,
+         "span": 1,
+         "num": false
+        }
+       ]
+      },
+      {
+       "header": false,
+       "cells": [
+        {
+         "runs": [
+          {
+           "text": "課金"
+          }
+         ],
+         "th": false,
+         "span": 1,
+         "num": false
+        },
+        {
+         "runs": [
+          {
+           "text": "Copilot クレジット",
+           "b": true
+          },
+          {
+           "text": "（100 アクションあたり 13 クレジット）"
+          }
+         ],
+         "th": false,
+         "span": 1,
+         "num": false
+        },
+        {
+         "runs": [
+          {
+           "text": "Power Automate ライセンス",
+           "b": true
+          },
+          {
+           "text": "（Copilot クレジットは消費しない）"
+          }
+         ],
+         "th": false,
+         "span": 1,
+         "num": false
+        }
+       ]
+      },
+      {
+       "header": false,
+       "cells": [
+        {
+         "runs": [
+          {
+           "text": "Copilot Studio の容量制限の対象"
+          }
+         ],
+         "th": false,
+         "span": 1,
+         "num": false
+        },
+        {
+         "runs": [
+          {
+           "text": "対象",
+           "b": true
+          },
+          {
+           "text": "（前払い容量を使い切ると新規実行がブロックされる）"
+          }
+         ],
+         "th": false,
+         "span": 1,
+         "num": false
+        },
+        {
+         "runs": [
+          {
+           "text": "対象外",
+           "b": true
+          }
+         ],
+         "th": false,
+         "span": 1,
+         "num": false
+        }
+       ]
+      },
+      {
+       "header": false,
+       "cells": [
+        {
+         "runs": [
+          {
+           "text": "Microsoft 365 Copilot ライセンス保有者による無償利用"
+          }
+         ],
+         "th": false,
+         "span": 1,
+         "num": false
+        },
+        {
+         "runs": [
+          {
+           "text": "「エージェントがフローを呼び出すとき」トリガーの実行に限り無償",
+           "b": true
+          }
+         ],
+         "th": false,
+         "span": 1,
+         "num": false
+        },
+        {
+         "runs": [
+          {
+           "text": "—"
+          }
+         ],
+         "th": false,
+         "span": 1,
+         "num": false
+        }
+       ]
+      }
+     ],
+     "ncol": 3,
+     "caption": "表 3-3　「エージェントフロー」と「Power Automate クラウドフロー」の違い"
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "エージェントフローの「追加料金なし」扱いは「エージェントがフローを呼び出すとき」トリガーに限定されます。",
+       "b": true
+      },
+      {
+       "text": "他のトリガー（スケジュール等）を使うエージェントフローは、標準レートで Copilot クレジットを消費します。"
+      }
+     ],
+     "small": false
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "3-5. Microsoft 365 Copilot ライセンス保有者の「無償範囲」 【確定】"
+  },
+  {
+   "t": "p",
+   "runs": [
+    {
+     "text": "Microsoft 365 Copilot ライセンスを持つユーザーが、従業員向け（社内利用）シナリオで Copilot Studio エージェントを使う場合、以下は"
+    },
+    {
+     "text": "ゼロレート（Copilot クレジットを消費しない）",
+     "b": true
+    },
+    {
+     "text": "になります。"
+    }
+   ],
+   "small": false
+  },
+  {
+   "t": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "エージェント機能"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "標準の請求レート"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "M365 Copilot ライセンス保有者が使用"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "従来型（クラシック）の回答"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "1 Copilot クレジット"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "text": "無料",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "生成回答"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "2 Copilot クレジット"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "text": "無料",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "エージェントアクション"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "5 Copilot クレジット"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "text": "無料",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "テナントグラフのグラウンディング"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "10 Copilot クレジット"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "text": "無料",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "エージェントフローアクション（100 アクションあたり）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "13 Copilot クレジット"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "text": "無料",
+         "b": true
+        },
+        {
+         "text": "（「エージェントがフローを呼び出すとき」トリガーに限る）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "テキストと生成 AI ツール（基本）／10 回答ごと"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "1 Copilot クレジット"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "text": "無料",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "テキストと生成 AI ツール（標準）／10 回答ごと"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "15 Copilot クレジット"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "text": "無料",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "テキストと生成 AI ツール（プレミアム）／10 回答ごと"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "100 Copilot クレジット"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "text": "無料",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "コンテンツ処理ツール／ページごと"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "8 Copilot クレジット"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "text": "無料",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "コンピューター操作エージェント（CUA）",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "エージェントアクションのレート"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "無料に含まれない",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    }
+   ],
+   "ncol": 3,
+   "caption": "表 3-4　Microsoft 365 Copilot ライセンス保有者の「無償範囲」"
+  },
+  {
+   "t": "p",
+   "runs": [
+    {
+     "text": "音声チャネルのレート：クラシック音声 10／GenAI 音声 35／プレミアム GenAI 音声 75 Copilot クレジット（いずれも1分あたり）。"
+    }
+   ],
+   "small": false
+  },
+  {
+   "t": "box",
+   "kind": "note",
+   "title": "Microsoft 365 Copilot ライセンスに含まれるもの 【確定】",
+   "children": [
+    {
+     "t": "ul",
+     "items": [
+      {
+       "runs": [
+        {
+         "text": "Microsoft 365 Copilot Chat（ページ機能を含む）"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "Teams を含む Microsoft 365 アプリ内の Copilot"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "SharePoint エージェント"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft 365 Copilot / Teams / SharePoint で使用する場合の Copilot Studio のエージェント機能"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "Copilot 分析（Microsoft Copilot ダッシュボード、事前構築済みビジネスインパクトレポート、Viva Insights の高度な分析）"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "SharePoint アドバンストマネジメント"
+        }
+       ],
+       "sub": []
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "注意点：",
+       "b": true
+      },
+      {
+       "text": "この無償扱いは「フェアユースの制限」の対象であり、Microsoft は製品の進化や新たな使用パターンに応じて制限を更新する権利を留保しています。また、エージェントは"
+      },
+      {
+       "text": "認証済みの Microsoft 365 Copilot USL ユーザーの ID で動作する",
+       "b": true
+      },
+      {
+       "text": "ことが前提です。"
+      }
+     ],
+     "small": false
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "3-6. Copilot クレジットの課金と統制 【確定】"
+  },
+  {
+   "t": "h3",
+   "text": "課金方式"
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "runs": [
+      {
+       "text": "2025年9月1日より、エージェントの共通通貨が「メッセージ」から「Copilot クレジット」に変更されました。"
+      },
+      {
+       "text": "前払いパックあたりの数量や従量課金制の料金に変更はありません。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "取得方法は3種類：①従量課金メーター（Azure サブスクリプション）②事前購入プラン（CCCU＝Copilot クレジット コミット ユニット、1年前払い、Azure Portal で購入）③Copilot クレジット前払いパック サブスクリプション（Microsoft 365 管理センターで購入）"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "未使用の Copilot クレジットは翌月に繰り越されません。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "Copilot Studio ユーザーライセンス（無料）は、テナントに前払いサブスクリプションがある場合に作成者へ割り当てる。または Power Platform 管理センターの「Copilot Studio 作成者」ロール、または Microsoft 365 Copilot ライセンスでもアクセスできる。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "試用版ライセンスではエージェントの作成とテストはできるが、"
+      },
+      {
+       "text": "公開はできない"
+      },
+      {
+       "text": "。"
+      }
+     ],
+     "sub": []
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "超過時の強制"
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "runs": [
+      {
+       "text": "テナントが前払いキャパシティの 125% に達すると強制措置が発動"
+      },
+      {
+       "text": "し、カスタムエージェントが無効化されます。進行中の会話は中断されませんが、以降の呼び出しは拒否されます。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "エンドユーザーには「請求に問題があります」「このエージェントは現在使用できません。使用制限に達しました」と表示されます。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "エージェントフローの強制は別扱いで、"
+      },
+      {
+       "text": "前払い容量を使い切った時点で新規のフロー実行のみがブロックされます"
+      },
+      {
+       "text": "（エージェント自体は無効化されない）。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "Power Platform 管理センターで、"
+      },
+      {
+       "text": "個々のエージェントの月間使用量上限を設定"
+      },
+      {
+       "text": "できます（ライセンス > Copilot Studio > 管理エージェント）。強制がかかる前に歯止めをかけられます。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "環境単位でクレジットを割り当てると、その環境は他環境の超過の影響を受けません。従量課金を設定した環境は超過強制の対象外になります。"
+      }
+     ],
+     "sub": []
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "warn",
+   "title": "統制上の含意 【推測】",
+   "children": [
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "「テナント全体で 125% に達すると、割当のない全環境のエージェントが止まる」という仕様は、"
+      },
+      {
+       "text": "1つの実験的エージェントの暴走が全社のエージェントを停止させうる",
+       "b": true
+      },
+      {
+       "text": "ことを意味します。全社展開する重要エージェントは専用環境に隔離してクレジットを明示的に割り当て、実験用エージェントは別環境に閉じ込める構成が妥当と考えます。"
+      }
+     ],
+     "small": false
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "3-7. 構築手順（Copilot Studio エージェント × Power Automate）"
+  },
+  {
+   "t": "steps",
+   "items": [
+    {
+     "h": "環境とライセンスを準備する",
+     "runs": [
+      {
+       "text": "Copilot Studio 用の環境を決める（本編の環境設計に従う）。作成者に Copilot Studio へのアクセス権（Microsoft 365 Copilot ライセンス、Copilot Studio ユーザーライセンス、または Power Platform 管理センターの「Copilot Studio 作成者」ロール）を付与する。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "エージェントを作成する",
+     "runs": [
+      {
+       "text": "copilotstudio.microsoft.com > 新しいエージェント。名前・説明・指示文を設定する。指示文には「回答できない場合は推測せず、担当部署への問い合わせを案内する」といった制約を明記する。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "知識ソースを追加する",
+     "runs": [
+      {
+       "text": "SharePoint サイト URL（施工基準書のライブラリなど）、アップロードファイル、Dataverse テーブル、パブリック Web サイトなど。"
+      },
+      {
+       "text": "※ SharePoint を知識源にする場合、"
+      },
+      {
+       "text": "Copilot は利用者自身のアクセス権の範囲でしか回答しません",
+       "b": true
+      },
+      {
+       "text": "。SharePoint 側の権限設計がそのまま回答範囲になります。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "ツール（アクション）を追加する",
+     "runs": [
+      {
+       "text": "「ツール」>「フロー」で Power Automate のフローを追加する。トリガーは"
+      },
+      {
+       "text": "「エージェントがフローを呼び出すとき」"
+      },
+      {
+       "text": "を使う（3-4 の無償条件に合致させるため）。入力パラメーター（物件コード等）と出力を定義する。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "テストする",
+     "runs": [
+      {
+       "text": "テストチャットパネルで会話を検証する。"
+      },
+      {
+       "text": "テスト実行はエージェントフローの容量を消費しません。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "公開する",
+     "runs": [
+      {
+       "text": "チャネル > Microsoft 365 Copilot / Teams などを選択。Teams へ公開する場合は Teams 管理センターでのアプリ承認が必要になる。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "使用量の上限を設定する",
+     "runs": [
+      {
+       "text": "Power Platform 管理センター > ライセンス > Copilot Studio > 管理エージェント で、エージェント単位の月間クレジット上限を設定する。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "監視する",
+     "runs": [
+      {
+       "text": "Copilot クレジット消費量レポート（Power Platform 管理センター）で、環境別・エージェント別の消費を定期確認する。"
+      }
+     ],
+     "sub": []
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "3-8. 住宅販売業での想定用途と注意点"
+  },
+  {
+   "t": "box",
+   "kind": "ng",
+   "title": "個人情報を扱うエージェントの設計上の注意 【推測】",
+   "children": [
+    {
+     "t": "ul",
+     "items": [
+      {
+       "runs": [
+        {
+         "text": "顧客情報（氏名・住所・年収・借入情報）をエージェントの知識ソースや会話に流すと、"
+        },
+        {
+         "text": "会話ログにも残ります。"
+        },
+        {
+         "text": "Copilot Studio の会話トランスクリプトの保存先・保存期間・アクセス権を確認したうえで設計してください。"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "知識ソースに SharePoint を使う場合、"
+        },
+        {
+         "text": "「Copilot が見えるもの＝利用者が見えるもの」という原則により、SharePoint の権限が過剰だとエージェント経由で露出します。"
+        },
+        {
+         "text": "Copilot の導入は SharePoint の権限棚卸しの契機になります。"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "エージェントが基幹の顧客データを照会するアクションを持つ場合、"
+        },
+        {
+         "text": "エージェントの実行 ID の権限がそのまま照会範囲になります"
+        },
+        {
+         "text": "。フローの接続をサービスアカウントで作ると、本来見えないはずの他支店データまで見えてしまう構成になり得ます。"
+        }
+       ],
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "3-9. Microsoft 365 Copilot 連携に必要なライセンス"
+  },
+  {
+   "t": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "構成"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "必要ライセンス"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "費用"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "Microsoft 365 Copilot 本体"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft 365 Copilot（ユーザー単位のアドオン）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "¥4,497 /ユーザー/月 "
+        },
+        {
+         "text": "【未確認】",
+         "b": true,
+         "tagkind": "unk"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": true
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "Copilot Studio でエージェントを作る"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft 365 Copilot ライセンス、または Copilot Studio ユーザーライセンス（無料・テナント前払いサブスクリプションが前提）、または「Copilot Studio 作成者」ロール"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "上記に含む／¥0"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": true
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "M365 Copilot ライセンス保有者が社内エージェントを使う"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft 365 Copilot ライセンス"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "追加課金なし（3-5 の範囲・フェアユース内）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": true
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "M365 Copilot ライセンスを持たないユーザーがエージェントを使う"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Copilot クレジット（前払いパックまたは従量課金）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "消費レートに依存"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "エージェントから Power Automate クラウドフローを呼ぶ"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Power Automate ライセンス（Copilot クレジットは消費しない）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "¥2,248 /ユーザー/月〜"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": true
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "エージェントからプレミアムコネクタを使う"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Copilot Studio のサブスクリプション、または Power Platform のプレミアムライセンス"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "構成に依存"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "コンピューター操作エージェント（CUA）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "M365 Copilot USL に含まれない",
+         "b": true
+        },
+        {
+         "text": "。Copilot クレジットが必要"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "エージェントアクションのレート（5 クレジット）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    }
+   ],
+   "ncol": 3,
+   "caption": "表 3-5　Microsoft 365 Copilot 連携に必要なライセンス"
+  },
+  {
+   "t": "p",
+   "runs": [
+    {
+     "text": "【未確認】",
+     "b": true,
+     "tagkind": "unk"
+    },
+    {
+     "text": " Microsoft 365 Copilot の日本円価格（¥4,497/ユーザー/月）は複数の日本語二次情報で一致して記載されていますが、本調査では Microsoft 公式価格ページから直接確認できていません。また、Copilot クレジット前払いパックの日本円価格・パック数量も公式ページから確認できていません。"
+    },
+    {
+     "text": "Microsoft Copilot Studio ライセンスガイド",
+     "b": true
+    },
+    {
+     "text": "（公式ドキュメントから参照されている PDF）での確認を推奨します。"
+    }
+   ],
+   "small": false
+  },
+  {
+   "t": "h1",
+   "text": "4. Microsoft 365 Agents Toolkit / Agents SDK との連携"
+  },
+  {
+   "t": "box",
+   "kind": "warn",
+   "title": null,
+   "children": [
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "0-2 のとおり、依頼にある「Microsoft365 Agentkit」という名称の製品は公式に確認できませんでした。本章は "
+      },
+      {
+       "text": "Microsoft 365 Agents Toolkit",
+       "b": true
+      },
+      {
+       "text": " と "
+      },
+      {
+       "text": "Microsoft 365 Agents SDK",
+       "b": true
+      },
+      {
+       "text": " を対象とします。"
+      }
+     ],
+     "small": false
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "4-1. Microsoft 365 Agents Toolkit 【確定】"
+  },
+  {
+   "t": "p",
+   "runs": [
+    {
+     "text": "Microsoft 365 Copilot、Teams、Office、Web、およびサードパーティのメッセージングチャネルで動作する、エンタープライズ対応のエージェントとアプリを構築するためのツール群です。"
+    },
+    {
+     "text": "Teams Toolkit の進化版",
+     "b": true
+    },
+    {
+     "text": "であり、プロジェクトのひな形生成、テスト、デプロイ、AI ツール（Microsoft 365 Agents SDK、Azure AI Foundry、TypeSpec for Copilot）との統合を提供します。"
+    }
+   ],
+   "small": false
+  },
+  {
+   "t": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "提供形態"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "最適な言語"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "Visual Studio Code 拡張機能"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "TypeScript / JavaScript"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "Visual Studio ワークロード"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": ".NET"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "CLI"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "ターミナル／CI/CD プロセス"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    }
+   ],
+   "ncol": 2,
+   "caption": "表 4-1　Microsoft 365 Agents Toolkit"
+  },
+  {
+   "t": "h3",
+   "text": "主な機能"
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "runs": [
+      {
+       "text": "「一度書けばどこでも動く」アプローチ"
+      },
+      {
+       "text": "：Teams / Outlook / Microsoft 365 Copilot アプリ、および Office アドインを、Microsoft 365 ストアと管理エクスペリエンスで一元的にパッケージ化・配布・管理できる"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "SSO 認証の簡素化"
+      },
+      {
+       "text": "、データストレージ・サーバーレス関数・GitHub / Azure DevOps 向け CI/CD アクションの統合サポート"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "Microsoft 365 Agents Playground"
+      },
+      {
+       "text": "：ローカル環境でエージェントをテスト・デバッグできる統合サンドボックス。"
+      },
+      {
+       "text": "Microsoft 365 開発者テナント、Ngrok などのトンネリングサービス、アプリ／ボット登録が不要"
+      },
+      {
+       "text": "。Teams の見た目・挙動をシミュレートし、モックデータやカスタムアクティビティトリガーで複雑なシナリオを再現できる"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "作成したエージェント・アプリは、Microsoft ストア、組織のカタログ、個人利用のいずれかに発行できる"
+      }
+     ],
+     "sub": []
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "4-2. Microsoft 365 Agents SDK 【確定】"
+  },
+  {
+   "t": "p",
+   "runs": [
+    {
+     "text": "会話型エージェントを構築するための開発フレームワークです。ユーザーからのメッセージ受信・処理・応答という「配管層」を担います。"
+    }
+   ],
+   "small": false
+  },
+  {
+   "t": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "項目"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "内容"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "対応言語"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "C#（.NET 8.0 SDK）／JavaScript（Node.js 18 以降）／Python（3.9〜3.11）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "解決する課題①"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "チャネル抽象化",
+         "b": true
+        },
+        {
+         "text": "：Teams / Microsoft 365 Copilot / 自社 Web サイト / Slack / Facebook Messenger など、複数チャネルへの対応を1つのロジックで実現"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "解決する課題②"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "AI サービス非依存",
+         "b": true
+        },
+        {
+         "text": "：Azure AI Foundry / OpenAI / Semantic Kernel など、どの AI サービスを使うかを開発者が選べる。SDK 自体は「何を答えるか」を決めない"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "解決する課題③"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "会話状態の管理",
+         "b": true
+        },
+        {
+         "text": "：ターン（会話の1単位）の概念と、ターンをまたぐ状態管理・ストレージを組み込みで提供"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "動作"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "①チャネルからのメッセージを "
+        },
+        {
+         "text": "Activity",
+         "code": true
+        },
+        {
+         "text": " という共通形式に正規化 → ②該当ハンドラーへルーティング → ③応答を同じチャネルの形式に戻して送信"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "Agents SDK でないもの"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "AI モデルでもオーケストレーションエンジンでもノーコードビルダーでもない。",
+         "b": true
+        },
+        {
+         "text": "「何を答えるか」は開発者が組み込む AI サービス／業務ロジックの責務"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    }
+   ],
+   "ncol": 2,
+   "caption": "表 4-2　Microsoft 365 Agents SDK"
+  },
+  {
+   "t": "h2",
+   "text": "4-3. 宣言型エージェントとカスタムエンジンエージェントの使い分け"
+  },
+  {
+   "t": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "観点"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "宣言型エージェント"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "カスタムエンジンエージェント（Agents SDK）"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "実行基盤"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft 365 Copilot のオーケストレーター・基盤モデル",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "自分で選んだ AI サービス",
+         "b": true
+        },
+        {
+         "text": "（Azure AI Foundry / OpenAI 等）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "公開先"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft 365 Copilot、SharePoint"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft 365 Copilot、Teams、Web、SMS、メール、その他 10 以上のメッセージングチャネル"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "モデルの選択"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "不可（Copilot の基盤モデル）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "可能",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "開発難度"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "低（ノーコード〜ローコードでも可）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "高（プロコード）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "ホスティング"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "不要"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "必要",
+         "b": true
+        },
+        {
+         "text": "（Azure App Service / Functions 等）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "費用"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft 365 Copilot ライセンスの範囲（3-5 参照）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "AI サービスの従量課金＋ホスティング費用が別途発生",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "データ保護"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft 365 Copilot のデータ保護を継承"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "自前で設計・実装する責任がある",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    }
+   ],
+   "ncol": 3,
+   "caption": "表 4-3　宣言型エージェントとカスタムエンジンエージェントの使い分け"
+  },
+  {
+   "t": "box",
+   "kind": "note",
+   "title": "住宅販売業での選択指針 【推測】",
+   "children": [
+    {
+     "t": "ul",
+     "items": [
+      {
+       "runs": [
+        {
+         "text": "社内向けの知識回答（施工基準・社内規程・商品情報）"
+        },
+        {
+         "text": " → 宣言型エージェント（Copilot Studio または Agent Builder）。Microsoft 365 Copilot のデータ保護を継承でき、追加のインフラが不要。"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "施主向けの Web チャット（Power Pages に埋め込む等）"
+        },
+        {
+         "text": " → Copilot Studio エージェント（Web チャネル）。"
+        },
+        {
+         "text": "ただし社外ユーザーの会話は Microsoft 365 Copilot ライセンスの無償範囲に該当しないため、Copilot クレジットを消費します。"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "SMS・メール・自社アプリなど多チャネルへの展開、または独自モデルの利用が要件"
+        },
+        {
+         "text": " → Agents SDK ＋ Agents Toolkit。ただし開発・運用の負担と費用が大きく変わるため、要件が明確な場合に限定すべきと考えます。"
+        }
+       ],
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "4-4. 構築手順（Agents Toolkit で宣言型エージェントを作る）"
+  },
+  {
+   "t": "steps",
+   "items": [
+    {
+     "h": "開発環境を準備する",
+     "runs": [
+      {
+       "text": "Visual Studio Code に「Microsoft 365 Agents Toolkit」拡張機能をインストール。Node.js（TypeScript の場合）または .NET 8.0 SDK（C# の場合）を準備する。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "Microsoft 365 テナントの前提を確認する",
+     "runs": [
+      {
+       "text": "カスタムアプリのサイドロードが許可されていること、Microsoft 365 Copilot ライセンスが割り当てられていることを確認する。"
+      },
+      {
+       "text": "推測"
+      },
+      {
+       "text": " 宣言型エージェントは Microsoft 365 Copilot を拡張するものであるため、動作確認には Microsoft 365 Copilot ライセンスが必要と考えられます。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "プロジェクトを作成する",
+     "runs": [
+      {
+       "text": "Agents Toolkit > Create a New App > Declarative Agent。テンプレートを選択すると、マニフェスト（"
+      },
+      {
+       "text": "declarativeAgent.json"
+      },
+      {
+       "text": "）とアプリパッケージのひな形が生成される。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "エージェント定義を編集する",
+     "runs": [
+      {
+       "text": "指示文（instructions）、会話スターター（conversation_starters）、知識ソース（SharePoint サイト URL、Copilot コネクタ、Web 検索など）、機能（capabilities）を定義する。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "アクション（API プラグイン）を追加する",
+     "runs": [
+      {
+       "text": "外部 API を呼ぶ場合、OpenAPI 定義（または TypeSpec）から API プラグインを生成し、認証方式（API キー／OAuth）を設定する。"
+      },
+      {
+       "text": "複数のプラグインを同時に使用できます。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "ローカルでテストする",
+     "runs": [
+      {
+       "text": "Microsoft 365 Agents Playground で動作確認する。開発者テナントやトンネリングは不要。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "プロビジョニングして発行する",
+     "runs": [
+      {
+       "text": "Agents Toolkit の Provision → Publish。組織のカタログへ発行する場合、Microsoft 365 管理センターでの管理者承認が必要になる。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "RAI 検証に合格する",
+     "runs": [
+      {
+       "text": "宣言型エージェントは責任ある AI の検証チェックに合格する必要がある。指示文に不適切な内容が含まれると発行できない。"
+      }
+     ],
+     "sub": []
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "4-5. Power Platform との関係"
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "runs": [
+      {
+       "text": "Agents Toolkit で作った宣言型エージェントからも、"
+      },
+      {
+       "text": "API プラグイン経由で Power Automate のフロー（HTTP トリガー）や基幹 API を呼べます"
+      },
+      {
+       "text": "。"
+      },
+      {
+       "text": "推測"
+      },
+      {
+       "text": " ただし、Power Automate のフローをエージェントから呼ぶだけであれば Copilot Studio のほうが構成が容易であり、Agents Toolkit を選ぶ合理性は「多チャネル展開」「独自モデル」「ソースコード管理と CI/CD」のいずれかが要件にある場合に限られると考えます。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "Copilot Studio と Agents Toolkit は排他ではありません。Copilot Studio で作ったエージェントを Agents Toolkit で拡張する、あるいは Agents Toolkit で作ったカスタムエンジンエージェントを Microsoft 365 Copilot に発行する、といった組み合わせが可能です。"
+      }
+     ],
+     "sub": []
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "4-6. ライセンスと費用"
+  },
+  {
+   "t": "box",
+   "kind": "note",
+   "title": null,
+   "children": [
+    {
+     "t": "ul",
+     "items": [
+      {
+       "runs": [
+        {
+         "text": "Agents Toolkit / Agents SDK 自体"
+        },
+        {
+         "text": "：開発ツール／フレームワークであり、"
+        },
+        {
+         "text": "これ自体の利用料はありません"
+        },
+        {
+         "text": "（Agents SDK は OSS として提供されるフレームワーク）。"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "宣言型エージェントの利用"
+        },
+        {
+         "text": "："
+        },
+        {
+         "text": "Microsoft 365 Copilot ライセンス"
+        },
+        {
+         "text": "が必要（¥4,497/ユーザー/月 "
+        },
+        {
+         "text": "未確認"
+        },
+        {
+         "text": "）。"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "カスタムエンジンエージェントの運用"
+        },
+        {
+         "text": "："
+        },
+        {
+         "text": "Azure のホスティング費用（App Service / Functions 等）＋ AI サービスの従量課金"
+        },
+        {
+         "text": "が発生します。"
+        },
+        {
+         "text": "未確認"
+        },
+        {
+         "text": " 具体額は構成に完全依存するため、本書では算出できません。"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft 365 Copilot への発行"
+        },
+        {
+         "text": "：カスタムエンジンエージェントを Microsoft 365 Copilot チャネルに公開して利用者が使う場合の課金の扱いは、本調査では確定情報を確認できませんでした "
+        },
+        {
+         "text": "未確認"
+        },
+        {
+         "text": "。Microsoft Copilot Studio ライセンスガイドおよび Microsoft 365 Copilot のライセンス条項での確認が必要です。"
+        }
+       ],
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "4-7. この章で「分からなかったこと」 【未確認】"
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "runs": [
+      {
+       "text": "「Microsoft365 Agentkit」という名称の製品の実在（0-2）"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "カスタムエンジンエージェントを Microsoft 365 Copilot チャネルで利用する際の Copilot クレジット消費の有無と扱い"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "Agents Toolkit で作成した宣言型エージェントの動作確認に必要な最小ライセンス構成（開発者テナントで代替可能かを含む）"
+      }
+     ],
+     "sub": []
+    }
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "5. Oracle Database との連携"
+  },
+  {
+   "t": "h2",
+   "text": "5-1. 想定シナリオ"
+  },
+  {
+   "t": "p",
+   "runs": [
+    {
+     "text": "【推測】",
+     "b": true,
+     "tagkind": "guess"
+    },
+    {
+     "text": " 住宅販売企業の基幹システム（顧客・契約・原価・請求）が Oracle Database 上で稼働しており、Power Platform からそのデータを参照・更新したい、というのが典型的な要件と考えられます。具体的には次のような形です。"
+    }
+   ],
+   "small": false
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "runs": [
+      {
+       "text": "Power Apps（本編 事例B）の現場一覧を、基幹の工事マスタから直接引く"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "Power Automate（本編 事例E2）で、来場記録・検査記録を基幹に投入する"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "Power BI / Fabric での分析用に、基幹データを定期抽出する"
+      }
+     ],
+     "sub": []
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "5-2. Oracle Database コネクタの仕様 【確定】"
+  },
+  {
+   "t": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "項目"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "内容"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "コネクタ名"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Oracle Database"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "発行元"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "ライセンス区分"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Premium",
+         "b": true
+        },
+        {
+         "text": "（Power Apps / Power Automate / Copilot Studio）。Logic Apps では Standard"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "接続先"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "オンプレミスの Oracle Database、または Oracle Database をインストールした Azure 仮想マシン"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "対応バージョン"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Oracle 9 以降",
+         "b": true
+        },
+        {
+         "text": "／"
+        },
+        {
+         "text": "Oracle Data Access Client（ODAC）11.2 以降",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "必須要件"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "オンプレミスデータゲートウェイ",
+         "b": true
+        },
+        {
+         "text": "のインストール。加えて、ゲートウェイをインストールしたマシンに "
+        },
+        {
+         "text": "64 ビット Oracle Data Provider for .NET（Windows インストーラー版）",
+         "b": true
+        },
+        {
+         "text": "のインストールが必要"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "認証"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "サーバー（"
+        },
+        {
+         "text": "ServerName:Port/SID",
+         "code": true
+        },
+        {
+         "text": " 形式）、ユーザー名、パスワード、ゲートウェイ。"
+        },
+        {
+         "text": "共有可能な接続",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "スロットリング"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "接続あたり 1,500 呼び出し / 60 秒",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "同時処理"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "接続あたり最大 200 リクエスト",
+         "b": true
+        },
+        {
+         "text": "／"
+        },
+        {
+         "text": "接続あたり最大 30 MB の同時転送",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    }
+   ],
+   "ncol": 2,
+   "caption": "表 5-1　Oracle Database コネクタの仕様"
+  },
+  {
+   "t": "h3",
+   "text": "提供されるアクション"
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "runs": [
+      {
+       "text": "Oracle クエリを実行する（"
+      },
+      {
+       "text": "ExecutePassThroughNativeQuery"
+      },
+      {
+       "text": "）"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "ストアドプロシージャの実行（"
+      },
+      {
+       "text": "ExecuteProcedure"
+      },
+      {
+       "text": "）"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "テーブルを取得する（"
+      },
+      {
+       "text": "GetTables"
+      },
+      {
+       "text": "）"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "行の取得（単一："
+      },
+      {
+       "text": "GetItem"
+      },
+      {
+       "text": "／複数："
+      },
+      {
+       "text": "GetItems"
+      },
+      {
+       "text": "）― OData 形式の "
+      },
+      {
+       "text": "$filter"
+      },
+      {
+       "text": " / "
+      },
+      {
+       "text": "$orderby"
+      },
+      {
+       "text": " / "
+      },
+      {
+       "text": "$top"
+      },
+      {
+       "text": " / "
+      },
+      {
+       "text": "$skip"
+      },
+      {
+       "text": " / "
+      },
+      {
+       "text": "$select"
+      },
+      {
+       "text": " に対応"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "行の挿入（"
+      },
+      {
+       "text": "PostItem"
+      },
+      {
+       "text": "）／行の更新（"
+      },
+      {
+       "text": "PatchItem"
+      },
+      {
+       "text": "）／行の削除（"
+      },
+      {
+       "text": "DeleteItem"
+      },
+      {
+       "text": "）"
+      }
+     ],
+     "sub": []
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "runs": [
+    {
+     "text": "トリガーは提供されていません。",
+     "b": true
+    },
+    {
+     "text": "Oracle 側の変更を起点にした連携はできず、Power Automate 側のスケジュール実行（ポーリング）で実現することになります。"
+    }
+   ],
+   "small": false
+  },
+  {
+   "t": "h2",
+   "text": "5-3. Oracle Database コネクタの制限 ― 設計前に必ず確認 【確定】"
+  },
+  {
+   "t": "box",
+   "kind": "ng",
+   "title": null,
+   "children": [
+    {
+     "t": "h3",
+     "text": "サポートされないもの"
+    },
+    {
+     "t": "ul",
+     "items": [
+      {
+       "runs": [
+        {
+         "text": "複合キー（複数列の主キー）を持つテーブル"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "テーブル内の入れ子になったオブジェクト型"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "非スカラー値を返すデータベース関数"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "Oracle Functions（UI に表示されない）"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "主キーのないテーブル"
+        },
+        {
+         "text": "（「テーブル '[Tablename]' でキー列が定義されていません」エラーになる）"
+        }
+       ],
+       "sub": []
+      }
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "ストアドプロシージャの制限"
+    },
+    {
+     "t": "ul",
+     "items": [
+      {
+       "runs": [
+        {
+         "text": "OUT パラメーターはサポートされない"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "ストアドプロシージャは結果を返さないため、戻り値を使用できない"
+        }
+       ],
+       "sub": []
+      }
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "ネイティブクエリの制限"
+    },
+    {
+     "t": "ul",
+     "items": [
+      {
+       "runs": [
+        {
+         "text": "ゲートウェイ バージョン 3000.63.4（10月リリース）以降が必要"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "RefCursor はサポートされない"
+        },
+        {
+         "text": "／"
+        },
+        {
+         "text": "OUT パラメーターはサポートされない"
+        },
+        {
+         "text": "／"
+        },
+        {
+         "text": "返せる結果セットは1つのみ"
+        }
+       ],
+       "sub": []
+      }
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "サイズ・時間の制限"
+    },
+    {
+     "t": "ul",
+     "items": [
+      {
+       "runs": [
+        {
+         "text": "応答サイズの制限：8 MB"
+        },
+        {
+         "text": "／"
+        },
+        {
+         "text": "要求サイズの制限：2 MB"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "クエリまたはストアドプロシージャの実行時間が 110 秒を超えるとタイムアウト"
+        }
+       ],
+       "sub": []
+      }
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "その他"
+    },
+    {
+     "t": "ul",
+     "items": [
+      {
+       "runs": [
+        {
+         "text": "DATE"
+        },
+        {
+         "text": "、"
+        },
+        {
+         "text": "TIMESTAMP"
+        },
+        {
+         "text": "、"
+        },
+        {
+         "text": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+         "text": "、"
+        },
+        {
+         "text": "TIMESTAMP WITH LOCAL TIME ZONE"
+        },
+        {
+         "text": " は"
+        },
+        {
+         "text": "クエリオプションの述語（フィルター条件）として使用できない"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "挿入・更新の応答は"
+        },
+        {
+         "text": "操作の入力プロパティのみ"
+        },
+        {
+         "text": "を返す（完全な項目は返らない）"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "行の取得で決定的なページング結果を得るには"
+        },
+        {
+         "text": "主キーが必要"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "行の挿入では、"
+        },
+        {
+         "text": "既定値や自動採番が定義されていても主キー列に明示的な値の指定が必要"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "デザイン時にレンダリングされるテーブル一覧は"
+        },
+        {
+         "text": "2,048 件を超えて表示できない"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "コネクタ操作の前に、Oracle クライアントで環境変数 "
+        },
+        {
+         "text": "ORA_NCHAR_LITERAL_REPLACE",
+         "code": true
+        },
+        {
+         "text": " を "
+        },
+        {
+         "text": "TRUE",
+         "code": true
+        },
+        {
+         "text": " に設定"
+        },
+        {
+         "text": "する必要がある（NCHAR/NVARCHAR/NCLOB 列へのデータ損失防止のため）"
+        }
+       ],
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "warn",
+   "title": "住宅販売業の基幹での当てはまり 【推測】",
+   "children": [
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "上記のうち、実務で効いてくる可能性が高いのは次の3点と考えます。"
+      }
+     ],
+     "small": false
+    },
+    {
+     "t": "ol",
+     "items": [
+      {
+       "runs": [
+        {
+         "text": "複合キー非対応"
+        },
+        {
+         "text": "：長年運用されてきた基幹テーブルは、「支店コード＋年度＋連番」のような複合主キーを持つことが珍しくありません。該当する場合、コネクタの行操作アクションは使えず、"
+        },
+        {
+         "text": "ネイティブクエリ（Oracle クエリを実行する）に限定されます。"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "110 秒タイムアウト"
+        },
+        {
+         "text": "：大量データの集計クエリは容易に超えます。集計はビュー化・マテリアライズドビュー化して短縮するか、ファイル連携（後述）に切り替える必要があります。"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "応答 8 MB 制限"
+        },
+        {
+         "text": "：数万件の一括取得は不可能です。ページング前提の設計にしてください。"
+        }
+       ],
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "5-4. 構築手順"
+  },
+  {
+   "t": "steps",
+   "items": [
+    {
+     "h": "ゲートウェイ用サーバーを準備する",
+     "runs": [
+      {
+       "text": "常時起動の Windows サーバー（物理／VM）を用意する。"
+      },
+      {
+       "text": "スリープ・電源断のある端末は不可。"
+      },
+      {
+       "text": "可用性が要る場合は、複数台でゲートウェイクラスターを構成する。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "オンプレミスデータゲートウェイをインストールする",
+     "runs": [
+      {
+       "text": "「標準モード」でインストールし、Power Platform テナントの管理者アカウントで登録する。復旧キーを安全な場所に保管する（これを失うとゲートウェイを移行できない）。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "Oracle クライアント（ODAC）をインストールする",
+     "runs": [
+      {
+       "text": "同じマシンに "
+      },
+      {
+       "text": "64 ビット Oracle Data Provider for .NET"
+      },
+      {
+       "text": " をインストールする。"
+      },
+      {
+       "text": "xcopy 版はゲートウェイで動作しないため、Windows インストーラー版を選ぶこと。"
+      },
+      {
+       "text": "インストール確認：PowerShell で "
+      },
+      {
+       "text": "[System.Data.Common.DbProviderFactories]::GetFactoryClasses()"
+      },
+      {
+       "text": " を実行し、結果に「OracleClient データ プロバイダー」が表示されることを確認する。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "環境変数を設定する",
+     "runs": [
+      {
+       "text": "Oracle クライアントで "
+      },
+      {
+       "text": "ORA_NCHAR_LITERAL_REPLACE"
+      },
+      {
+       "text": " を "
+      },
+      {
+       "text": "TRUE"
+      },
+      {
+       "text": " に設定する。設定後にゲートウェイサービス（PBIEgwService）を再起動する。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "Oracle 側に接続用アカウントを作る",
+     "runs": [
+      {
+       "text": "最小権限のアカウント"
+      },
+      {
+       "text": "を作成する。公式ドキュメントにも「接続作成がタイムアウトで失敗する場合、最小限のアクセス許可を持つ資格情報を使うと接続が軽量化されタイムアウトを回避できる」と記載されている。"
+      },
+      {
+       "text": "連携対象のテーブルには、"
+      },
+      {
+       "text": "専用のビューを切って、必要な列だけを見せる"
+      },
+      {
+       "text": "設計を推奨する（"
+      },
+      {
+       "text": "推測"
+      },
+      {
+       "text": " 権限管理と、コネクタ制限の回避の両面で有効と考えます）。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "Power Platform で接続を作成する",
+     "runs": [
+      {
+       "text": "make.powerautomate.com > 接続 > 新しい接続 > Oracle Database。サーバーを "
+      },
+      {
+       "text": "ServerName:Port/SID"
+      },
+      {
+       "text": " 形式で指定し、ユーザー名・パスワード・ゲートウェイを設定する。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "DLP ポリシーで分類する",
+     "runs": [
+      {
+       "text": "Oracle Database コネクタを「ビジネス」グループに分類する。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "フローを作る",
+     "runs": [
+      {
+       "text": "スケジュール済みフローで「Oracle クエリを実行する」または「行を取得する」を使用。"
+      },
+      {
+       "text": "必ずページングを実装する"
+      },
+      {
+       "text": "（"
+      },
+      {
+       "text": "$top"
+      },
+      {
+       "text": " / "
+      },
+      {
+       "text": "$skip"
+      },
+      {
+       "text": "、またはネイティブクエリの "
+      },
+      {
+       "text": "ROWNUM"
+      },
+      {
+       "text": " / "
+      },
+      {
+       "text": "OFFSET FETCH"
+      },
+      {
+       "text": "）。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "書き込み時の注意",
+     "runs": [
+      {
+       "text": "行の挿入では主キー値を明示的に指定する。シーケンスを使う場合は、"
+      },
+      {
+       "text": "先に "
+      },
+      {
+       "text": "SELECT seq.NEXTVAL FROM DUAL",
+       "code": true
+      },
+      {
+       "text": " を実行して採番してから挿入する"
+      },
+      {
+       "text": "か、ストアドプロシージャ内で完結させる（ただし OUT パラメーターは使えないため、採番結果を戻せない点に注意）。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "監視する",
+     "runs": [
+      {
+       "text": "ゲートウェイの稼働監視（Windows サービスの死活、ディスク、ログ）と、フローの失敗通知を設定する。"
+      },
+      {
+       "text": "ゲートウェイの停止は全連携の停止を意味する"
+      },
+      {
+       "text": "ため、単一障害点にしないこと。"
+      }
+     ],
+     "sub": []
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "5-5. Power Apps から直接 Oracle を使う場合"
+  },
+  {
+   "t": "p",
+   "runs": [
+    {
+     "text": "Power Apps のキャンバスアプリから Oracle Database コネクタを直接使うこともできますが、次の理由から"
+    },
+    {
+     "text": "推奨しにくい構成",
+     "b": true
+    },
+    {
+     "text": "です。"
+    }
+   ],
+   "small": false
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "runs": [
+      {
+       "text": "アプリ利用者全員に Power Apps Premium（¥2,998/ユーザー/月）が必要"
+      },
+      {
+       "text": "になる（プレミアムコネクタのため）。3,000 名規模なら月 900 万円規模。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "委任（本編 4-1）の観点で、Oracle コネクタの "
+      },
+      {
+       "text": "$filter"
+      },
+      {
+       "text": " がどこまで委任されるかを個別に検証する必要がある。"
+      },
+      {
+       "text": "未確認"
+      },
+      {
+       "text": " Power Apps における Oracle コネクタの委任可能な関数一覧は、本調査では公式ドキュメントで確認できませんでした（SharePoint・SQL Server・Dataverse・Salesforce については公式の一覧が存在します）。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "基幹 DB に対して、業務アプリの利用者数分の同時接続が発生する構成になる。"
+      }
+     ],
+     "sub": []
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "runs": [
+    {
+     "text": "【推測】",
+     "b": true,
+     "tagkind": "guess"
+    },
+    {
+     "text": " 実務的には、"
+    },
+    {
+     "text": "Oracle には Power Automate（バックエンド）からのみ接続し、Power Apps は SharePoint リストまたは Dataverse の「同期済みデータ」を読む",
+     "b": true
+    },
+    {
+     "text": "構成が、ライセンス費用・基幹への負荷・委任の問題のすべてを回避できるため妥当と考えます。"
+    }
+   ],
+   "small": false
+  },
+  {
+   "t": "h2",
+   "text": "5-6. 代替・補完方式"
+  },
+  {
+   "t": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "方式"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "概要"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "適する場面"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "留意点"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "中間テーブル方式",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Oracle 側に連携専用のビュー／テーブルを用意し、Power Platform はそこだけを読み書きする"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "ほぼすべてのケースで第一候補"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "基幹側の開発が必要。複合キー・型の問題をここで吸収できる"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "ファイル連携（CSV / SFTP）",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "基幹側で CSV を出力し、SFTP または SharePoint 経由で受け渡す"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "大量データ、110秒／8MB 制限を超える抽出"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "SFTP コネクタは"
+        },
+        {
+         "text": "プレミアム",
+         "b": true
+        },
+        {
+         "text": "。SharePoint 経由なら標準コネクタで済む"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "Dataverse 仮想テーブル",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "外部データを Dataverse のテーブルとして見せる（データは移動しない）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "モデル駆動型アプリ・Power Pages から外部データを扱いたい"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "【未確認】",
+         "b": true,
+         "tagkind": "unk"
+        },
+        {
+         "text": " "
+        },
+        {
+         "text": "仮想コネクタプロバイダーは SQL Server コネクタ対応から開始されており、Oracle が対応済みかを本調査では確認できませんでした。",
+         "b": true
+        },
+        {
+         "text": "未対応の場合はカスタムデータプロバイダーの開発（プロコード）が必要"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "Azure Data Factory / Microsoft Fabric",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "ETL/ELT で Oracle から定期的にデータを抽出し、分析基盤へ格納"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "BI・分析用途、大量データ"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Azure / Fabric の費用が別途発生"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "Azure Functions ＋ カスタムコネクタ",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Oracle へのアクセスを自作 API に閉じ込め、Power Platform からはその API を呼ぶ"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "コネクタの制限（複合キー、OUT パラメーター、複数結果セット）を回避したい"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "開発・運用負担が増える。Azure 費用が別途発生"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "RPA（Power Automate for desktop）",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "基幹の画面を操作する"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "DB 直接アクセスがポリシー上禁止されている場合"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "本編 第6章。最終手段"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    }
+   ],
+   "ncol": 4,
+   "caption": "表 5-2　代替・補完方式"
+  },
+  {
+   "t": "h2",
+   "text": "5-7. Oracle 連携に必要なライセンス"
+  },
+  {
+   "t": "box",
+   "kind": "note",
+   "title": null,
+   "children": [
+    {
+     "t": "ul",
+     "items": [
+      {
+       "runs": [
+        {
+         "text": "Microsoft 側"
+        },
+        {
+         "text": "：Oracle Database コネクタは"
+        },
+        {
+         "text": "プレミアム"
+        },
+        {
+         "text": "、オンプレミスデータゲートウェイも"
+        },
+        {
+         "text": "プレミアム"
+        },
+        {
+         "text": "扱い。接続所有者に "
+        },
+        {
+         "text": "Power Automate Premium（¥2,248/ユーザー/月）"
+        },
+        {
+         "text": "または "
+        },
+        {
+         "text": "Power Apps Premium（¥2,998/ユーザー/月）"
+        },
+        {
+         "text": "が必要。"
+        },
+        {
+         "text": "なお、オンプレミスデータゲートウェイの使用権は Power Automate Premium / Process / Hosted Process のいずれにも含まれます。"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "Power Apps から直接 Oracle を使う場合、"
+        },
+        {
+         "text": "アプリ利用者全員に Power Apps Premium が必要"
+        },
+        {
+         "text": "。"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "閉域接続（Azure Virtual Network サポート）を使う場合、"
+        },
+        {
+         "text": "Microsoft 365 E5 相当のライセンス＋ Azure サブスクリプションが必要"
+        },
+        {
+         "text": "（本編 3-3）。"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "Oracle 側"
+        },
+        {
+         "text": "："
+        },
+        {
+         "text": "未確認"
+        },
+        {
+         "text": " Oracle Database のライセンス条件（接続するユーザー数・プロセッサ数に応じたライセンス、Named User Plus / Processor ライセンスの扱い）は Oracle 社との契約に依存します。"
+        },
+        {
+         "text": "Power Platform から新たに多数の接続が発生する構成では、既存の Oracle ライセンス条件の範囲内かを Oracle 社または代理店に確認する必要があります。"
+        },
+        {
+         "text": "本書ではこの確認結果を提示できません。"
+        }
+       ],
+       "sub": []
+      },
+      {
+       "runs": [
+        {
+         "text": "ゲートウェイ用サーバー"
+        },
+        {
+         "text": "：Windows Server のライセンスとインフラ費用が別途必要。"
+        }
+       ],
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "5-8. この章で「分からなかったこと」 【未確認】"
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "runs": [
+      {
+       "text": "Power Apps における Oracle Database コネクタの委任可能な関数一覧（公式一覧が見つからず）"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "Dataverse 仮想テーブルの「仮想コネクタプロバイダー」が Oracle に対応済みか"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "Power Platform からの接続が Oracle Database のライセンス条件に与える影響（Oracle 社との契約事項）"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "runs": [
+      {
+       "text": "Oracle Autonomous Database / Oracle Database@Azure など、クラウド版 Oracle への接続時の要件差異"
+      }
+     ],
+     "sub": []
+    }
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "6. 連携方式の比較と選定指針"
+  },
+  {
+   "t": "h2",
+   "text": "6-1. 対象4製品の比較"
+  },
+  {
+   "t": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "観点"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "kintone"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft 365 Copilot"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Agents Toolkit / SDK"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Oracle Database"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "公式コネクタ"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "あり",
+         "b": true
+        },
+        {
+         "text": "（発行元：Kintone・プレビュー）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "―（製品連携）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "―（開発ツール）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "あり",
+         "b": true
+        },
+        {
+         "text": "（発行元：Microsoft）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "ライセンス区分"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Premium"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft 365 Copilot ライセンス"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "ツール自体は無償"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Premium"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "双方向連携"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "△（参照は REST API 併用が必須）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "―"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "―"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "○（制限あり）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "リアルタイム連携"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "○（Webhook トリガー）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "―"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "―"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "×",
+         "b": true
+        },
+        {
+         "text": "（トリガーなし・ポーリングのみ）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "追加インフラ"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "不要（API Management は任意）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "不要"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "カスタムエンジンなら"
+        },
+        {
+         "text": "必要",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "ゲートウェイサーバーが必須",
+         "b": true
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "主な落とし穴"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "参照アクションがない／サブテーブル・添付が扱えない／同時接続超過がドメイン全体に波及"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "M365 Copilot 未保有者の利用はクレジット消費／125% で全社停止"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "名称の混乱／費用が構成依存"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "複合キー非対応／110秒・8MB 制限／トリガーなし"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "推奨する第一手"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "カスタムコネクタ化＋差分同期＋並列度制限"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "参照系エージェントから開始し環境を分離"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "要件が「多チャネル or 独自モデル」のときのみ選ぶ"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "中間ビューを切って、Power Automate からのみ接続"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    }
+   ],
+   "ncol": 5,
+   "caption": "表 6-1　対象4製品の比較"
+  },
+  {
+   "t": "h2",
+   "text": "6-2. 共通する設計原則"
+  },
+  {
+   "t": "steps",
+   "items": [
+    {
+     "h": "正データを1つに決める",
+     "runs": [
+      {
+       "text": "双方向同期は最後の手段。どちらがマスターかを業務ルールとして決める。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "差分同期にする",
+     "runs": [
+      {
+       "text": "フル同期は初回のみ。相手側の API 上限（kintone なら 10,000 件/日/アプリ）に対する最大の防御策。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "並列度を制御する",
+     "runs": [
+      {
+       "text": "相手システムの同時接続上限を必ず確認し、"
+      },
+      {
+       "text": "Apply to each"
+      },
+      {
+       "text": " の並列度を下げる。既定値（20）のまま本番投入しない。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "冪等性を確保する",
+     "runs": [
+      {
+       "text": "再試行で二重登録が起きない設計にする。連携キーでの重複チェックを先に行う。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "資格情報を Key Vault に置く",
+     "runs": [
+      {
+       "text": "API トークン・DB パスワードをフロー内に平文で書かない。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "連携ログを残す",
+     "runs": [
+      {
+       "text": "「いつ・何件・成功/失敗・エラー内容」を記録し、失敗時に人に届く経路を作る。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "DLP ポリシーに分類する",
+     "runs": [
+      {
+       "text": "新しいコネクタ（カスタム含む）は必ず DLP の分類対象にする。分類漏れは統制の穴になる。"
+      }
+     ],
+     "sub": []
+    },
+    {
+     "h": "単一障害点を作らない",
+     "runs": [
+      {
+       "text": "オンプレミスデータゲートウェイ、サービスアカウント、1人しか知らないフローは、いずれも障害点。冗長化と共同所有者の設定を行う。"
+      }
+     ],
+     "sub": []
+    }
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "7. 未確認事項まとめ"
+  },
+  {
+   "t": "p",
+   "runs": [
+    {
+     "text": "本調査で公開情報から確認できなかった事項を一覧します。"
+    },
+    {
+     "text": "これらは「分からない」というのが本書の回答です。",
+     "b": true
+    },
+    {
+     "text": "導入判断に影響する項目は、ベンダーまたは代理店への確認を推奨します。"
+    }
+   ],
+   "small": false
+  },
+  {
+   "t": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "#"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "章"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "未確認事項"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "確認先の目安"
+        }
+       ],
+       "th": true,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "1"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "0-2"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "「Microsoft365 Agentkit」という名称の製品の実在"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "依頼元への意図確認"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "2"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "1-1"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "「HTTP 要求の受信時」（Request）トリガーのライセンス区分"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Power Automate のコネクタ一覧（Premium 表示の有無）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "3"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "2-5"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "kintone REST API の "
+        },
+        {
+         "text": "offset",
+         "code": true
+        },
+        {
+         "text": " 上限値、カーソル API の仕様"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "cybozu developer network"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "4"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "2-5"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "OAuth 2.0 を用いた kintone 向けカスタムコネクタの公式構成手順"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "サイボウズ／Microsoft"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "5"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "2-7"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "kintone の各契約コースの料金"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "サイボウズ公式サイト"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "6"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "2-8"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "kintone コネクタが「プレビュー」表記である状態での SLA・サポート範囲"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "サイボウズ／Microsoft"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "7"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "3-9"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft 365 Copilot の日本円価格（二次情報では ¥4,497/ユーザー/月）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft 公式価格ページ／リセラー見積"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "8"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "3-9"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Copilot クレジット前払いパックの日本円価格とパック数量"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft Copilot Studio ライセンスガイド"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "9"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "4-6"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "カスタムエンジンエージェントを Microsoft 365 Copilot チャネルで使う際の課金の扱い"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft Copilot Studio ライセンスガイド"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "10"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "4-7"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Agents Toolkit で作った宣言型エージェントの動作確認に必要な最小ライセンス構成"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft Learn / Microsoft 365 開発者プログラム"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "11"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "5-5"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Power Apps における Oracle Database コネクタの委任可能な関数一覧"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft Learn（現時点で該当ページを確認できず）"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "12"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "5-6"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Dataverse 仮想テーブルの仮想コネクタプロバイダーの Oracle 対応状況"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Power Platform リリース計画／Microsoft Learn"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "13"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "5-7"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Power Platform からの接続が Oracle Database のライセンス条件に与える影響"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Oracle 社／代理店"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "text": "14"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "5-8"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Oracle Autonomous Database / Oracle Database@Azure への接続要件の差異"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "text": "Microsoft Learn / Oracle"
+        }
+       ],
+       "th": false,
+       "span": 1,
+       "num": false
+      }
+     ]
+    }
+   ],
+   "ncol": 4,
+   "caption": "表 7-1　未確認事項まとめ"
+  },
+  {
+   "t": "h1",
+   "text": "8. 出典一覧"
+  },
+  {
+   "t": "p",
+   "runs": [
+    {
+     "text": "アクセス日：2026年9月17日。"
+    }
+   ],
+   "small": false
+  },
+  {
+   "t": "h2",
+   "text": "コネクタ仕様"
+  },
+  {
+   "t": "srclist",
+   "items": [
+    [
+     {
+      "text": "kintone（プレビュー） - Connectors（Microsoft Learn）",
+      "href": "https://learn.microsoft.com/ja-jp/connectors/kintone/"
+     }
+    ],
+    [
+     {
+      "text": "Oracle Database - Connectors（Microsoft Learn）",
+      "href": "https://learn.microsoft.com/ja-jp/connectors/oracle/"
+     }
+    ],
+    [
+     {
+      "text": "HTTP with Microsoft Entra ID（事前認証済み） - Connectors（Microsoft Learn）",
+      "href": "https://learn.microsoft.com/ja-jp/connectors/webcontents/"
+     }
+    ],
+    [
+     {
+      "text": "Connectors 一覧（Microsoft Learn）",
+      "href": "https://learn.microsoft.com/ja-jp/connectors/"
+     }
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "kintone（サイボウズ公式）"
+  },
+  {
+   "t": "srclist",
+   "items": [
+    [
+     {
+      "text": "kintone コネクタ（Microsoft Power Automate）を使う前に知っておきたいこと（cybozu developer network）",
+      "href": "https://cybozu.dev/ja/kintone/tips/development/3rd-party-services/microsoft/essentials-for-kintone-connector/"
+     }
+    ],
+    [
+     {
+      "text": "kintone コネクタ（Microsoft Power Automate）の新しいトリガーを使ってみよう！（cybozu developer network）",
+      "href": "https://cybozu.dev/ja/kintone/tips/development/3rd-party-services/microsoft/kintone-connector-power-automate-trigger/"
+     }
+    ],
+    [
+     {
+      "text": "kintone の性能 Vol.2 - 同時リクエスト数（kintone REST API の上限値）（cybozu developer network）",
+      "href": "https://cybozu.dev/ja/kintone/tips/best-practices/performance/performance-of-kintone-vol2/"
+     }
+    ],
+    [
+     {
+      "text": "kintone API リクエスト数の超過メールが届いたら？（cybozu developer network）",
+      "href": "https://cybozu.dev/ja/kintone/tips/best-practices/performance/kintone-api-request-limit-exceeded-guide/"
+     }
+    ],
+    [
+     {
+      "text": "kintone REST API の共通仕様（cybozu developer network）",
+      "href": "https://cybozu.dev/ja/kintone/docs/rest-api/overview/kintone-rest-api-overview/"
+     }
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Microsoft 365 Copilot / Copilot Studio"
+  },
+  {
+   "t": "srclist",
+   "items": [
+    [
+     {
+      "text": "Copilot Studio のライセンス（Microsoft Learn）",
+      "href": "https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/billing-licensing"
+     }
+    ],
+    [
+     {
+      "text": "請求レートと管理（Microsoft Learn）",
+      "href": "https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/requirements-messages-management"
+     }
+    ],
+    [
+     {
+      "text": "Declarative Agents for Microsoft 365 Copilot（Microsoft Learn）",
+      "href": "https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/overview-declarative-agent"
+     }
+    ],
+    [
+     {
+      "text": "Microsoft Copilot Studio ライセンス ガイド（PDF・Microsoft）",
+      "href": "https://go.microsoft.com/fwlink/?linkid=2320995"
+     }
+    ],
+    [
+     {
+      "text": "Microsoft 365 Copilot プランと価格（Microsoft／日本語）",
+      "href": "https://www.microsoft.com/ja-jp/microsoft-365-copilot/pricing"
+     }
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Microsoft 365 Agents Toolkit / Agents SDK"
+  },
+  {
+   "t": "srclist",
+   "items": [
+    [
+     {
+      "text": "Microsoft 365 Agents Toolkit（Microsoft Learn）",
+      "href": "https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/overview-agents-toolkit"
+     }
+    ],
+    [
+     {
+      "text": "What is the Microsoft 365 Agents SDK（Microsoft Learn）",
+      "href": "https://learn.microsoft.com/en-us/microsoft-365/agents-sdk/agents-sdk-overview"
+     }
+    ],
+    [
+     {
+      "text": "Create declarative agents using Microsoft 365 Agents Toolkit（Microsoft Learn）",
+      "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/build-declarative-agents"
+     }
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Power Platform（ライセンス・ゲートウェイ・仮想テーブル）"
+  },
+  {
+   "t": "srclist",
+   "items": [
+    [
+     {
+      "text": "Power Platform のライセンスに関する FAQ（Microsoft Learn）",
+      "href": "https://learn.microsoft.com/ja-jp/power-platform/admin/powerapps-flow-licensing-faq"
+     }
+    ],
+    [
+     {
+      "text": "Power Automate ライセンスの種類（Microsoft Learn）",
+      "href": "https://learn.microsoft.com/ja-jp/power-platform/admin/power-automate-licensing/types"
+     }
+    ],
+    [
+     {
+      "text": "オンプレミス データ ゲートウェイのインストール（Microsoft Learn）",
+      "href": "https://learn.microsoft.com/data-integration/gateway/service-gateway-install"
+     }
+    ],
+    [
+     {
+      "text": "仮想コネクタを使用して仮想テーブルを作成する（Microsoft Learn）",
+      "href": "https://learn.microsoft.com/ja-jp/power-apps/maker/data-platform/create-virtual-tables-using-connectors"
+     }
+    ],
+    [
+     {
+      "text": "Power Platform の Virtual Network サポートのセットアップ（Microsoft Learn）",
+      "href": "https://learn.microsoft.com/ja-jp/power-platform/admin/vnet-support-setup-configure"
+     }
+    ]
+   ]
+  },
+  {
+   "t": "footnote",
+   "children": [
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "本書は 2026年9月17日時点の公開情報に基づく調査報告書です。未確認事項は第7章に一覧しています。導入判断にあたっては、必ず各ベンダーの最新情報および見積で確認してください。"
+      }
+     ],
+     "small": false
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "関連文書："
+      },
+      {
+       "text": "本編 ― 住宅販売企業を例にした Power Platform 開発事例と構築手順"
+      }
+     ],
+     "small": false
+    }
+   ]
+  }
+ ]
+}

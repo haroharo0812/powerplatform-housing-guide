@@ -1,0 +1,40 @@
+{
+  "docTitle": "Power Platform 他製品連携 調査報告書（別紙）",
+  "docDesc": "kintone / Microsoft 365 Copilot / Microsoft 365 Agents Toolkit / Oracle Database と Power Platform の連携手法・構築手順・必要ライセンスの調査報告書",
+  "author": "調査担当",
+  "docNoLabel": "文書番号：PPHG-RPT-002　Ver.1.0",
+  "coverTitle": [
+    { "text": "Microsoft Power Platform", "size": 26, "color": "1F6F9C", "after": 160 },
+    { "text": "他製品との連携手法・構築手順 調査報告書", "size": 36, "after": 220 },
+    { "text": "― kintone ／ Microsoft 365 Copilot ／ Microsoft 365 Agents Toolkit ／ Oracle Database ―", "size": 20, "color": "5A6470", "after": 420 },
+    { "text": "別 紙", "size": 28, "color": "1F6F9C", "after": 200 }
+  ],
+  "coverRows": [
+    ["文書番号", "PPHG-RPT-002", true],
+    ["文書名", "Power Platform 他製品連携 調査報告書（別紙）", false],
+    ["版数", "1.0", true],
+    ["作成日", "2026年9月20日", false],
+    ["調査基準日", "2026年9月17日", false],
+    ["作成", "調査担当", false],
+    ["確認", "－", false],
+    ["関連文書", "PPHG-RPT-001（本編）／PPHG-PRM-001（パラメータシート）", false]
+  ],
+  "coverNote": "本書は PPHG-RPT-001（本編）の別紙である。単独でも読めるよう構成しているが、環境設計・ガバナンス・ライセンス体系の前提は本編 第2章・第3章を参照すること。",
+  "headerLeft": "Power Platform 他製品連携 調査報告書（別紙）",
+  "headerRight": "PPHG-RPT-002　Ver.1.0",
+  "revisions": [
+    ["1.0", "2026-09-20", "初版作成。HTML 版（integration.html v1.0）の内容を Word 形式へ再編し、表紙・改訂履歴・目次・表番号・奥付を付与。", "調査担当", "－"]
+  ],
+  "colophon": [
+    ["文書番号", "PPHG-RPT-002"],
+    ["文書名", "Power Platform 他製品連携 調査報告書（別紙）"],
+    ["版数 / 作成日", "Ver.1.0 / 2026年9月20日"],
+    ["調査基準日", "2026年9月17日（価格・仕様はこの時点の公開情報）"],
+    ["作成 / 確認 / 承認", "調査担当 / － / －（提出先に応じて記入すること）"],
+    ["関連文書", "PPHG-RPT-001 Power Platform 開発事例・構築手順 調査報告書（本編）\nPPHG-PRM-001 Power Platform パラメータシート"],
+    ["記載範囲", "kintone、Microsoft 365 Copilot、Microsoft 365 Agents Toolkit / Agents SDK、Oracle Database と Power Platform の連携方式・構築手順・制限・必要ライセンス"],
+    ["確度の表記", "【確定】公式ドキュメント等の一次情報で確認済み／【推測】一次情報からの合理的な帰結／【未確認】公開情報で裏取りできなかった事項"],
+    ["用語の注記", "依頼時の名称「Microsoft365 Agentkit」に該当する公式製品は確認できなかったため、本書では Microsoft 365 Agents Toolkit および Microsoft 365 Agents SDK を対象として扱う（第0章 0-2 参照）。"],
+    ["免責", "本書は調査時点の公開情報に基づく調査結果であり、特定の製品構成・費用・可用性を保証するものではない。他社製品（kintone、Oracle Database 等）のライセンス条件については、各ベンダーまたは販売代理店への確認を必須とする。"]
+  ]
+}

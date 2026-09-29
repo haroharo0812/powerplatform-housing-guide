@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>別紙｜Power Platform 以外の製品との連携手法と構築手順</title>
+<style>
+:root{
+  --bg:#f6f7f9;
+  --panel:#ffffff;
+  --ink:#1b1f24;
+  --ink-sub:#5a6470;
+  --line:#dfe3e8;
+  --accent:#12486b;
+  --accent-2:#1f6f9c;
+  --accent-bg:#eaf2f7;
+  --ok:#186a3b;
+  --ok-bg:#e8f5ec;
+  --warn:#8a5a00;
+  --warn-bg:#fdf3e0;
+  --ng:#96271f;
+  --ng-bg:#fceceb;
+  --code-bg:#f1f3f5;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Segoe UI","Yu Gothic UI","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;
+  font-size:15.5px;
+  line-height:1.9;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 120px;}
+header.doc{
+  background:linear-gradient(135deg,#0d3b57,#1f6f9c);
+  color:#fff;
+  padding:34px 20px 30px;
+  margin-bottom:26px;
+}
+header.doc .inner{max-width:1180px;margin:0 auto;}
+header.doc .eyebrow{font-size:12.5px;letter-spacing:.14em;opacity:.85;margin:0 0 6px;}
+header.doc h1{font-size:25px;margin:0 0 10px;line-height:1.5;font-weight:700;}
+header.doc p.lead{margin:0;font-size:14px;opacity:.95;line-height:1.8;}
+header.doc .meta{margin-top:14px;font-size:12.5px;opacity:.85;}
+
+nav.toc{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:18px 22px;
+  margin:0 0 30px;
+}
+nav.toc h2{font-size:15px;margin:0 0 10px;color:var(--accent);border:none;padding:0;}
+nav.toc ol{margin:0;padding-left:1.4em;columns:2;column-gap:34px;}
+nav.toc ol li{margin:2px 0;break-inside:avoid;}
+nav.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--line);}
+nav.toc a:hover{color:var(--accent-2);}
+@media(max-width:820px){nav.toc ol{columns:1;}}
+
+section.chapter{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:26px 30px 32px;
+  margin:0 0 26px;
+}
+h2{
+  font-size:20px;
+  margin:0 0 18px;
+  padding:0 0 10px;
+  border-bottom:3px solid var(--accent);
+  color:var(--accent);
+  line-height:1.5;
+}
+h3{
+  font-size:16.5px;
+  margin:30px 0 12px;
+  padding-left:11px;
+  border-left:5px solid var(--accent-2);
+  line-height:1.6;
+}
+h4{font-size:14.5px;margin:20px 0 8px;color:var(--accent);}
+p{margin:0 0 12px;}
+ul,ol{margin:0 0 14px;padding-left:1.5em;}
+li{margin:4px 0;}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:12px 0 18px;
+  font-size:13.5px;
+  background:#fff;
+}
+th,td{
+  border:1px solid var(--line);
+  padding:7px 10px;
+  text-align:left;
+  vertical-align:top;
+  line-height:1.7;
+}
+th{background:var(--accent-bg);color:var(--accent);font-weight:600;white-space:nowrap;}
+td.num{text-align:right;white-space:nowrap;}
+tbody tr:nth-child(even){background:#fafbfc;}
+.scroll{overflow-x:auto;}
+
+.box{border-radius:6px;padding:14px 18px;margin:14px 0 18px;border:1px solid;font-size:14px;}
+.box p:last-child{margin-bottom:0;}
+.box .t{font-weight:700;display:block;margin-bottom:6px;}
+.box.note{background:var(--accent-bg);border-color:#bcd6e5;}
+.box.ok{background:var(--ok-bg);border-color:#bfe0cb;}
+.box.warn{background:var(--warn-bg);border-color:#e8d1a0;}
+.box.ng{background:var(--ng-bg);border-color:#e9bfbb;}
+
+.tag{
+  display:inline-block;font-size:11.5px;font-weight:700;border-radius:3px;
+  padding:1px 7px;margin-right:6px;vertical-align:2px;white-space:nowrap;
+}
+.tag.fact{background:var(--ok-bg);color:var(--ok);border:1px solid #bfe0cb;}
+.tag.guess{background:var(--warn-bg);color:var(--warn);border:1px solid #e8d1a0;}
+.tag.unk{background:var(--ng-bg);color:var(--ng);border:1px solid #e9bfbb;}
+
+code,.mono{
+  background:var(--code-bg);
+  border:1px solid var(--line);
+  border-radius:3px;
+  padding:1px 5px;
+  font-family:"Cascadia Mono","Consolas","Yu Gothic UI",monospace;
+  font-size:12.8px;
+}
+pre{
+  background:#1e2a33;color:#e6edf3;border-radius:6px;padding:14px 16px;overflow-x:auto;
+  font-family:"Cascadia Mono","Consolas",monospace;font-size:12.8px;line-height:1.75;margin:10px 0 18px;
+}
+pre code{background:none;border:none;color:inherit;padding:0;font-size:inherit;}
+
+ol.steps{counter-reset:st;list-style:none;padding-left:0;}
+ol.steps>li{
+  counter-increment:st;position:relative;padding:0 0 0 42px;margin:0 0 16px;
+}
+ol.steps>li::before{
+  content:counter(st);position:absolute;left:0;top:1px;
+  width:28px;height:28px;border-radius:50%;background:var(--accent-2);color:#fff;
+  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+ol.steps>li>.h{font-weight:700;display:block;margin-bottom:2px;}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:14px 0 20px;}
+.card{border:1px solid var(--line);border-radius:6px;padding:16px 18px;background:#fcfdfe;}
+.card h4{margin-top:0;}
+
+a{color:var(--accent-2);}
+a:hover{color:var(--accent);}
+.src{font-size:13px;}
+.src li{margin:6px 0;word-break:break-all;}
+
+footer.doc{
+  border-top:1px solid var(--line);margin-top:40px;padding-top:18px;
+  font-size:12.5px;color:var(--ink-sub);
+}
+.backlink{display:inline-block;margin:0 0 18px;font-size:13.5px;}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin:10px 0 0;}
+</style>
+</head>
+<body>
+
+<header class="doc">
+  <div class="inner">
+    <p class="eyebrow">POWER PLATFORM 調査報告書 ／ 別紙</p>
+    <h1>Power Platform 以外の製品との連携手法と構築手順</h1>
+    <p class="lead">kintone ／ Microsoft 365 Copilot ／ Microsoft 365 Agents Toolkit（＝依頼中の「Agentkit」） ／ Oracle Database を対象に、Power Platform との連携方式・構築手順・制限・必要ライセンスを整理した別冊です。十分な回答が得られなかった事項はその旨を明記し、合理的な推測が立つ場合は推測と明記のうえ記載しています。</p>
+    <p class="meta">作成日：2026年9月17日　／　調査基準日：2026年9月17日　／　金額表記：税別</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<p class="backlink"><a href="index.html">&laquo; 目次ページへ戻る</a>　|　<a href="main.html">本編：Power Platform 開発事例と構築手順 &raquo;</a></p>
+
+<nav class="toc">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#i0">本書について（用語の整理を含む）</a></li>
+    <li><a href="#i1">連携方式の整理（総論）</a></li>
+    <li><a href="#i2">kintone との連携</a></li>
+    <li><a href="#i3">Microsoft 365 Copilot との連携</a></li>
+    <li><a href="#i4">Microsoft 365 Agents Toolkit / Agents SDK との連携</a></li>
+    <li><a href="#i5">Oracle Database との連携</a></li>
+    <li><a href="#i6">連携方式の比較と選定指針</a></li>
+    <li><a href="#i7">未確認事項まとめ</a></li>
+    <li><a href="#i8">出典一覧</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================ -->
+<section class="chapter" id="i0">
+<h2>0. 本書について（用語の整理を含む）</h2>
+
+<h3>0-1. 調査対象</h3>
+<p>本書は、本編（<a href="main.html">main.html</a>）で扱った Power Platform 構成を前提に、<strong>Power Platform 以外の製品との連携</strong>を扱います。対象製品は依頼に従い次の4つです。</p>
+<div class="scroll">
+<table>
+<thead><tr><th>#</th><th>対象製品</th><th>本書での位置づけ</th><th>回答の充足度</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>kintone（サイボウズ）</td><td>他社 SaaS との双方向連携の代表例</td><td><strong>公式コネクタの仕様・制限まで確認済み</strong></td></tr>
+<tr><td>2</td><td>Microsoft 365 Copilot</td><td>AI エージェントと Power Platform の接続</td><td><strong>課金レート・無償範囲まで確認済み</strong></td></tr>
+<tr><td>3</td><td>Microsoft 365 Agents Toolkit（依頼中の「Agentkit」）</td><td>プロコード側のエージェント開発</td><td>製品概要・位置づけは確認済み。<strong>名称の解釈は 0-2 参照</strong></td></tr>
+<tr><td>4</td><td>Oracle Database</td><td>オンプレミス基幹 DB との接続</td><td><strong>コネクタ仕様・制限一覧まで確認済み</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>0-2. 「Microsoft365 Agentkit」の解釈について <span class="tag unk">未確認</span></h3>
+<div class="box warn">
+<p>依頼に記載された「Microsoft365 Agentkit」という名称の製品を、本調査では Microsoft の公式ドキュメント上で確認できませんでした。近接する公式製品として、次の2つが実在します。</p>
+<ul>
+<li><strong>Microsoft 365 Agents Toolkit</strong>（旧 Teams Toolkit）― Visual Studio Code / Visual Studio / CLI で提供される、エージェント・アプリの開発ツール群</li>
+<li><strong>Microsoft 365 Agents SDK</strong> ― 会話型エージェントを構築するための開発フレームワーク（C# / JavaScript / Python）</li>
+</ul>
+<p>本書では、依頼の意図を<strong>「Microsoft 365 向けのエージェント開発キット＝ Agents Toolkit および Agents SDK」</strong>と解釈し、第4章で両者を扱います。<span class="tag guess">推測</span> この解釈が意図と異なる場合（例えば Microsoft が別名で提供する別製品を指していた場合）は、対象を特定のうえ再調査が必要です。</p>
+</div>
+
+<h3>0-3. 確度の表記ルール（本編と共通）</h3>
+<div class="legend">
+  <span><span class="tag fact">確定</span>公式ドキュメント等の一次情報で確認済み。</span>
+  <span><span class="tag guess">推測</span>一次情報からの合理的な帰結。推測であることを明記。</span>
+  <span><span class="tag unk">未確認</span>公開情報で裏取りできなかった事項。</span>
+</div>
+</section>
+
+<!-- ============================================ -->
+<section class="chapter" id="i1">
+<h2>1. 連携方式の整理（総論）</h2>
+
+<h3>1-1. Power Platform が外部と繋がる9つの経路</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>#</th><th>方式</th><th>概要</th><th>ライセンスへの影響</th><th>適する場面</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>標準コネクタ</strong></td><td>SharePoint / Outlook / Teams / OneDrive / Excel Online / Forms / Approvals など</td><td><strong>Microsoft 365 の付帯権利で利用可（追加費用なし）</strong></td><td>Microsoft 365 内で完結する連携</td></tr>
+<tr><td>2</td><td><strong>プレミアム（認定）コネクタ</strong></td><td>SQL Server、Oracle Database、kintone、Salesforce、SAP など</td><td><strong>Power Apps Premium / Power Automate Premium が必要</strong></td><td>ベンダー提供の既製コネクタがある製品</td></tr>
+<tr><td>3</td><td><strong>カスタムコネクタ</strong></td><td>OpenAPI 定義から自作するコネクタ</td><td><strong>プレミアム扱い</strong></td><td>既製コネクタがない、または既製の機能が不足する場合</td></tr>
+<tr><td>4</td><td><strong>HTTP アクション</strong></td><td>任意の REST API を直接呼ぶ</td><td><strong>プレミアム扱い</strong></td><td>単発の API 呼び出し。再利用性は低い</td></tr>
+<tr><td>5</td><td><strong>オンプレミスデータゲートウェイ</strong></td><td>クラウドから社内 DB・ファイル共有へ中継</td><td><strong>プレミアム扱い</strong>（ゲートウェイの使用権はプレミアムライセンスに含まれる）</td><td>オンプレミス基幹との接続</td></tr>
+<tr><td>6</td><td><strong>Dataverse 仮想テーブル</strong></td><td>外部データを Dataverse のテーブルとして見せる（データは移動しない）</td><td>Dataverse を使うため Power Apps Premium 等が必要</td><td>モデル駆動型アプリ・Power Pages から外部データを扱う</td></tr>
+<tr><td>7</td><td><strong>Webhook（相手から呼ばれる）</strong></td><td>相手システムのイベントで Power Automate を起動</td><td>トリガーの種類による（下記注記）</td><td>リアルタイム連携</td></tr>
+<tr><td>8</td><td><strong>ファイル連携</strong></td><td>SFTP / 共有フォルダー / SharePoint 上の CSV 等</td><td>SFTP コネクタは<strong>プレミアム</strong>。SharePoint 経由なら標準</td><td>API を持たないシステム、夜間バッチ</td></tr>
+<tr><td>9</td><td><strong>RPA（Power Automate for desktop）</strong></td><td>画面操作を模倣</td><td>Power Automate Premium（＋無人なら Process）</td><td>API が存在しない場合の最終手段</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box note">
+<span class="t">HTTP 系コネクタのライセンス区分 <span class="tag fact">確定（一部 <span class="tag guess">推測</span>）</span></span>
+<p>Microsoft 公式のコネクタリファレンスで、<strong>「HTTP with Microsoft Entra ID（事前認証済み）」コネクタは Power Apps / Power Automate / Copilot Studio のいずれでも Premium</strong> と明記されています（Logic Apps では Standard）。<span class="tag guess">推測</span> 同系統の素の「HTTP」コネクタも同様に Premium 区分と考えられます。<span class="tag unk">未確認</span> 「HTTP 要求の受信時」（Request）トリガーのライセンス区分は、本調査で公式リファレンスから直接確認できませんでした。Webhook 受信を設計に含める場合は、Power Automate のコネクタ一覧で Premium 表示の有無を確認してください。</p>
+<p>なお、「HTTP with Microsoft Entra ID」コネクタには実務上重要な制限があります：<strong>リクエスト本文を base64 エンコードするため、生バイナリを期待するバックエンドは呼べない</strong>／<strong>PDF・画像・Office ドキュメントなどのバイナリコンテンツを含むリクエストは非サポート（ファイルが破損する）</strong>／<strong>接続あたり 100 呼び出し/60秒</strong>。</p>
+</div>
+
+<h3>1-2. 方式選定の順序</h3>
+<ol class="steps">
+<li><span class="h">標準コネクタで済むか</span>済むなら追加ライセンスが不要。まずここを検討する。</li>
+<li><span class="h">公式／認定のプレミアムコネクタがあるか</span>あるなら、保守負担が最も小さい。ただし<strong>機能不足がないかを必ず事前確認</strong>する（kintone コネクタが典型例。第2章参照）。</li>
+<li><span class="h">相手に API があるか</span>あるならカスタムコネクタ化する。HTTP アクションの直書きは再利用性・保守性が低いため、繰り返し使うならカスタムコネクタにする。</li>
+<li><span class="h">オンプレミスか</span>オンプレミスデータゲートウェイ、または閉域が必須なら vNet（Microsoft 365 E5 相当が必要。本編 3-3 参照）。</li>
+<li><span class="h">API がないか</span>ファイル連携（CSV 授受）を相手と合意できないか検討する。それも不可なら RPA。</li>
+</ol>
+</section>
+
+<!-- ============================================ -->
+<section class="chapter" id="i2">
+<h2>2. kintone との連携</h2>
+
+<h3>2-1. 想定シナリオ</h3>
+<p><span class="tag guess">推測</span> 住宅販売企業で kintone が使われる典型パターンとして、次が考えられます。</p>
+<ul>
+<li>部門・子会社が先行して kintone で業務アプリ（協力業者管理、クレーム管理、社内申請など）を構築済みで、全社の Microsoft 365 基盤と繋ぎたい</li>
+<li>M&amp;A・グループ会社統合により、kintone 利用会社と Microsoft 365 利用会社が併存している</li>
+<li>協力業者・パートナー側が kintone を使っており、そこからのデータを自社に取り込みたい</li>
+</ul>
+<p>いずれの場合も、「どちらを正データとするか」を先に決めることが設計の起点になります。双方向同期は実装・運用の難度が跳ね上がるため、<strong>片方向（マスターは一方に固定）にできないかを最初に検討すべき</strong>です。</p>
+
+<h3>2-2. 公式 kintone コネクタの仕様 <span class="tag fact">確定</span></h3>
+<div class="scroll">
+<table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>コネクタ名</td><td><strong>kintone（プレビュー）</strong></td></tr>
+<tr><td>発行元（Publisher）</td><td><strong>Kintone</strong>（Microsoft ではなくサイボウズ側が提供）</td></tr>
+<tr><td>ライセンス区分</td><td><strong>Premium</strong>（Power Apps / Power Automate / Copilot Studio）。Logic Apps では Standard</td></tr>
+<tr><td>利用可能リージョン</td><td>米国政府（GCC / GCC High）、中国（21Vianet）、米国国防総省（DoD）を除く全リージョン</td></tr>
+<tr><td>接続パラメーター</td><td>kintone ドメインのみ</td></tr>
+<tr><td>接続の共有</td><td><strong>共有不可。</strong>Power Apps を他ユーザーと共有した場合、相手は明示的に新しい接続を作成する必要がある</td></tr>
+<tr><td>スロットリング</td><td><strong>接続あたり 100 呼び出し / 60 秒</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<h4>提供されるアクション（2種類のみ）</h4>
+<div class="scroll">
+<table>
+<thead><tr><th>アクション</th><th>操作 ID</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>アプリにレコードを追加する</td><td><code>AddRecord</code></td><td>アプリに新しいレコードを追加</td></tr>
+<tr><td>アプリ内のレコードを更新する</td><td><code>UpdateRecord</code></td><td>アプリ内のレコードを更新</td></tr>
+</tbody>
+</table>
+</div>
+
+<h4>提供されるトリガー（5種類・いずれも Webhook ベース）</h4>
+<div class="scroll">
+<table>
+<thead><tr><th>トリガー</th><th>操作 ID</th></tr></thead>
+<tbody>
+<tr><td>レコードがアプリに追加されたとき</td><td><code>webhook-trigger</code></td></tr>
+<tr><td>アプリ レコードが更新されたとき</td><td><code>AddWebhookForUpdatingRecord</code></td></tr>
+<tr><td>アプリ レコードが削除されたとき</td><td><code>AddWebhookForDeletingRecord</code></td></tr>
+<tr><td>アプリにレコード コメントが投稿されたとき</td><td><code>AddWebhookForAddingRecordComment</code></td></tr>
+<tr><td>プロセス管理の状態が更新されたとき</td><td><code>AddWebhookForUpdatingStatus</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box ng">
+<span class="t">公式コネクタの決定的な制約 ― 「レコードの取得」アクションが存在しない <span class="tag fact">確定</span></span>
+<p>上記の通り、<strong>公式 kintone コネクタには「レコードを取得する」アクションがありません。</strong>追加と更新しかできません。つまり、</p>
+<ul>
+<li>kintone を<strong>参照する</strong>用途（Power Apps で kintone のデータを一覧表示する、Power Automate で条件に合うレコードを検索する）は、公式コネクタだけでは実現できません。</li>
+<li>トリガーは Webhook 方式なので「変更があったときに通知を受ける」ことはできますが、「任意のタイミングで問い合わせる」ことはできません。</li>
+</ul>
+<p>したがって、<strong>参照系を含む連携では kintone REST API（HTTP アクションまたはカスタムコネクタ）の併用が事実上必須</strong>になります。</p>
+</div>
+
+<h3>2-3. kintone コネクタのその他の制限 <span class="tag fact">確定（サイボウズ公式 developer network）</span></h3>
+<div class="scroll">
+<table>
+<thead><tr><th>分類</th><th>制限内容</th><th>実務上の意味</th></tr></thead>
+<tbody>
+<tr><td>前提条件</td><td>cybozu.com 共通管理で「外部サービス連携」の有効化が必要（システム管理権限）／Webhook 送信の有効化が必要</td><td>情報システム部門による事前設定が必須</td></tr>
+<tr><td>ゲストスペース</td><td><strong>ゲストスペース内のアプリでは使用できない</strong></td><td>社外共有用のゲストスペースを連携対象にできない</td></tr>
+<tr><td>サブテーブル</td><td><strong>サブテーブルフィールドは取得・設定ができない</strong></td><td>明細行を持つアプリの連携は公式コネクタでは成立しない</td></tr>
+<tr><td>設定できないフィールド</td><td>チェックボックス、複数選択、ユーザー／組織／グループ選択、関連レコードは<strong>取得はできるが設定できない</strong></td><td>書き戻し要件があると詰まる</td></tr>
+<tr><td>添付ファイル</td><td><strong>メタデータのみ返る。ファイル実体は返らない</strong></td><td>図面・写真の受け渡しには REST API の別途実装が必要</td></tr>
+<tr><td>IP アドレス制限</td><td>kintone 側で IP 制限をかけている場合、<strong>アクションの実行がブロックされる</strong>（トリガーのみの利用は可能）</td><td>セキュリティ設定との両立を事前に検討する必要がある</td></tr>
+<tr><td>Webhook 通知</td><td><strong>1ドメインあたり 60 通知/分が上限</strong></td><td>一括更新時に通知が欠落しうる</td></tr>
+<tr><td>実行者</td><td><strong>Power Automate の設定者＝リクエストの実行者</strong></td><td>kintone 側のレコード更新者がすべて設定者になり、監査証跡が実態と乖離する</td></tr>
+<tr><td>エラー処理</td><td>Webhook 側にリトライ・通知機能がない。Power Automate 側の再試行ポリシーで補うが、標準の通知は設定者にしか届かない</td><td>監視の仕組みを別途作る必要がある</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2-4. kintone 側の API 制限 <span class="tag fact">確定（サイボウズ公式）</span></h3>
+<div class="scroll">
+<table>
+<thead><tr><th>項目</th><th>上限</th><th>超過時の挙動</th></tr></thead>
+<tbody>
+<tr><td>同時接続数（同時リクエスト数）</td><td><strong>1ドメインあたり 100</strong></td><td>101件目以降のリクエストがエラーになる。<strong>原因アプリだけでなくドメイン全体の REST API がエラーになる</strong></td></tr>
+<tr><td>1日の API リクエスト数</td><td><strong>スタンダードコース：1アプリ 10,000 件／ワイドコース：1アプリ 100,000 件</strong></td><td>cybozu.com のストア管理者に警告メールが送信される。リクエスト自体はエラーにならない</td></tr>
+</tbody>
+</table>
+</div>
+<div class="box warn">
+<p><strong>「同時接続数の超過はドメイン全体に波及する」</strong>という性質は、設計上きわめて重要です。Power Automate の <code>Apply to each</code> を既定の並列度（20）で kintone に向けて回すと、他の連携や kintone のカスタマイズ JavaScript まで巻き込んでエラーにする可能性があります。<strong>kintone 向けのループは並列度を1〜数に制限してください。</strong></p>
+<p><span class="tag guess">推測</span> 1日 10,000 件（スタンダードコース）という上限は、数万件規模のマスタを毎日フル同期する設計では容易に到達します。差分同期（更新日時での絞り込み）を前提に設計すべきと考えます。</p>
+</div>
+
+<h3>2-5. 構築手順</h3>
+
+<h4>方式A：公式 kintone コネクタを使う（書き込み・イベント検知のみ）</h4>
+<ol class="steps">
+<li><span class="h">kintone 側の前提設定</span>cybozu.com 共通管理 &gt; 外部サービス連携 を有効化。対象アプリの設定 &gt; 設定タブ &gt; Webhook で送信を有効化する（システム管理権限が必要）。</li>
+<li><span class="h">Power Automate でフローを作成</span>トリガーに「レコードがアプリに追加されたとき（kintone）」を選択。接続作成時に kintone ドメインを指定し、kintone アカウントで認証する。</li>
+<li><span class="h">トリガーの出力を確認する</span>トリガーが返すのはレコードの内容（アプリにより動的）。<strong>添付ファイルはメタデータのみ</strong>である点に注意する。</li>
+<li><span class="h">後続処理を組む</span>SharePoint リストへの書き込み、Teams 通知など。</li>
+<li><span class="h">エラー通知を組み込む</span>Scope で囲み、失敗時に情報システム部門の Teams チャネルへ投稿する。</li>
+</ol>
+
+<h4>方式B：kintone REST API を HTTP アクションで呼ぶ（参照系を含む全操作）</h4>
+<ol class="steps">
+<li><span class="h">kintone 側で API トークンを発行する</span>対象アプリの設定 &gt; API トークン &gt; 生成。<strong>必要な権限（レコード閲覧／追加／編集／削除、アプリ管理）だけを付与</strong>する。アプリを更新して反映する。<br>
+  <em>※ API トークンはアプリ単位。複数アプリを1リクエストで跨ぐ場合はカンマ区切りで複数トークンを指定する方式がある。</em></li>
+<li><span class="h">トークンを安全に保管する</span>Azure Key Vault に格納し、フローからは Key Vault コネクタ（プレミアム）で取得する。<strong>フロー内に平文で書かない。</strong></li>
+<li><span class="h">HTTP アクションを構成する</span>
+<pre><code>[レコード取得]
+メソッド : GET
+URI      : https://&lt;サブドメイン&gt;.cybozu.com/k/v1/records.json
+           ?app=123&amp;query=更新日時 &gt; "2026-09-01T00:00:00Z" order by $id asc limit 500 offset 0
+ヘッダー : X-Cybozu-API-Token : @{取得したトークン}
+           Content-Type       : application/json
+
+[レコード登録（一括）]
+メソッド : POST
+URI      : https://&lt;サブドメイン&gt;.cybozu.com/k/v1/records.json
+本文     : { "app": 123, "records": [ { "顧客名": {"value":"..."} , ... } ] }</code></pre>
+</li>
+<li><span class="h">ページングを実装する</span>kintone のレコード取得は1回あたりの上限件数があるため、<code>limit</code> / <code>offset</code> でループする。<strong><code>Do until</code> で「取得件数が limit 未満になるまで」繰り返す</strong>実装にする。<br>
+  <span class="tag unk">未確認</span> <code>offset</code> の上限値（一定値を超えるとエラーになる仕様）は、本調査では公式ドキュメントの該当ページを取得できませんでした。大量データのページングを実装する際は、カーソル API（<code>/k/v1/records/cursor.json</code>）の利用を含めて cybozu developer network で確認してください。</li>
+<li><span class="h">並列度を制限する</span><code>Apply to each</code> の設定 &gt; 同時実行制御をオンにし、並列度を <strong>1〜4</strong> にする（2-4 の同時接続 100 の制約に対する保険）。</li>
+<li><span class="h">差分同期にする</span>前回実行時刻を SharePoint リストまたは環境変数に保持し、<code>更新日時 &gt; 前回実行時刻</code> で絞る。フル同期は初回のみ。</li>
+<li><span class="h">添付ファイルを扱う</span>レコードの添付フィールドから <code>fileKey</code> を取得し、<code>GET /k/v1/file.json?fileKey=...</code> で実体を取得する。アップロードは <code>POST /k/v1/file.json</code>（multipart/form-data）で <code>fileKey</code> を得てからレコードに設定する。</li>
+</ol>
+
+<h4>方式C：カスタムコネクタ化する（推奨）</h4>
+<p>方式Bを複数のフローで繰り返し使う場合、HTTP アクションの直書きは保守性が悪化します。kintone REST API の OpenAPI 定義からカスタムコネクタを作成し、認証（API トークンまたは OAuth）とホスト URL を1か所に集約してください。</p>
+<ol class="steps">
+<li><span class="h">カスタムコネクタを新規作成</span>make.powerautomate.com &gt; その他 &gt; カスタムコネクタ &gt; 新規作成 &gt; 一から作成。ホストに <code>&lt;サブドメイン&gt;.cybozu.com</code>、ベース URL に <code>/k/v1</code> を設定。</li>
+<li><span class="h">認証を設定</span>API キー方式（パラメーターラベル：<code>X-Cybozu-API-Token</code>、場所：ヘッダー）。<br>
+  <em>※ kintone は OAuth 2.0 にも対応しているため、ユーザー単位の権限で動かしたい場合は OAuth を選択する。<span class="tag guess">推測</span> 監査証跡が実行者本人になるため、2-3 で挙げた「設定者＝実行者」問題を回避できると考えられますが、本調査では OAuth 方式での Power Platform カスタムコネクタ構成の公式手順を確認できていません。</em></li>
+<li><span class="h">アクションを定義</span>レコード取得（GET /records.json）、レコード登録（POST /records.json）、レコード更新（PUT /records.json）などを定義し、応答スキーマをサンプル応答から生成する。</li>
+<li><span class="h">DLP ポリシーに分類する</span>作成したカスタムコネクタを DLP の「ビジネス」グループに分類する。分類しないと既定グループに入り、意図しない併用が可能になる。</li>
+<li><span class="h">環境間で搬送する</span>カスタムコネクタをソリューションに含め、接続参照を使って DEV/UAT/PROD で切り替える。</li>
+</ol>
+
+<h4>方式D：kintone Webhook →（HTTP 要求の受信時）→ Power Automate</h4>
+<p>公式コネクタのトリガーを使わず、kintone の Webhook 設定で Power Automate の「HTTP 要求の受信時」トリガー URL を直接指定する方式です。コネクタのトリガーが対応していないイベントや、より細かい制御が必要な場合に使います。</p>
+<div class="box warn">
+<p>この方式では、<strong>Webhook の受信 URL が知られると誰でもフローを起動できます。</strong>kintone の Webhook はリクエストヘッダーに任意の認証情報を付与できないため、以下のいずれかの対策が必要です。</p>
+<ul>
+<li>URL に含まれる SAS 相当の署名パラメーターを秘匿し、定期的にローテーションする</li>
+<li>フローの冒頭で、受信したペイロードの内容（アプリ ID、ドメイン）を検証し、想定外なら即時終了する</li>
+<li>Azure API Management を前段に置き、IP 制限とサブスクリプションキーで保護する</li>
+</ul>
+<p><span class="tag guess">推測</span> 顧客情報を扱う連携では、API Management を挟む構成が妥当と考えます。ただし Azure の追加費用が発生します。</p>
+</div>
+
+<h3>2-6. 実装例：協力業者情報の kintone → SharePoint 片方向同期</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>要素</th><th>設計</th></tr></thead>
+<tbody>
+<tr><td>正データ</td><td>kintone（協力業者管理アプリ）</td></tr>
+<tr><td>同期先</td><td>SharePoint リスト <code>M_協力業者</code>（Power Apps の参照元）</td></tr>
+<tr><td>方式</td><td>①リアルタイム：kintone コネクタのトリガー（追加／更新／削除）で即時反映<br>②日次フル突合：スケジュール済みフロー（深夜）で REST API から差分取得し、漏れを補正</td></tr>
+<tr><td>キー</td><td>kintone のレコード番号（<code>$id</code>）を SharePoint 側に保持</td></tr>
+<tr><td>削除</td><td>物理削除せず <code>無効フラグ</code> を立てる</td></tr>
+<tr><td>監視</td><td>①②の実行結果を SharePoint リスト <code>T_連携ログ</code> に記録。失敗時 Teams 通知</td></tr>
+<tr><td>並列度</td><td>1（kintone 側の同時接続制約への配慮）</td></tr>
+</tbody>
+</table>
+</div>
+<p><span class="tag guess">推測</span> 「リアルタイムトリガー＋日次フル突合」の二重構成にする理由は、kintone の Webhook が 1ドメイン 60通知/分で上限に達すると通知が欠落しうるためです。一括更新時の取りこぼしを日次バッチで回収する設計にしておくと、データ不整合の検知と自動修復が両立します。</p>
+
+<h3>2-7. kintone 連携に必要なライセンス</h3>
+<div class="box note">
+<ul>
+<li><strong>Microsoft 側</strong>：kintone コネクタ・HTTP アクション・カスタムコネクタはいずれも<strong>プレミアム</strong>。フローの接続所有者に <strong>Power Automate Premium（¥2,248/ユーザー/月）</strong>または <strong>Power Apps Premium（¥2,998/ユーザー/月）</strong>が必要。<br>
+  Power Apps から kintone のデータを直接扱う場合は、<strong>そのアプリの利用者全員</strong>にプレミアムライセンスが必要（かつ kintone コネクタは接続を共有できないため、利用者が各自で接続を作成する必要がある）。</li>
+<li><strong>kintone 側</strong>：外部サービス連携（Webhook・REST API）の利用に追加費用は不要。ただし<strong>1日の API リクエスト上限がコースで異なる</strong>（スタンダード 10,000／ワイド 100,000／アプリ）ため、連携量によってはコース変更が必要になる。<span class="tag unk">未確認</span> 各コースの料金は本調査では確認していません。</li>
+<li><strong>Azure（任意）</strong>：Key Vault、API Management を使う場合は別途 Azure 費用。</li>
+</ul>
+</div>
+
+<h3>2-8. kintone 連携で「分からなかったこと」 <span class="tag unk">未確認</span></h3>
+<ul>
+<li>kintone REST API の <code>offset</code> 上限値、およびカーソル API の具体仕様（本調査では公式の該当ページを取得できず）</li>
+<li>kintone コネクタが「プレビュー」表記のまま提供されている状態での、SLA・サポート範囲の扱い</li>
+<li>OAuth 2.0 を用いた Power Platform カスタムコネクタ構成の公式手順（サイボウズ側・Microsoft 側いずれの公式手順も確認できず）</li>
+<li>kintone の各契約コースの料金</li>
+</ul>
+</section>
+
+<!-- ============================================ -->
+<section class="chapter" id="i3">
+<h2>3. Microsoft 365 Copilot との連携</h2>
+
+<h3>3-1. 連携の全体像 ― 5つの経路</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>#</th><th>経路</th><th>内容</th><th>作る場所</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>宣言型エージェント</strong></td><td>Microsoft 365 Copilot の指示・知識・アクションをカスタマイズした「専用 Copilot」を作る。Copilot と同じオーケストレーター・基盤モデル上で動く</td><td>Agent Builder（M365 Copilot 内）／Copilot Studio／SharePoint／Agents Toolkit</td></tr>
+<tr><td>2</td><td><strong>Copilot Studio エージェント</strong></td><td>会話フロー・生成回答・ツール呼び出しを持つエージェントを作り、Teams / Web / Microsoft 365 Copilot などに公開する</td><td>Copilot Studio</td></tr>
+<tr><td>3</td><td><strong>エージェントのアクション（ツール）としての Power Platform</strong></td><td>エージェントから Power Automate のフロー、Power Apps、コネクタ、カスタムコネクタを呼び出す</td><td>Copilot Studio</td></tr>
+<tr><td>4</td><td><strong>Copilot コネクタ（Graph コネクタ）</strong></td><td>社外・社内の外部データを Microsoft Graph に取り込み、Copilot の回答根拠（グラウンディング）にする</td><td>Microsoft 365 管理センター</td></tr>
+<tr><td>5</td><td><strong>Power Apps / Power Automate 側の Copilot 機能</strong></td><td>モデル駆動型アプリの Copilot チャット、フォーム入力支援など</td><td>Power Platform</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>3-2. 宣言型エージェント <span class="tag fact">確定</span></h3>
+<p>宣言型エージェント（Declarative Agent）は、Microsoft 365 Copilot を特定の業務目的にカスタマイズしたものです。<strong>Microsoft 365 Copilot と同じオーケストレーター・基盤モデル・信頼された AI サービス上で動作します。</strong></p>
+<h4>構成要素</h4>
+<ul>
+<li><strong>エージェント定義（構成）</strong>：目的・スコープ・振る舞い。指示文、会話パターン、制約</li>
+<li><strong>機能（アクション）</strong>：外部システム・サービスとの連携操作</li>
+<li><strong>知識ソース</strong>：SharePoint、OneDrive、Copilot コネクタ、アップロードしたファイル</li>
+<li><strong>アプリメタデータ</strong>：名前、説明、アイコン</li>
+</ul>
+<h4>作成ツールの選択肢</h4>
+<ul>
+<li><strong>Agent Builder</strong>（Microsoft 365 Copilot 内）― ノーコード。最も手軽</li>
+<li><strong>Copilot Studio</strong> ― ローコード。高度なトピック・ツール連携</li>
+<li><strong>Microsoft 365 Agents Toolkit</strong> ― プロコード。TypeSpec / JSON で定義（第4章）</li>
+<li><strong>SharePoint</strong> ― SharePoint サイトのコンテンツを知識源とするエージェント</li>
+</ul>
+<h4>制約</h4>
+<ul>
+<li>宣言型エージェントは<strong>責任ある AI（RAI）の検証チェックに合格する必要があります</strong>。</li>
+<li>国内クラウド対応：GCC は完全サポート。<strong>GCC High は Agents Toolkit で作成したプロコードエージェント＋ Agent Builder。DoD は Agents Toolkit のプロコードエージェントのみ</strong>（Agent Builder 利用不可）。</li>
+<li>公開先は Microsoft 365 Copilot と SharePoint。<span class="tag fact">確定</span> カスタムエンジンエージェント（第4章）は Microsoft 365 Copilot、Teams、Web、SMS、メールなど 10 以上のチャネルに公開できます。</li>
+</ul>
+
+<h3>3-3. Copilot Studio エージェント × Power Platform</h3>
+<p>Copilot Studio のエージェントは、Power Platform の資産を「ツール」として呼び出せます。住宅販売業での想定例を挙げます。</p>
+<div class="scroll">
+<table>
+<thead><tr><th>想定エージェント</th><th>用途</th><th>呼び出すツール</th><th>知識ソース</th></tr></thead>
+<tbody>
+<tr><td>施工基準ナビ</td><td>工務担当者が施工基準・納まり・法令要件を自然言語で問い合わせる</td><td>—（知識回答のみ）</td><td>SharePoint の施工基準書、社内規程</td></tr>
+<tr><td>アフター一次受付</td><td>コールセンターの一次回答支援。症状から想定原因と対処を提示</td><td>Power Automate フロー（物件情報の照会）</td><td>不具合対応ナレッジ、設備メーカーの取説</td></tr>
+<tr><td>見積・商品情報ナビ</td><td>営業が商品仕様・オプション価格を問い合わせる</td><td>カスタムコネクタ（基幹の商品マスタ照会）</td><td>商品カタログ、仕様書</td></tr>
+<tr><td>社内申請ナビ</td><td>稟議・特価申請の手順案内と、申請フローの起票</td><td>Power Automate フロー（申請レコード作成）</td><td>社内規程</td></tr>
+</tbody>
+</table>
+</div>
+<p><span class="tag guess">推測</span> 上表のうち「知識回答のみ」のエージェントは、Microsoft 365 Copilot ライセンス保有者が使う限り追加課金が発生しません（3-5 参照）。したがって<strong>まずは参照系エージェントから着手し、アクション（ツール呼び出し）は費用と統制の見通しが立ってから追加する</strong>のが費用面でも統制面でも合理的と考えます。</p>
+
+<h3>3-4. 「エージェントフロー」と「Power Automate クラウドフロー」の違い <span class="tag fact">確定</span></h3>
+<div class="box warn">
+<p>Copilot Studio には <strong>エージェントフロー</strong>という概念があり、Power Automate の<strong>クラウドフロー</strong>とは課金の仕組みが異なります。ここを混同すると費用見積を誤ります。</p>
+<div class="scroll">
+<table>
+<thead><tr><th>項目</th><th>エージェントフロー</th><th>Power Automate クラウドフロー</th></tr></thead>
+<tbody>
+<tr><td>課金</td><td><strong>Copilot クレジット</strong>（100 アクションあたり 13 クレジット）</td><td><strong>Power Automate ライセンス</strong>（Copilot クレジットは消費しない）</td></tr>
+<tr><td>Copilot Studio の容量制限の対象</td><td><strong>対象</strong>（前払い容量を使い切ると新規実行がブロックされる）</td><td><strong>対象外</strong></td></tr>
+<tr><td>Microsoft 365 Copilot ライセンス保有者による無償利用</td><td><strong>「エージェントがフローを呼び出すとき」トリガーの実行に限り無償</strong></td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>エージェントフローの「追加料金なし」扱いは「エージェントがフローを呼び出すとき」トリガーに限定されます。</strong>他のトリガー（スケジュール等）を使うエージェントフローは、標準レートで Copilot クレジットを消費します。</p>
+</div>
+
+<h3>3-5. Microsoft 365 Copilot ライセンス保有者の「無償範囲」 <span class="tag fact">確定</span></h3>
+<p>Microsoft 365 Copilot ライセンスを持つユーザーが、従業員向け（社内利用）シナリオで Copilot Studio エージェントを使う場合、以下は<strong>ゼロレート（Copilot クレジットを消費しない）</strong>になります。</p>
+<div class="scroll">
+<table>
+<thead><tr><th>エージェント機能</th><th>標準の請求レート</th><th>M365 Copilot ライセンス保有者が使用</th></tr></thead>
+<tbody>
+<tr><td>従来型（クラシック）の回答</td><td class="num">1 Copilot クレジット</td><td><strong>無料</strong></td></tr>
+<tr><td>生成回答</td><td class="num">2 Copilot クレジット</td><td><strong>無料</strong></td></tr>
+<tr><td>エージェントアクション</td><td class="num">5 Copilot クレジット</td><td><strong>無料</strong></td></tr>
+<tr><td>テナントグラフのグラウンディング</td><td class="num">10 Copilot クレジット</td><td><strong>無料</strong></td></tr>
+<tr><td>エージェントフローアクション（100 アクションあたり）</td><td class="num">13 Copilot クレジット</td><td><strong>無料</strong>（「エージェントがフローを呼び出すとき」トリガーに限る）</td></tr>
+<tr><td>テキストと生成 AI ツール（基本）／10 回答ごと</td><td class="num">1 Copilot クレジット</td><td><strong>無料</strong></td></tr>
+<tr><td>テキストと生成 AI ツール（標準）／10 回答ごと</td><td class="num">15 Copilot クレジット</td><td><strong>無料</strong></td></tr>
+<tr><td>テキストと生成 AI ツール（プレミアム）／10 回答ごと</td><td class="num">100 Copilot クレジット</td><td><strong>無料</strong></td></tr>
+<tr><td>コンテンツ処理ツール／ページごと</td><td class="num">8 Copilot クレジット</td><td><strong>無料</strong></td></tr>
+<tr><td><strong>コンピューター操作エージェント（CUA）</strong></td><td>エージェントアクションのレート</td><td><strong>無料に含まれない</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>音声チャネルのレート：クラシック音声 10／GenAI 音声 35／プレミアム GenAI 音声 75 Copilot クレジット（いずれも1分あたり）。</p>
+
+<div class="box note">
+<span class="t">Microsoft 365 Copilot ライセンスに含まれるもの <span class="tag fact">確定</span></span>
+<ul>
+<li>Microsoft 365 Copilot Chat（ページ機能を含む）</li>
+<li>Teams を含む Microsoft 365 アプリ内の Copilot</li>
+<li>SharePoint エージェント</li>
+<li><strong>Microsoft 365 Copilot / Teams / SharePoint で使用する場合の Copilot Studio のエージェント機能</strong></li>
+<li>Copilot 分析（Microsoft Copilot ダッシュボード、事前構築済みビジネスインパクトレポート、Viva Insights の高度な分析）</li>
+<li>SharePoint アドバンストマネジメント</li>
+</ul>
+<p><strong>注意点：</strong>この無償扱いは「フェアユースの制限」の対象であり、Microsoft は製品の進化や新たな使用パターンに応じて制限を更新する権利を留保しています。また、エージェントは<strong>認証済みの Microsoft 365 Copilot USL ユーザーの ID で動作する</strong>ことが前提です。</p>
+</div>
+
+<h3>3-6. Copilot クレジットの課金と統制 <span class="tag fact">確定</span></h3>
+<h4>課金方式</h4>
+<ul>
+<li><strong>2025年9月1日より、エージェントの共通通貨が「メッセージ」から「Copilot クレジット」に変更されました。</strong>前払いパックあたりの数量や従量課金制の料金に変更はありません。</li>
+<li>取得方法は3種類：①従量課金メーター（Azure サブスクリプション）②事前購入プラン（CCCU＝Copilot クレジット コミット ユニット、1年前払い、Azure Portal で購入）③Copilot クレジット前払いパック サブスクリプション（Microsoft 365 管理センターで購入）</li>
+<li><strong>未使用の Copilot クレジットは翌月に繰り越されません。</strong></li>
+<li>Copilot Studio ユーザーライセンス（無料）は、テナントに前払いサブスクリプションがある場合に作成者へ割り当てる。または Power Platform 管理センターの「Copilot Studio 作成者」ロール、または Microsoft 365 Copilot ライセンスでもアクセスできる。</li>
+<li>試用版ライセンスではエージェントの作成とテストはできるが、<strong>公開はできない</strong>。</li>
+</ul>
+
+<h4>超過時の強制</h4>
+<ul>
+<li><strong>テナントが前払いキャパシティの 125% に達すると強制措置が発動</strong>し、カスタムエージェントが無効化されます。進行中の会話は中断されませんが、以降の呼び出しは拒否されます。</li>
+<li>エンドユーザーには「請求に問題があります」「このエージェントは現在使用できません。使用制限に達しました」と表示されます。</li>
+<li>エージェントフローの強制は別扱いで、<strong>前払い容量を使い切った時点で新規のフロー実行のみがブロックされます</strong>（エージェント自体は無効化されない）。</li>
+<li>Power Platform 管理センターで、<strong>個々のエージェントの月間使用量上限を設定</strong>できます（ライセンス &gt; Copilot Studio &gt; 管理エージェント）。強制がかかる前に歯止めをかけられます。</li>
+<li>環境単位でクレジットを割り当てると、その環境は他環境の超過の影響を受けません。従量課金を設定した環境は超過強制の対象外になります。</li>
+</ul>
+
+<div class="box warn">
+<span class="t">統制上の含意 <span class="tag guess">推測</span></span>
+<p>「テナント全体で 125% に達すると、割当のない全環境のエージェントが止まる」という仕様は、<strong>1つの実験的エージェントの暴走が全社のエージェントを停止させうる</strong>ことを意味します。全社展開する重要エージェントは専用環境に隔離してクレジットを明示的に割り当て、実験用エージェントは別環境に閉じ込める構成が妥当と考えます。</p>
+</div>
+
+<h3>3-7. 構築手順（Copilot Studio エージェント × Power Automate）</h3>
+<ol class="steps">
+<li><span class="h">環境とライセンスを準備する</span>Copilot Studio 用の環境を決める（本編の環境設計に従う）。作成者に Copilot Studio へのアクセス権（Microsoft 365 Copilot ライセンス、Copilot Studio ユーザーライセンス、または Power Platform 管理センターの「Copilot Studio 作成者」ロール）を付与する。</li>
+<li><span class="h">エージェントを作成する</span>copilotstudio.microsoft.com &gt; 新しいエージェント。名前・説明・指示文を設定する。指示文には「回答できない場合は推測せず、担当部署への問い合わせを案内する」といった制約を明記する。</li>
+<li><span class="h">知識ソースを追加する</span>SharePoint サイト URL（施工基準書のライブラリなど）、アップロードファイル、Dataverse テーブル、パブリック Web サイトなど。<br>
+  <em>※ SharePoint を知識源にする場合、<strong>Copilot は利用者自身のアクセス権の範囲でしか回答しません</strong>。SharePoint 側の権限設計がそのまま回答範囲になります。</em></li>
+<li><span class="h">ツール（アクション）を追加する</span>「ツール」&gt;「フロー」で Power Automate のフローを追加する。トリガーは<strong>「エージェントがフローを呼び出すとき」</strong>を使う（3-4 の無償条件に合致させるため）。入力パラメーター（物件コード等）と出力を定義する。</li>
+<li><span class="h">テストする</span>テストチャットパネルで会話を検証する。<strong>テスト実行はエージェントフローの容量を消費しません。</strong></li>
+<li><span class="h">公開する</span>チャネル &gt; Microsoft 365 Copilot / Teams などを選択。Teams へ公開する場合は Teams 管理センターでのアプリ承認が必要になる。</li>
+<li><span class="h">使用量の上限を設定する</span>Power Platform 管理センター &gt; ライセンス &gt; Copilot Studio &gt; 管理エージェント で、エージェント単位の月間クレジット上限を設定する。</li>
+<li><span class="h">監視する</span>Copilot クレジット消費量レポート（Power Platform 管理センター）で、環境別・エージェント別の消費を定期確認する。</li>
+</ol>
+
+<h3>3-8. 住宅販売業での想定用途と注意点</h3>
+<div class="box ng">
+<span class="t">個人情報を扱うエージェントの設計上の注意 <span class="tag guess">推測</span></span>
+<ul>
+<li>顧客情報（氏名・住所・年収・借入情報）をエージェントの知識ソースや会話に流すと、<strong>会話ログにも残ります。</strong>Copilot Studio の会話トランスクリプトの保存先・保存期間・アクセス権を確認したうえで設計してください。</li>
+<li>知識ソースに SharePoint を使う場合、<strong>「Copilot が見えるもの＝利用者が見えるもの」という原則により、SharePoint の権限が過剰だとエージェント経由で露出します。</strong>Copilot の導入は SharePoint の権限棚卸しの契機になります。</li>
+<li>エージェントが基幹の顧客データを照会するアクションを持つ場合、<strong>エージェントの実行 ID の権限がそのまま照会範囲になります</strong>。フローの接続をサービスアカウントで作ると、本来見えないはずの他支店データまで見えてしまう構成になり得ます。</li>
+</ul>
+</div>
+
+<h3>3-9. Microsoft 365 Copilot 連携に必要なライセンス</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>構成</th><th>必要ライセンス</th><th>費用</th></tr></thead>
+<tbody>
+<tr><td>Microsoft 365 Copilot 本体</td><td>Microsoft 365 Copilot（ユーザー単位のアドオン）</td><td class="num">¥4,497 /ユーザー/月 <span class="tag unk">未確認</span></td></tr>
+<tr><td>Copilot Studio でエージェントを作る</td><td>Microsoft 365 Copilot ライセンス、または Copilot Studio ユーザーライセンス（無料・テナント前払いサブスクリプションが前提）、または「Copilot Studio 作成者」ロール</td><td class="num">上記に含む／¥0</td></tr>
+<tr><td>M365 Copilot ライセンス保有者が社内エージェントを使う</td><td>Microsoft 365 Copilot ライセンス</td><td class="num">追加課金なし（3-5 の範囲・フェアユース内）</td></tr>
+<tr><td>M365 Copilot ライセンスを持たないユーザーがエージェントを使う</td><td>Copilot クレジット（前払いパックまたは従量課金）</td><td>消費レートに依存</td></tr>
+<tr><td>エージェントから Power Automate クラウドフローを呼ぶ</td><td>Power Automate ライセンス（Copilot クレジットは消費しない）</td><td class="num">¥2,248 /ユーザー/月〜</td></tr>
+<tr><td>エージェントからプレミアムコネクタを使う</td><td>Copilot Studio のサブスクリプション、または Power Platform のプレミアムライセンス</td><td>構成に依存</td></tr>
+<tr><td>コンピューター操作エージェント（CUA）</td><td><strong>M365 Copilot USL に含まれない</strong>。Copilot クレジットが必要</td><td>エージェントアクションのレート（5 クレジット）</td></tr>
+</tbody>
+</table>
+</div>
+<p><span class="tag unk">未確認</span> Microsoft 365 Copilot の日本円価格（¥4,497/ユーザー/月）は複数の日本語二次情報で一致して記載されていますが、本調査では Microsoft 公式価格ページから直接確認できていません。また、Copilot クレジット前払いパックの日本円価格・パック数量も公式ページから確認できていません。<strong>Microsoft Copilot Studio ライセンスガイド</strong>（公式ドキュメントから参照されている PDF）での確認を推奨します。</p>
+</section>
+
+<!-- ============================================ -->
+<section class="chapter" id="i4">
+<h2>4. Microsoft 365 Agents Toolkit / Agents SDK との連携</h2>
+
+<div class="box warn">
+<p>0-2 のとおり、依頼にある「Microsoft365 Agentkit」という名称の製品は公式に確認できませんでした。本章は <strong>Microsoft 365 Agents Toolkit</strong> と <strong>Microsoft 365 Agents SDK</strong> を対象とします。</p>
+</div>
+
+<h3>4-1. Microsoft 365 Agents Toolkit <span class="tag fact">確定</span></h3>
+<p>Microsoft 365 Copilot、Teams、Office、Web、およびサードパーティのメッセージングチャネルで動作する、エンタープライズ対応のエージェントとアプリを構築するためのツール群です。<strong>Teams Toolkit の進化版</strong>であり、プロジェクトのひな形生成、テスト、デプロイ、AI ツール（Microsoft 365 Agents SDK、Azure AI Foundry、TypeSpec for Copilot）との統合を提供します。</p>
+<div class="scroll">
+<table>
+<thead><tr><th>提供形態</th><th>最適な言語</th></tr></thead>
+<tbody>
+<tr><td>Visual Studio Code 拡張機能</td><td>TypeScript / JavaScript</td></tr>
+<tr><td>Visual Studio ワークロード</td><td>.NET</td></tr>
+<tr><td>CLI</td><td>ターミナル／CI/CD プロセス</td></tr>
+</tbody>
+</table>
+</div>
+<h4>主な機能</h4>
+<ul>
+<li><strong>「一度書けばどこでも動く」アプローチ</strong>：Teams / Outlook / Microsoft 365 Copilot アプリ、および Office アドインを、Microsoft 365 ストアと管理エクスペリエンスで一元的にパッケージ化・配布・管理できる</li>
+<li><strong>SSO 認証の簡素化</strong>、データストレージ・サーバーレス関数・GitHub / Azure DevOps 向け CI/CD アクションの統合サポート</li>
+<li><strong>Microsoft 365 Agents Playground</strong>：ローカル環境でエージェントをテスト・デバッグできる統合サンドボックス。<strong>Microsoft 365 開発者テナント、Ngrok などのトンネリングサービス、アプリ／ボット登録が不要</strong>。Teams の見た目・挙動をシミュレートし、モックデータやカスタムアクティビティトリガーで複雑なシナリオを再現できる</li>
+<li>作成したエージェント・アプリは、Microsoft ストア、組織のカタログ、個人利用のいずれかに発行できる</li>
+</ul>
+
+<h3>4-2. Microsoft 365 Agents SDK <span class="tag fact">確定</span></h3>
+<p>会話型エージェントを構築するための開発フレームワークです。ユーザーからのメッセージ受信・処理・応答という「配管層」を担います。</p>
+<div class="scroll">
+<table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>対応言語</td><td>C#（.NET 8.0 SDK）／JavaScript（Node.js 18 以降）／Python（3.9〜3.11）</td></tr>
+<tr><td>解決する課題①</td><td><strong>チャネル抽象化</strong>：Teams / Microsoft 365 Copilot / 自社 Web サイト / Slack / Facebook Messenger など、複数チャネルへの対応を1つのロジックで実現</td></tr>
+<tr><td>解決する課題②</td><td><strong>AI サービス非依存</strong>：Azure AI Foundry / OpenAI / Semantic Kernel など、どの AI サービスを使うかを開発者が選べる。SDK 自体は「何を答えるか」を決めない</td></tr>
+<tr><td>解決する課題③</td><td><strong>会話状態の管理</strong>：ターン（会話の1単位）の概念と、ターンをまたぐ状態管理・ストレージを組み込みで提供</td></tr>
+<tr><td>動作</td><td>①チャネルからのメッセージを <code>Activity</code> という共通形式に正規化 → ②該当ハンドラーへルーティング → ③応答を同じチャネルの形式に戻して送信</td></tr>
+<tr><td>Agents SDK でないもの</td><td><strong>AI モデルでもオーケストレーションエンジンでもノーコードビルダーでもない。</strong>「何を答えるか」は開発者が組み込む AI サービス／業務ロジックの責務</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>4-3. 宣言型エージェントとカスタムエンジンエージェントの使い分け</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>観点</th><th>宣言型エージェント</th><th>カスタムエンジンエージェント（Agents SDK）</th></tr></thead>
+<tbody>
+<tr><td>実行基盤</td><td><strong>Microsoft 365 Copilot のオーケストレーター・基盤モデル</strong></td><td><strong>自分で選んだ AI サービス</strong>（Azure AI Foundry / OpenAI 等）</td></tr>
+<tr><td>公開先</td><td>Microsoft 365 Copilot、SharePoint</td><td>Microsoft 365 Copilot、Teams、Web、SMS、メール、その他 10 以上のメッセージングチャネル</td></tr>
+<tr><td>モデルの選択</td><td>不可（Copilot の基盤モデル）</td><td><strong>可能</strong></td></tr>
+<tr><td>開発難度</td><td>低（ノーコード〜ローコードでも可）</td><td>高（プロコード）</td></tr>
+<tr><td>ホスティング</td><td>不要</td><td><strong>必要</strong>（Azure App Service / Functions 等）</td></tr>
+<tr><td>費用</td><td>Microsoft 365 Copilot ライセンスの範囲（3-5 参照）</td><td><strong>AI サービスの従量課金＋ホスティング費用が別途発生</strong></td></tr>
+<tr><td>データ保護</td><td>Microsoft 365 Copilot のデータ保護を継承</td><td><strong>自前で設計・実装する責任がある</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box note">
+<span class="t">住宅販売業での選択指針 <span class="tag guess">推測</span></span>
+<ul>
+<li><strong>社内向けの知識回答（施工基準・社内規程・商品情報）</strong> → 宣言型エージェント（Copilot Studio または Agent Builder）。Microsoft 365 Copilot のデータ保護を継承でき、追加のインフラが不要。</li>
+<li><strong>施主向けの Web チャット（Power Pages に埋め込む等）</strong> → Copilot Studio エージェント（Web チャネル）。<strong>ただし社外ユーザーの会話は Microsoft 365 Copilot ライセンスの無償範囲に該当しないため、Copilot クレジットを消費します。</strong></li>
+<li><strong>SMS・メール・自社アプリなど多チャネルへの展開、または独自モデルの利用が要件</strong> → Agents SDK ＋ Agents Toolkit。ただし開発・運用の負担と費用が大きく変わるため、要件が明確な場合に限定すべきと考えます。</li>
+</ul>
+</div>
+
+<h3>4-4. 構築手順（Agents Toolkit で宣言型エージェントを作る）</h3>
+<ol class="steps">
+<li><span class="h">開発環境を準備する</span>Visual Studio Code に「Microsoft 365 Agents Toolkit」拡張機能をインストール。Node.js（TypeScript の場合）または .NET 8.0 SDK（C# の場合）を準備する。</li>
+<li><span class="h">Microsoft 365 テナントの前提を確認する</span>カスタムアプリのサイドロードが許可されていること、Microsoft 365 Copilot ライセンスが割り当てられていることを確認する。<span class="tag guess">推測</span> 宣言型エージェントは Microsoft 365 Copilot を拡張するものであるため、動作確認には Microsoft 365 Copilot ライセンスが必要と考えられます。</li>
+<li><span class="h">プロジェクトを作成する</span>Agents Toolkit &gt; Create a New App &gt; Declarative Agent。テンプレートを選択すると、マニフェスト（<code>declarativeAgent.json</code>）とアプリパッケージのひな形が生成される。</li>
+<li><span class="h">エージェント定義を編集する</span>指示文（instructions）、会話スターター（conversation_starters）、知識ソース（SharePoint サイト URL、Copilot コネクタ、Web 検索など）、機能（capabilities）を定義する。</li>
+<li><span class="h">アクション（API プラグイン）を追加する</span>外部 API を呼ぶ場合、OpenAPI 定義（または TypeSpec）から API プラグインを生成し、認証方式（API キー／OAuth）を設定する。<strong>複数のプラグインを同時に使用できます。</strong></li>
+<li><span class="h">ローカルでテストする</span>Microsoft 365 Agents Playground で動作確認する。開発者テナントやトンネリングは不要。</li>
+<li><span class="h">プロビジョニングして発行する</span>Agents Toolkit の Provision → Publish。組織のカタログへ発行する場合、Microsoft 365 管理センターでの管理者承認が必要になる。</li>
+<li><span class="h">RAI 検証に合格する</span>宣言型エージェントは責任ある AI の検証チェックに合格する必要がある。指示文に不適切な内容が含まれると発行できない。</li>
+</ol>
+
+<h3>4-5. Power Platform との関係</h3>
+<ul>
+<li>Agents Toolkit で作った宣言型エージェントからも、<strong>API プラグイン経由で Power Automate のフロー（HTTP トリガー）や基幹 API を呼べます</strong>。<span class="tag guess">推測</span> ただし、Power Automate のフローをエージェントから呼ぶだけであれば Copilot Studio のほうが構成が容易であり、Agents Toolkit を選ぶ合理性は「多チャネル展開」「独自モデル」「ソースコード管理と CI/CD」のいずれかが要件にある場合に限られると考えます。</li>
+<li>Copilot Studio と Agents Toolkit は排他ではありません。Copilot Studio で作ったエージェントを Agents Toolkit で拡張する、あるいは Agents Toolkit で作ったカスタムエンジンエージェントを Microsoft 365 Copilot に発行する、といった組み合わせが可能です。</li>
+</ul>
+
+<h3>4-6. ライセンスと費用</h3>
+<div class="box note">
+<ul>
+<li><strong>Agents Toolkit / Agents SDK 自体</strong>：開発ツール／フレームワークであり、<strong>これ自体の利用料はありません</strong>（Agents SDK は OSS として提供されるフレームワーク）。</li>
+<li><strong>宣言型エージェントの利用</strong>：<strong>Microsoft 365 Copilot ライセンス</strong>が必要（¥4,497/ユーザー/月 <span class="tag unk">未確認</span>）。</li>
+<li><strong>カスタムエンジンエージェントの運用</strong>：<strong>Azure のホスティング費用（App Service / Functions 等）＋ AI サービスの従量課金</strong>が発生します。<span class="tag unk">未確認</span> 具体額は構成に完全依存するため、本書では算出できません。</li>
+<li><strong>Microsoft 365 Copilot への発行</strong>：カスタムエンジンエージェントを Microsoft 365 Copilot チャネルに公開して利用者が使う場合の課金の扱いは、本調査では確定情報を確認できませんでした <span class="tag unk">未確認</span>。Microsoft Copilot Studio ライセンスガイドおよび Microsoft 365 Copilot のライセンス条項での確認が必要です。</li>
+</ul>
+</div>
+
+<h3>4-7. この章で「分からなかったこと」 <span class="tag unk">未確認</span></h3>
+<ul>
+<li>「Microsoft365 Agentkit」という名称の製品の実在（0-2）</li>
+<li>カスタムエンジンエージェントを Microsoft 365 Copilot チャネルで利用する際の Copilot クレジット消費の有無と扱い</li>
+<li>Agents Toolkit で作成した宣言型エージェントの動作確認に必要な最小ライセンス構成（開発者テナントで代替可能かを含む）</li>
+</ul>
+</section>
+
+<!-- ============================================ -->
+<section class="chapter" id="i5">
+<h2>5. Oracle Database との連携</h2>
+
+<h3>5-1. 想定シナリオ</h3>
+<p><span class="tag guess">推測</span> 住宅販売企業の基幹システム（顧客・契約・原価・請求）が Oracle Database 上で稼働しており、Power Platform からそのデータを参照・更新したい、というのが典型的な要件と考えられます。具体的には次のような形です。</p>
+<ul>
+<li>Power Apps（本編 事例B）の現場一覧を、基幹の工事マスタから直接引く</li>
+<li>Power Automate（本編 事例E2）で、来場記録・検査記録を基幹に投入する</li>
+<li>Power BI / Fabric での分析用に、基幹データを定期抽出する</li>
+</ul>
+
+<h3>5-2. Oracle Database コネクタの仕様 <span class="tag fact">確定</span></h3>
+<div class="scroll">
+<table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>コネクタ名</td><td>Oracle Database</td></tr>
+<tr><td>発行元</td><td>Microsoft</td></tr>
+<tr><td>ライセンス区分</td><td><strong>Premium</strong>（Power Apps / Power Automate / Copilot Studio）。Logic Apps では Standard</td></tr>
+<tr><td>接続先</td><td>オンプレミスの Oracle Database、または Oracle Database をインストールした Azure 仮想マシン</td></tr>
+<tr><td>対応バージョン</td><td><strong>Oracle 9 以降</strong>／<strong>Oracle Data Access Client（ODAC）11.2 以降</strong></td></tr>
+<tr><td>必須要件</td><td><strong>オンプレミスデータゲートウェイ</strong>のインストール。加えて、ゲートウェイをインストールしたマシンに <strong>64 ビット Oracle Data Provider for .NET（Windows インストーラー版）</strong>のインストールが必要</td></tr>
+<tr><td>認証</td><td>サーバー（<code>ServerName:Port/SID</code> 形式）、ユーザー名、パスワード、ゲートウェイ。<strong>共有可能な接続</strong></td></tr>
+<tr><td>スロットリング</td><td><strong>接続あたり 1,500 呼び出し / 60 秒</strong></td></tr>
+<tr><td>同時処理</td><td><strong>接続あたり最大 200 リクエスト</strong>／<strong>接続あたり最大 30 MB の同時転送</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<h4>提供されるアクション</h4>
+<ul>
+<li>Oracle クエリを実行する（<code>ExecutePassThroughNativeQuery</code>）</li>
+<li>ストアドプロシージャの実行（<code>ExecuteProcedure</code>）</li>
+<li>テーブルを取得する（<code>GetTables</code>）</li>
+<li>行の取得（単一：<code>GetItem</code>／複数：<code>GetItems</code>）― OData 形式の <code>$filter</code> / <code>$orderby</code> / <code>$top</code> / <code>$skip</code> / <code>$select</code> に対応</li>
+<li>行の挿入（<code>PostItem</code>）／行の更新（<code>PatchItem</code>）／行の削除（<code>DeleteItem</code>）</li>
+</ul>
+<p><strong>トリガーは提供されていません。</strong>Oracle 側の変更を起点にした連携はできず、Power Automate 側のスケジュール実行（ポーリング）で実現することになります。</p>
+
+<h3>5-3. Oracle Database コネクタの制限 ― 設計前に必ず確認 <span class="tag fact">確定</span></h3>
+<div class="box ng">
+<h4>サポートされないもの</h4>
+<ul>
+<li><strong>複合キー（複数列の主キー）を持つテーブル</strong></li>
+<li>テーブル内の入れ子になったオブジェクト型</li>
+<li>非スカラー値を返すデータベース関数</li>
+<li>Oracle Functions（UI に表示されない）</li>
+<li><strong>主キーのないテーブル</strong>（「テーブル '[Tablename]' でキー列が定義されていません」エラーになる）</li>
+</ul>
+<h4>ストアドプロシージャの制限</h4>
+<ul>
+<li><strong>OUT パラメーターはサポートされない</strong></li>
+<li><strong>ストアドプロシージャは結果を返さないため、戻り値を使用できない</strong></li>
+</ul>
+<h4>ネイティブクエリの制限</h4>
+<ul>
+<li>ゲートウェイ バージョン 3000.63.4（10月リリース）以降が必要</li>
+<li><strong>RefCursor はサポートされない</strong>／<strong>OUT パラメーターはサポートされない</strong>／<strong>返せる結果セットは1つのみ</strong></li>
+</ul>
+<h4>サイズ・時間の制限</h4>
+<ul>
+<li><strong>応答サイズの制限：8 MB</strong>／<strong>要求サイズの制限：2 MB</strong></li>
+<li><strong>クエリまたはストアドプロシージャの実行時間が 110 秒を超えるとタイムアウト</strong></li>
+</ul>
+<h4>その他</h4>
+<ul>
+<li><code>DATE</code>、<code>TIMESTAMP</code>、<code>TIMESTAMP WITH TIME ZONE</code>、<code>TIMESTAMP WITH LOCAL TIME ZONE</code> は<strong>クエリオプションの述語（フィルター条件）として使用できない</strong></li>
+<li>挿入・更新の応答は<strong>操作の入力プロパティのみ</strong>を返す（完全な項目は返らない）</li>
+<li>行の取得で決定的なページング結果を得るには<strong>主キーが必要</strong></li>
+<li>行の挿入では、<strong>既定値や自動採番が定義されていても主キー列に明示的な値の指定が必要</strong></li>
+<li>デザイン時にレンダリングされるテーブル一覧は<strong>2,048 件を超えて表示できない</strong></li>
+<li>コネクタ操作の前に、Oracle クライアントで環境変数 <strong><code>ORA_NCHAR_LITERAL_REPLACE</code> を <code>TRUE</code> に設定</strong>する必要がある（NCHAR/NVARCHAR/NCLOB 列へのデータ損失防止のため）</li>
+</ul>
+</div>
+
+<div class="box warn">
+<span class="t">住宅販売業の基幹での当てはまり <span class="tag guess">推測</span></span>
+<p>上記のうち、実務で効いてくる可能性が高いのは次の3点と考えます。</p>
+<ol>
+<li><strong>複合キー非対応</strong>：長年運用されてきた基幹テーブルは、「支店コード＋年度＋連番」のような複合主キーを持つことが珍しくありません。該当する場合、コネクタの行操作アクションは使えず、<strong>ネイティブクエリ（Oracle クエリを実行する）に限定されます。</strong></li>
+<li><strong>110 秒タイムアウト</strong>：大量データの集計クエリは容易に超えます。集計はビュー化・マテリアライズドビュー化して短縮するか、ファイル連携（後述）に切り替える必要があります。</li>
+<li><strong>応答 8 MB 制限</strong>：数万件の一括取得は不可能です。ページング前提の設計にしてください。</li>
+</ol>
+</div>
+
+<h3>5-4. 構築手順</h3>
+<ol class="steps">
+<li><span class="h">ゲートウェイ用サーバーを準備する</span>常時起動の Windows サーバー（物理／VM）を用意する。<strong>スリープ・電源断のある端末は不可。</strong>可用性が要る場合は、複数台でゲートウェイクラスターを構成する。</li>
+<li><span class="h">オンプレミスデータゲートウェイをインストールする</span>「標準モード」でインストールし、Power Platform テナントの管理者アカウントで登録する。復旧キーを安全な場所に保管する（これを失うとゲートウェイを移行できない）。</li>
+<li><span class="h">Oracle クライアント（ODAC）をインストールする</span>同じマシンに <strong>64 ビット Oracle Data Provider for .NET</strong> をインストールする。<strong>xcopy 版はゲートウェイで動作しないため、Windows インストーラー版を選ぶこと。</strong><br>
+  インストール確認：PowerShell で <code>[System.Data.Common.DbProviderFactories]::GetFactoryClasses()</code> を実行し、結果に「OracleClient データ プロバイダー」が表示されることを確認する。</li>
+<li><span class="h">環境変数を設定する</span>Oracle クライアントで <code>ORA_NCHAR_LITERAL_REPLACE</code> を <code>TRUE</code> に設定する。設定後にゲートウェイサービス（PBIEgwService）を再起動する。</li>
+<li><span class="h">Oracle 側に接続用アカウントを作る</span><strong>最小権限のアカウント</strong>を作成する。公式ドキュメントにも「接続作成がタイムアウトで失敗する場合、最小限のアクセス許可を持つ資格情報を使うと接続が軽量化されタイムアウトを回避できる」と記載されている。<br>
+  連携対象のテーブルには、<strong>専用のビューを切って、必要な列だけを見せる</strong>設計を推奨する（<span class="tag guess">推測</span> 権限管理と、コネクタ制限の回避の両面で有効と考えます）。</li>
+<li><span class="h">Power Platform で接続を作成する</span>make.powerautomate.com &gt; 接続 &gt; 新しい接続 &gt; Oracle Database。サーバーを <code>ServerName:Port/SID</code> 形式で指定し、ユーザー名・パスワード・ゲートウェイを設定する。</li>
+<li><span class="h">DLP ポリシーで分類する</span>Oracle Database コネクタを「ビジネス」グループに分類する。</li>
+<li><span class="h">フローを作る</span>スケジュール済みフローで「Oracle クエリを実行する」または「行を取得する」を使用。<strong>必ずページングを実装する</strong>（<code>$top</code> / <code>$skip</code>、またはネイティブクエリの <code>ROWNUM</code> / <code>OFFSET FETCH</code>）。</li>
+<li><span class="h">書き込み時の注意</span>行の挿入では主キー値を明示的に指定する。シーケンスを使う場合は、<strong>先に <code>SELECT seq.NEXTVAL FROM DUAL</code> を実行して採番してから挿入する</strong>か、ストアドプロシージャ内で完結させる（ただし OUT パラメーターは使えないため、採番結果を戻せない点に注意）。</li>
+<li><span class="h">監視する</span>ゲートウェイの稼働監視（Windows サービスの死活、ディスク、ログ）と、フローの失敗通知を設定する。<strong>ゲートウェイの停止は全連携の停止を意味する</strong>ため、単一障害点にしないこと。</li>
+</ol>
+
+<h3>5-5. Power Apps から直接 Oracle を使う場合</h3>
+<p>Power Apps のキャンバスアプリから Oracle Database コネクタを直接使うこともできますが、次の理由から<strong>推奨しにくい構成</strong>です。</p>
+<ul>
+<li><strong>アプリ利用者全員に Power Apps Premium（¥2,998/ユーザー/月）が必要</strong>になる（プレミアムコネクタのため）。3,000 名規模なら月 900 万円規模。</li>
+<li>委任（本編 4-1）の観点で、Oracle コネクタの <code>$filter</code> がどこまで委任されるかを個別に検証する必要がある。<span class="tag unk">未確認</span> Power Apps における Oracle コネクタの委任可能な関数一覧は、本調査では公式ドキュメントで確認できませんでした（SharePoint・SQL Server・Dataverse・Salesforce については公式の一覧が存在します）。</li>
+<li>基幹 DB に対して、業務アプリの利用者数分の同時接続が発生する構成になる。</li>
+</ul>
+<p><span class="tag guess">推測</span> 実務的には、<strong>Oracle には Power Automate（バックエンド）からのみ接続し、Power Apps は SharePoint リストまたは Dataverse の「同期済みデータ」を読む</strong>構成が、ライセンス費用・基幹への負荷・委任の問題のすべてを回避できるため妥当と考えます。</p>
+
+<h3>5-6. 代替・補完方式</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>方式</th><th>概要</th><th>適する場面</th><th>留意点</th></tr></thead>
+<tbody>
+<tr><td><strong>中間テーブル方式</strong></td><td>Oracle 側に連携専用のビュー／テーブルを用意し、Power Platform はそこだけを読み書きする</td><td>ほぼすべてのケースで第一候補</td><td>基幹側の開発が必要。複合キー・型の問題をここで吸収できる</td></tr>
+<tr><td><strong>ファイル連携（CSV / SFTP）</strong></td><td>基幹側で CSV を出力し、SFTP または SharePoint 経由で受け渡す</td><td>大量データ、110秒／8MB 制限を超える抽出</td><td>SFTP コネクタは<strong>プレミアム</strong>。SharePoint 経由なら標準コネクタで済む</td></tr>
+<tr><td><strong>Dataverse 仮想テーブル</strong></td><td>外部データを Dataverse のテーブルとして見せる（データは移動しない）</td><td>モデル駆動型アプリ・Power Pages から外部データを扱いたい</td><td><span class="tag unk">未確認</span> <strong>仮想コネクタプロバイダーは SQL Server コネクタ対応から開始されており、Oracle が対応済みかを本調査では確認できませんでした。</strong>未対応の場合はカスタムデータプロバイダーの開発（プロコード）が必要</td></tr>
+<tr><td><strong>Azure Data Factory / Microsoft Fabric</strong></td><td>ETL/ELT で Oracle から定期的にデータを抽出し、分析基盤へ格納</td><td>BI・分析用途、大量データ</td><td>Azure / Fabric の費用が別途発生</td></tr>
+<tr><td><strong>Azure Functions ＋ カスタムコネクタ</strong></td><td>Oracle へのアクセスを自作 API に閉じ込め、Power Platform からはその API を呼ぶ</td><td>コネクタの制限（複合キー、OUT パラメーター、複数結果セット）を回避したい</td><td>開発・運用負担が増える。Azure 費用が別途発生</td></tr>
+<tr><td><strong>RPA（Power Automate for desktop）</strong></td><td>基幹の画面を操作する</td><td>DB 直接アクセスがポリシー上禁止されている場合</td><td>本編 第6章。最終手段</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>5-7. Oracle 連携に必要なライセンス</h3>
+<div class="box note">
+<ul>
+<li><strong>Microsoft 側</strong>：Oracle Database コネクタは<strong>プレミアム</strong>、オンプレミスデータゲートウェイも<strong>プレミアム</strong>扱い。接続所有者に <strong>Power Automate Premium（¥2,248/ユーザー/月）</strong>または <strong>Power Apps Premium（¥2,998/ユーザー/月）</strong>が必要。<br>
+  なお、オンプレミスデータゲートウェイの使用権は Power Automate Premium / Process / Hosted Process のいずれにも含まれます。</li>
+<li>Power Apps から直接 Oracle を使う場合、<strong>アプリ利用者全員に Power Apps Premium が必要</strong>。</li>
+<li>閉域接続（Azure Virtual Network サポート）を使う場合、<strong>Microsoft 365 E5 相当のライセンス＋ Azure サブスクリプションが必要</strong>（本編 3-3）。</li>
+<li><strong>Oracle 側</strong>：<span class="tag unk">未確認</span> Oracle Database のライセンス条件（接続するユーザー数・プロセッサ数に応じたライセンス、Named User Plus / Processor ライセンスの扱い）は Oracle 社との契約に依存します。<strong>Power Platform から新たに多数の接続が発生する構成では、既存の Oracle ライセンス条件の範囲内かを Oracle 社または代理店に確認する必要があります。</strong>本書ではこの確認結果を提示できません。</li>
+<li><strong>ゲートウェイ用サーバー</strong>：Windows Server のライセンスとインフラ費用が別途必要。</li>
+</ul>
+</div>
+
+<h3>5-8. この章で「分からなかったこと」 <span class="tag unk">未確認</span></h3>
+<ul>
+<li>Power Apps における Oracle Database コネクタの委任可能な関数一覧（公式一覧が見つからず）</li>
+<li>Dataverse 仮想テーブルの「仮想コネクタプロバイダー」が Oracle に対応済みか</li>
+<li>Power Platform からの接続が Oracle Database のライセンス条件に与える影響（Oracle 社との契約事項）</li>
+<li>Oracle Autonomous Database / Oracle Database@Azure など、クラウド版 Oracle への接続時の要件差異</li>
+</ul>
+</section>
+
+<!-- ============================================ -->
+<section class="chapter" id="i6">
+<h2>6. 連携方式の比較と選定指針</h2>
+
+<h3>6-1. 対象4製品の比較</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>観点</th><th>kintone</th><th>Microsoft 365 Copilot</th><th>Agents Toolkit / SDK</th><th>Oracle Database</th></tr></thead>
+<tbody>
+<tr><td>公式コネクタ</td><td><strong>あり</strong>（発行元：Kintone・プレビュー）</td><td>―（製品連携）</td><td>―（開発ツール）</td><td><strong>あり</strong>（発行元：Microsoft）</td></tr>
+<tr><td>ライセンス区分</td><td>Premium</td><td>Microsoft 365 Copilot ライセンス</td><td>ツール自体は無償</td><td>Premium</td></tr>
+<tr><td>双方向連携</td><td>△（参照は REST API 併用が必須）</td><td>―</td><td>―</td><td>○（制限あり）</td></tr>
+<tr><td>リアルタイム連携</td><td>○（Webhook トリガー）</td><td>―</td><td>―</td><td><strong>×</strong>（トリガーなし・ポーリングのみ）</td></tr>
+<tr><td>追加インフラ</td><td>不要（API Management は任意）</td><td>不要</td><td>カスタムエンジンなら<strong>必要</strong></td><td><strong>ゲートウェイサーバーが必須</strong></td></tr>
+<tr><td>主な落とし穴</td><td>参照アクションがない／サブテーブル・添付が扱えない／同時接続超過がドメイン全体に波及</td><td>M365 Copilot 未保有者の利用はクレジット消費／125% で全社停止</td><td>名称の混乱／費用が構成依存</td><td>複合キー非対応／110秒・8MB 制限／トリガーなし</td></tr>
+<tr><td>推奨する第一手</td><td>カスタムコネクタ化＋差分同期＋並列度制限</td><td>参照系エージェントから開始し環境を分離</td><td>要件が「多チャネル or 独自モデル」のときのみ選ぶ</td><td>中間ビューを切って、Power Automate からのみ接続</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>6-2. 共通する設計原則</h3>
+<ol class="steps">
+<li><span class="h">正データを1つに決める</span>双方向同期は最後の手段。どちらがマスターかを業務ルールとして決める。</li>
+<li><span class="h">差分同期にする</span>フル同期は初回のみ。相手側の API 上限（kintone なら 10,000 件/日/アプリ）に対する最大の防御策。</li>
+<li><span class="h">並列度を制御する</span>相手システムの同時接続上限を必ず確認し、<code>Apply to each</code> の並列度を下げる。既定値（20）のまま本番投入しない。</li>
+<li><span class="h">冪等性を確保する</span>再試行で二重登録が起きない設計にする。連携キーでの重複チェックを先に行う。</li>
+<li><span class="h">資格情報を Key Vault に置く</span>API トークン・DB パスワードをフロー内に平文で書かない。</li>
+<li><span class="h">連携ログを残す</span>「いつ・何件・成功/失敗・エラー内容」を記録し、失敗時に人に届く経路を作る。</li>
+<li><span class="h">DLP ポリシーに分類する</span>新しいコネクタ（カスタム含む）は必ず DLP の分類対象にする。分類漏れは統制の穴になる。</li>
+<li><span class="h">単一障害点を作らない</span>オンプレミスデータゲートウェイ、サービスアカウント、1人しか知らないフローは、いずれも障害点。冗長化と共同所有者の設定を行う。</li>
+</ol>
+</section>
+
+<!-- ============================================ -->
+<section class="chapter" id="i7">
+<h2>7. 未確認事項まとめ</h2>
+<p>本調査で公開情報から確認できなかった事項を一覧します。<strong>これらは「分からない」というのが本書の回答です。</strong>導入判断に影響する項目は、ベンダーまたは代理店への確認を推奨します。</p>
+<div class="scroll">
+<table>
+<thead><tr><th>#</th><th>章</th><th>未確認事項</th><th>確認先の目安</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>0-2</td><td>「Microsoft365 Agentkit」という名称の製品の実在</td><td>依頼元への意図確認</td></tr>
+<tr><td>2</td><td>1-1</td><td>「HTTP 要求の受信時」（Request）トリガーのライセンス区分</td><td>Power Automate のコネクタ一覧（Premium 表示の有無）</td></tr>
+<tr><td>3</td><td>2-5</td><td>kintone REST API の <code>offset</code> 上限値、カーソル API の仕様</td><td>cybozu developer network</td></tr>
+<tr><td>4</td><td>2-5</td><td>OAuth 2.0 を用いた kintone 向けカスタムコネクタの公式構成手順</td><td>サイボウズ／Microsoft</td></tr>
+<tr><td>5</td><td>2-7</td><td>kintone の各契約コースの料金</td><td>サイボウズ公式サイト</td></tr>
+<tr><td>6</td><td>2-8</td><td>kintone コネクタが「プレビュー」表記である状態での SLA・サポート範囲</td><td>サイボウズ／Microsoft</td></tr>
+<tr><td>7</td><td>3-9</td><td>Microsoft 365 Copilot の日本円価格（二次情報では ¥4,497/ユーザー/月）</td><td>Microsoft 公式価格ページ／リセラー見積</td></tr>
+<tr><td>8</td><td>3-9</td><td>Copilot クレジット前払いパックの日本円価格とパック数量</td><td>Microsoft Copilot Studio ライセンスガイド</td></tr>
+<tr><td>9</td><td>4-6</td><td>カスタムエンジンエージェントを Microsoft 365 Copilot チャネルで使う際の課金の扱い</td><td>Microsoft Copilot Studio ライセンスガイド</td></tr>
+<tr><td>10</td><td>4-7</td><td>Agents Toolkit で作った宣言型エージェントの動作確認に必要な最小ライセンス構成</td><td>Microsoft Learn / Microsoft 365 開発者プログラム</td></tr>
+<tr><td>11</td><td>5-5</td><td>Power Apps における Oracle Database コネクタの委任可能な関数一覧</td><td>Microsoft Learn（現時点で該当ページを確認できず）</td></tr>
+<tr><td>12</td><td>5-6</td><td>Dataverse 仮想テーブルの仮想コネクタプロバイダーの Oracle 対応状況</td><td>Power Platform リリース計画／Microsoft Learn</td></tr>
+<tr><td>13</td><td>5-7</td><td>Power Platform からの接続が Oracle Database のライセンス条件に与える影響</td><td>Oracle 社／代理店</td></tr>
+<tr><td>14</td><td>5-8</td><td>Oracle Autonomous Database / Oracle Database@Azure への接続要件の差異</td><td>Microsoft Learn / Oracle</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ============================================ -->
+<section class="chapter" id="i8">
+<h2>8. 出典一覧</h2>
+<p>アクセス日：2026年9月17日。</p>
+
+<h3>コネクタ仕様</h3>
+<ul class="src">
+<li><a href="https://learn.microsoft.com/ja-jp/connectors/kintone/" target="_blank" rel="noopener">kintone（プレビュー） - Connectors（Microsoft Learn）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/connectors/oracle/" target="_blank" rel="noopener">Oracle Database - Connectors（Microsoft Learn）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/connectors/webcontents/" target="_blank" rel="noopener">HTTP with Microsoft Entra ID（事前認証済み） - Connectors（Microsoft Learn）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/connectors/" target="_blank" rel="noopener">Connectors 一覧（Microsoft Learn）</a></li>
+</ul>
+
+<h3>kintone（サイボウズ公式）</h3>
+<ul class="src">
+<li><a href="https://cybozu.dev/ja/kintone/tips/development/3rd-party-services/microsoft/essentials-for-kintone-connector/" target="_blank" rel="noopener">kintone コネクタ（Microsoft Power Automate）を使う前に知っておきたいこと（cybozu developer network）</a></li>
+<li><a href="https://cybozu.dev/ja/kintone/tips/development/3rd-party-services/microsoft/kintone-connector-power-automate-trigger/" target="_blank" rel="noopener">kintone コネクタ（Microsoft Power Automate）の新しいトリガーを使ってみよう！（cybozu developer network）</a></li>
+<li><a href="https://cybozu.dev/ja/kintone/tips/best-practices/performance/performance-of-kintone-vol2/" target="_blank" rel="noopener">kintone の性能 Vol.2 - 同時リクエスト数（kintone REST API の上限値）（cybozu developer network）</a></li>
+<li><a href="https://cybozu.dev/ja/kintone/tips/best-practices/performance/kintone-api-request-limit-exceeded-guide/" target="_blank" rel="noopener">kintone API リクエスト数の超過メールが届いたら？（cybozu developer network）</a></li>
+<li><a href="https://cybozu.dev/ja/kintone/docs/rest-api/overview/kintone-rest-api-overview/" target="_blank" rel="noopener">kintone REST API の共通仕様（cybozu developer network）</a></li>
+</ul>
+
+<h3>Microsoft 365 Copilot / Copilot Studio</h3>
+<ul class="src">
+<li><a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/billing-licensing" target="_blank" rel="noopener">Copilot Studio のライセンス（Microsoft Learn）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/requirements-messages-management" target="_blank" rel="noopener">請求レートと管理（Microsoft Learn）</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/overview-declarative-agent" target="_blank" rel="noopener">Declarative Agents for Microsoft 365 Copilot（Microsoft Learn）</a></li>
+<li><a href="https://go.microsoft.com/fwlink/?linkid=2320995" target="_blank" rel="noopener">Microsoft Copilot Studio ライセンス ガイド（PDF・Microsoft）</a></li>
+<li><a href="https://www.microsoft.com/ja-jp/microsoft-365-copilot/pricing" target="_blank" rel="noopener">Microsoft 365 Copilot プランと価格（Microsoft／日本語）</a></li>
+</ul>
+
+<h3>Microsoft 365 Agents Toolkit / Agents SDK</h3>
+<ul class="src">
+<li><a href="https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/overview-agents-toolkit" target="_blank" rel="noopener">Microsoft 365 Agents Toolkit（Microsoft Learn）</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-365/agents-sdk/agents-sdk-overview" target="_blank" rel="noopener">What is the Microsoft 365 Agents SDK（Microsoft Learn）</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/build-declarative-agents" target="_blank" rel="noopener">Create declarative agents using Microsoft 365 Agents Toolkit（Microsoft Learn）</a></li>
+</ul>
+
+<h3>Power Platform（ライセンス・ゲートウェイ・仮想テーブル）</h3>
+<ul class="src">
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/powerapps-flow-licensing-faq" target="_blank" rel="noopener">Power Platform のライセンスに関する FAQ（Microsoft Learn）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/power-automate-licensing/types" target="_blank" rel="noopener">Power Automate ライセンスの種類（Microsoft Learn）</a></li>
+<li><a href="https://learn.microsoft.com/data-integration/gateway/service-gateway-install" target="_blank" rel="noopener">オンプレミス データ ゲートウェイのインストール（Microsoft Learn）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-apps/maker/data-platform/create-virtual-tables-using-connectors" target="_blank" rel="noopener">仮想コネクタを使用して仮想テーブルを作成する（Microsoft Learn）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/vnet-support-setup-configure" target="_blank" rel="noopener">Power Platform の Virtual Network サポートのセットアップ（Microsoft Learn）</a></li>
+</ul>
+
+<footer class="doc">
+<p>本書は 2026年9月17日時点の公開情報に基づく調査報告書です。未確認事項は第7章に一覧しています。導入判断にあたっては、必ず各ベンダーの最新情報および見積で確認してください。</p>
+<p>関連文書：<a href="main.html">本編 ― 住宅販売企業を例にした Power Platform 開発事例と構築手順</a></p>
+</footer>
+</section>
+
+</div>
+</body>
+</html>
